@@ -171,4 +171,51 @@ final class StripeTelemetryTest extends TestCase
 
         ApiRequestor::setHttpClient(null);
     }
+
+    // TODO(DEVSDK_3434): remove when the root accessors are dropped.
+    public function testTelemetrySetIfEnabledStripeClientViaRootAccessorsViaRootAccessors()
+    {
+        Stripe::setEnableTelemetry(true);
+
+        $requestheaders = null;
+
+        $stub = $this
+            ->getMockBuilder('\Stripe\HttpClient\ClientInterface')
+            ->setMethods(['request'])
+            ->getMock()
+        ;
+
+        $stub->expects(self::any())
+            ->method('request')
+            ->with(
+                self::anything(),
+                self::anything(),
+                self::callback(static function ($headers) use (&$requestheaders) {
+                    // capture the requested headers and format back to into an assoc array
+                    foreach ($headers as $index => $header) {
+                        $components = \explode(': ', $header, 2);
+                        $requestheaders[$components[0]] = $components[1];
+                    }
+
+                    return true;
+                }),
+                self::anything(),
+                self::anything()
+            )->willReturn([self::FAKE_VALID_RESPONSE, 200, ['request-id' => 'req_123']])
+        ;
+
+        ApiRequestor::setHttpClient($stub);
+
+        $client = new StripeClient('sk_test_123');
+        $client->customers->create(['description' => 'test']);
+        self::assertArrayNotHasKey('X-Stripe-Client-Telemetry', $requestheaders);
+        $client->customers->create(['description' => 'test2']);
+        self::assertArrayHasKey('X-Stripe-Client-Telemetry', $requestheaders);
+        $data = \json_decode($requestheaders['X-Stripe-Client-Telemetry'], true);
+        self::assertSame('req_123', $data['last_request_metrics']['request_id']);
+        self::assertSame(['stripe_client'], $data['last_request_metrics']['usage']);
+        self::assertNotNull($data['last_request_metrics']['request_duration_ms']);
+
+        ApiRequestor::setHttpClient(null);
+    }
 }
