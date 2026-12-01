@@ -66,15 +66,21 @@ class ApiRequestor
      */
     private static function _telemetryJson($requestTelemetry)
     {
-        $payload = [
-            'last_request_metrics' => [
-                'request_id' => $requestTelemetry->requestId,
-                'request_duration_ms' => $requestTelemetry->requestDuration,
-            ],
+        $metrics = [
+            'request_id' => $requestTelemetry->requestId,
+            'http_status' => $requestTelemetry->httpStatus,
+            'error' => $requestTelemetry->error,
+            'request_start_ms' => $requestTelemetry->requestStartMs,
+            'retry_count' => $requestTelemetry->retryCount,
+            'request_duration_ms' => $requestTelemetry->requestDuration,
+            'request_metric_id' => $requestTelemetry->requestMetricId,
+            'usage' => \count($requestTelemetry->usage) > 0 ? $requestTelemetry->usage : null,
         ];
-        if (\count($requestTelemetry->usage) > 0) {
-            $payload['last_request_metrics']['usage'] = $requestTelemetry->usage;
-        }
+        $payload = [
+            'last_request_metrics' => \array_filter($metrics, static function ($value) {
+                return null !== $value;
+            }),
+        ];
 
         $result = \json_encode($payload);
         if (false !== $result) {
@@ -132,10 +138,18 @@ class ApiRequestor
     {
         $params = $params ?: [];
         $headers = $headers ?: [];
-        list($rbody, $rcode, $rheaders, $myApiKey)
+        list($rbody, $rcode, $rheaders, $myApiKey, $timing)
             = $this->_requestRaw($method, $url, $params, $headers, $apiMode, $usage, $maxNetworkRetries);
-        $this->_maybeEmitStripeNotice($rheaders);
-        $json = $this->_interpretResponse($rbody, $rcode, $rheaders, $apiMode);
+
+        try {
+            $this->_maybeEmitStripeNotice($rheaders);
+            $json = $this->_interpretResponse($rbody, $rcode, $rheaders, $apiMode);
+        } catch (\Throwable $e) {
+            $this->_recordRequestTelemetry($timing, $usage, $rcode, $rheaders, self::_classifyResponseError($e));
+
+            throw $e;
+        }
+        $this->_recordRequestTelemetry($timing, $usage, $rcode, $rheaders);
         $resp = new ApiResponse($rbody, $rcode, $rheaders, $json);
 
         return [$resp, $myApiKey];
@@ -157,12 +171,20 @@ class ApiRequestor
     {
         $params = $params ?: [];
         $headers = $headers ?: [];
-        list($rbody, $rcode, $rheaders, $myApiKey)
+        list($rbody, $rcode, $rheaders, $myApiKey, $timing)
             = $this->_requestRawStreaming($method, $url, $params, $headers, $apiMode, $usage, $readBodyChunkCallable, $maxNetworkRetries);
-        $this->_maybeEmitStripeNotice($rheaders);
-        if ($rcode >= 300) {
-            $this->_interpretResponse($rbody, $rcode, $rheaders, $apiMode);
+
+        try {
+            $this->_maybeEmitStripeNotice($rheaders);
+            if ($rcode >= 300) {
+                $this->_interpretResponse($rbody, $rcode, $rheaders, $apiMode);
+            }
+        } catch (\Throwable $e) {
+            $this->_recordRequestTelemetry($timing, $usage, $rcode, $rheaders, self::_classifyResponseError($e));
+
+            throw $e;
         }
+        $this->_recordRequestTelemetry($timing, $usage, $rcode, $rheaders);
     }
 
     /**
@@ -915,29 +937,23 @@ class ApiRequestor
 
         $requestStartMs = Util\Util::currentTimeMillis();
 
-        list($rbody, $rcode, $rheaders) = self::httpClient()->request(
-            $method,
-            $absUrl,
-            $rawHeaders,
-            $params,
-            $hasFile,
-            $apiMode,
-            $maxNetworkRetries
-        );
-
-        if (
-            isset($rheaders['request-id'])
-            && \is_string($rheaders['request-id'])
-            && '' !== $rheaders['request-id']
-        ) {
-            self::$requestTelemetry = new RequestTelemetry(
-                $rheaders['request-id'],
-                Util\Util::currentTimeMillis() - $requestStartMs,
-                $usage
+        try {
+            $response = self::httpClient()->request(
+                $method,
+                $absUrl,
+                $rawHeaders,
+                $params,
+                $hasFile,
+                $apiMode,
+                $maxNetworkRetries
             );
+        } catch (\Throwable $e) {
+            $this->_recordConnectionFailure($e, $requestStartMs, $usage);
+
+            throw $e;
         }
 
-        return [$rbody, $rcode, $rheaders, $myApiKey];
+        return self::_withTiming($response, $myApiKey, $requestStartMs);
     }
 
     /**
@@ -961,29 +977,122 @@ class ApiRequestor
 
         $requestStartMs = Util\Util::currentTimeMillis();
 
-        list($rbody, $rcode, $rheaders) = self::streamingHttpClient()->requestStream(
-            $method,
-            $absUrl,
-            $rawHeaders,
-            $params,
-            $hasFile,
-            $readBodyChunkCallable,
-            $apiMode,
-            $maxNetworkRetries
-        );
-
-        if (
-            isset($rheaders['request-id'])
-            && \is_string($rheaders['request-id'])
-            && '' !== $rheaders['request-id']
-        ) {
-            self::$requestTelemetry = new RequestTelemetry(
-                $rheaders['request-id'],
-                Util\Util::currentTimeMillis() - $requestStartMs
+        try {
+            $response = self::streamingHttpClient()->requestStream(
+                $method,
+                $absUrl,
+                $rawHeaders,
+                $params,
+                $hasFile,
+                $readBodyChunkCallable,
+                $apiMode,
+                $maxNetworkRetries
             );
+        } catch (\Throwable $e) {
+            $this->_recordConnectionFailure($e, $requestStartMs, $usage);
+
+            throw $e;
         }
 
-        return [$rbody, $rcode, $rheaders, $myApiKey];
+        return self::_withTiming($response, $myApiKey, $requestStartMs);
+    }
+
+    /**
+     * Combines an HTTP client response with the request timing used for telemetry.
+     *
+     * @param array $response the HTTP client's (body, status, headers[, retry count]) tuple
+     * @param string $myApiKey
+     * @param int $requestStartMs
+     *
+     * @return array
+     */
+    private static function _withTiming($response, $myApiKey, $requestStartMs)
+    {
+        $timing = [
+            'request_start_ms' => $requestStartMs,
+            'request_duration_ms' => Util\Util::currentTimeMillis() - $requestStartMs,
+            'retry_count' => isset($response[3]) ? $response[3] : null,
+        ];
+
+        return [$response[0], $response[1], $response[2], $myApiKey, $timing];
+    }
+
+    /**
+     * @param \Throwable $e
+     *
+     * @return null|'api_error'|'invalid_response'
+     */
+    private static function _classifyResponseError($e)
+    {
+        if ($e instanceof Exception\UnexpectedValueException) {
+            return 'invalid_response';
+        }
+        if ($e instanceof Exception\ApiErrorException) {
+            return 'api_error';
+        }
+
+        return null;
+    }
+
+    /**
+     * Records the terminal outcome of a request that received no usable response.
+     *
+     * @param \Throwable $e
+     * @param int $requestStartMs
+     * @param string[] $usage
+     */
+    private function _recordConnectionFailure($e, $requestStartMs, $usage)
+    {
+        $isTimeout = $e instanceof Exception\ApiConnectionException && $e->isTimeout();
+        $retryCount = $e instanceof Exception\ApiConnectionException ? $e->getRetryCount() : null;
+        $timing = [
+            'request_start_ms' => $requestStartMs,
+            'request_duration_ms' => Util\Util::currentTimeMillis() - $requestStartMs,
+            'retry_count' => $retryCount,
+        ];
+        $this->_recordRequestTelemetry($timing, $usage, null, null, $isTimeout ? 'timeout' : 'connection_error');
+    }
+
+    /**
+     * Stores the telemetry to report with the next request. Never throws:
+     * telemetry must not change the result of the API request.
+     *
+     * @param array $timing
+     * @param string[] $usage
+     * @param null|int $httpStatus
+     * @param null|array|Util\CaseInsensitiveArray $rheaders
+     * @param null|string $error
+     */
+    private function _recordRequestTelemetry($timing, $usage, $httpStatus = null, $rheaders = null, $error = null)
+    {
+        if (!Stripe::$enableTelemetry) {
+            return;
+        }
+
+        try {
+            $requestId = null;
+            if (
+                null !== $rheaders
+                && isset($rheaders['request-id'])
+                && \is_string($rheaders['request-id'])
+                && '' !== $rheaders['request-id']
+            ) {
+                $requestId = $rheaders['request-id'];
+            }
+
+            self::$requestTelemetry = new RequestTelemetry(
+                $requestId,
+                $timing['request_duration_ms'],
+                $usage,
+                $httpStatus ?: null,
+                $error,
+                $timing['request_start_ms'],
+                $timing['retry_count'],
+                (new Util\RandomGenerator())->uuid()
+            );
+        } catch (\Throwable $e) {
+            // Intentionally ignored; see above.
+        }
     }
 
     /**
