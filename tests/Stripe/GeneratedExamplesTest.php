@@ -11153,6 +11153,40 @@ final class GeneratedExamplesTest extends TestCase
                         'reference_url' => 'reference_url',
                         'refreshed_at' => '1970-01-01T11:25:45.896Z',
                         'relevance_score' => '1104594632',
+                        'catalog' => 'schemas',
+                        'schemas' => [
+                            'columns' => [
+                                '0' => [
+                                    'description' => 'description',
+                                    'foreign_keys_from' => [
+                                        '0' => [
+                                            'column' => 'column',
+                                            'schema' => 'schema',
+                                            'schema_name' => 'schema_name',
+                                        ],
+                                    ],
+                                    'foreign_keys_to' => [
+                                        '0' => [
+                                            'column' => 'column',
+                                            'schema' => 'schema',
+                                            'schema_name' => 'schema_name',
+                                        ],
+                                    ],
+                                    'is_primary_key' => [],
+                                    'name' => 'name',
+                                    'type' => 'bigint',
+                                ],
+                            ],
+                            'dataset' => 'analytical',
+                            'relevant_reports' => [
+                                '0' => [
+                                    'description' => 'description',
+                                    'id' => 'obj_123',
+                                    'name' => 'name',
+                                    'reference_url' => 'reference_url',
+                                ],
+                            ],
+                        ],
                     ],
                 ],
                 'livemode' => [],
@@ -11208,6 +11242,40 @@ final class GeneratedExamplesTest extends TestCase
                         'reference_url' => 'reference_url',
                         'refreshed_at' => '1970-01-01T11:25:45.896Z',
                         'relevance_score' => '1104594632',
+                        'catalog' => 'schemas',
+                        'schemas' => [
+                            'columns' => [
+                                '0' => [
+                                    'description' => 'description',
+                                    'foreign_keys_from' => [
+                                        '0' => [
+                                            'column' => 'column',
+                                            'schema' => 'schema',
+                                            'schema_name' => 'schema_name',
+                                        ],
+                                    ],
+                                    'foreign_keys_to' => [
+                                        '0' => [
+                                            'column' => 'column',
+                                            'schema' => 'schema',
+                                            'schema_name' => 'schema_name',
+                                        ],
+                                    ],
+                                    'is_primary_key' => [],
+                                    'name' => 'name',
+                                    'type' => 'bigint',
+                                ],
+                            ],
+                            'dataset' => 'analytical',
+                            'relevant_reports' => [
+                                '0' => [
+                                    'description' => 'description',
+                                    'id' => 'obj_123',
+                                    'name' => 'name',
+                                    'reference_url' => 'reference_url',
+                                ],
+                            ],
+                        ],
                     ],
                 ],
                 'livemode' => [],
