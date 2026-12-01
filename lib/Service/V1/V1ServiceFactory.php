@@ -8,6 +8,7 @@ namespace Stripe\Service\V1;
  * Service factory class for API resources in the V1 namespace.
  *
  * @property \Stripe\Service\AccountLinkService $accountLinks
+ * @property \Stripe\Service\AccountNoticeService $accountNotices
  * @property \Stripe\Service\AccountService $accounts
  * @property \Stripe\Service\AccountSessionService $accountSessions
  * @property \Stripe\Service\ApplePayDomainService $applePayDomains
@@ -18,6 +19,7 @@ namespace Stripe\Service\V1;
  * @property \Stripe\Service\BalanceTransactionService $balanceTransactions
  * @property \Stripe\Service\Billing\BillingServiceFactory $billing
  * @property \Stripe\Service\BillingPortal\BillingPortalServiceFactory $billingPortal
+ * @property \Stripe\Service\Capital\CapitalServiceFactory $capital
  * @property \Stripe\Service\ChargeService $charges
  * @property \Stripe\Service\Checkout\CheckoutServiceFactory $checkout
  * @property \Stripe\Service\Climate\ClimateServiceFactory $climate
@@ -32,10 +34,12 @@ namespace Stripe\Service\V1;
  * @property \Stripe\Service\EphemeralKeyService $ephemeralKeys
  * @property \Stripe\Service\EventService $events
  * @property \Stripe\Service\ExchangeRateService $exchangeRates
+ * @property \Stripe\Service\ExternalAccountService $externalAccounts
  * @property \Stripe\Service\FileLinkService $fileLinks
  * @property \Stripe\Service\FileService $files
  * @property \Stripe\Service\FinancialConnections\FinancialConnectionsServiceFactory $financialConnections
  * @property \Stripe\Service\Forwarding\ForwardingServiceFactory $forwarding
+ * @property \Stripe\Service\FxQuoteService $fxQuotes
  * @property \Stripe\Service\Identity\IdentityServiceFactory $identity
  * @property \Stripe\Service\InvoiceItemService $invoiceItems
  * @property \Stripe\Service\InvoicePaymentService $invoicePayments
@@ -43,16 +47,20 @@ namespace Stripe\Service\V1;
  * @property \Stripe\Service\InvoiceService $invoices
  * @property \Stripe\Service\Issuing\IssuingServiceFactory $issuing
  * @property \Stripe\Service\MandateService $mandates
+ * @property \Stripe\Service\MarginService $margins
+ * @property \Stripe\Service\OrderService $orders
  * @property \Stripe\Service\PaymentAttemptRecordService $paymentAttemptRecords
  * @property \Stripe\Service\PaymentIntentService $paymentIntents
  * @property \Stripe\Service\PaymentLinkService $paymentLinks
  * @property \Stripe\Service\PaymentMethodConfigurationService $paymentMethodConfigurations
  * @property \Stripe\Service\PaymentMethodDomainService $paymentMethodDomains
  * @property \Stripe\Service\PaymentMethodService $paymentMethods
+ * @property \Stripe\Service\PaymentPlanService $paymentPlans
  * @property \Stripe\Service\PaymentRecordService $paymentRecords
  * @property \Stripe\Service\PayoutService $payouts
  * @property \Stripe\Service\PlanService $plans
  * @property \Stripe\Service\PriceService $prices
+ * @property \Stripe\Service\Privacy\PrivacyServiceFactory $privacy
  * @property \Stripe\Service\ProductCatalog\ProductCatalogServiceFactory $productCatalog
  * @property \Stripe\Service\ProductService $products
  * @property \Stripe\Service\PromotionCodeService $promotionCodes
@@ -60,9 +68,11 @@ namespace Stripe\Service\V1;
  * @property \Stripe\Service\Radar\RadarServiceFactory $radar
  * @property \Stripe\Service\RefundService $refunds
  * @property \Stripe\Service\Reporting\ReportingServiceFactory $reporting
+ * @property \Stripe\Service\Reserve\ReserveServiceFactory $reserve
  * @property \Stripe\Service\ReviewService $reviews
  * @property \Stripe\Service\SetupAttemptService $setupAttempts
  * @property \Stripe\Service\SetupIntentService $setupIntents
+ * @property \Stripe\Service\SharedPayment\SharedPaymentServiceFactory $sharedPayment
  * @property \Stripe\Service\ShippingRateService $shippingRates
  * @property \Stripe\Service\Sigma\SigmaServiceFactory $sigma
  * @property \Stripe\Service\SourceService $sources
@@ -89,6 +99,7 @@ class V1ServiceFactory extends \Stripe\Service\AbstractServiceFactory
      */
     private static $classMap = [
         'accountLinks' => \Stripe\Service\AccountLinkService::class,
+        'accountNotices' => \Stripe\Service\AccountNoticeService::class,
         'accounts' => \Stripe\Service\AccountService::class,
         'accountSessions' => \Stripe\Service\AccountSessionService::class,
         'applePayDomains' => \Stripe\Service\ApplePayDomainService::class,
@@ -99,6 +110,7 @@ class V1ServiceFactory extends \Stripe\Service\AbstractServiceFactory
         'balanceTransactions' => \Stripe\Service\BalanceTransactionService::class,
         'billing' => \Stripe\Service\Billing\BillingServiceFactory::class,
         'billingPortal' => \Stripe\Service\BillingPortal\BillingPortalServiceFactory::class,
+        'capital' => \Stripe\Service\Capital\CapitalServiceFactory::class,
         'charges' => \Stripe\Service\ChargeService::class,
         'checkout' => \Stripe\Service\Checkout\CheckoutServiceFactory::class,
         'climate' => \Stripe\Service\Climate\ClimateServiceFactory::class,
@@ -113,10 +125,12 @@ class V1ServiceFactory extends \Stripe\Service\AbstractServiceFactory
         'ephemeralKeys' => \Stripe\Service\EphemeralKeyService::class,
         'events' => \Stripe\Service\EventService::class,
         'exchangeRates' => \Stripe\Service\ExchangeRateService::class,
+        'externalAccounts' => \Stripe\Service\ExternalAccountService::class,
         'fileLinks' => \Stripe\Service\FileLinkService::class,
         'files' => \Stripe\Service\FileService::class,
         'financialConnections' => \Stripe\Service\FinancialConnections\FinancialConnectionsServiceFactory::class,
         'forwarding' => \Stripe\Service\Forwarding\ForwardingServiceFactory::class,
+        'fxQuotes' => \Stripe\Service\FxQuoteService::class,
         'identity' => \Stripe\Service\Identity\IdentityServiceFactory::class,
         'invoiceItems' => \Stripe\Service\InvoiceItemService::class,
         'invoicePayments' => \Stripe\Service\InvoicePaymentService::class,
@@ -124,16 +138,20 @@ class V1ServiceFactory extends \Stripe\Service\AbstractServiceFactory
         'invoices' => \Stripe\Service\InvoiceService::class,
         'issuing' => \Stripe\Service\Issuing\IssuingServiceFactory::class,
         'mandates' => \Stripe\Service\MandateService::class,
+        'margins' => \Stripe\Service\MarginService::class,
+        'orders' => \Stripe\Service\OrderService::class,
         'paymentAttemptRecords' => \Stripe\Service\PaymentAttemptRecordService::class,
         'paymentIntents' => \Stripe\Service\PaymentIntentService::class,
         'paymentLinks' => \Stripe\Service\PaymentLinkService::class,
         'paymentMethodConfigurations' => \Stripe\Service\PaymentMethodConfigurationService::class,
         'paymentMethodDomains' => \Stripe\Service\PaymentMethodDomainService::class,
         'paymentMethods' => \Stripe\Service\PaymentMethodService::class,
+        'paymentPlans' => \Stripe\Service\PaymentPlanService::class,
         'paymentRecords' => \Stripe\Service\PaymentRecordService::class,
         'payouts' => \Stripe\Service\PayoutService::class,
         'plans' => \Stripe\Service\PlanService::class,
         'prices' => \Stripe\Service\PriceService::class,
+        'privacy' => \Stripe\Service\Privacy\PrivacyServiceFactory::class,
         'productCatalog' => \Stripe\Service\ProductCatalog\ProductCatalogServiceFactory::class,
         'products' => \Stripe\Service\ProductService::class,
         'promotionCodes' => \Stripe\Service\PromotionCodeService::class,
@@ -141,9 +159,11 @@ class V1ServiceFactory extends \Stripe\Service\AbstractServiceFactory
         'radar' => \Stripe\Service\Radar\RadarServiceFactory::class,
         'refunds' => \Stripe\Service\RefundService::class,
         'reporting' => \Stripe\Service\Reporting\ReportingServiceFactory::class,
+        'reserve' => \Stripe\Service\Reserve\ReserveServiceFactory::class,
         'reviews' => \Stripe\Service\ReviewService::class,
         'setupAttempts' => \Stripe\Service\SetupAttemptService::class,
         'setupIntents' => \Stripe\Service\SetupIntentService::class,
+        'sharedPayment' => \Stripe\Service\SharedPayment\SharedPaymentServiceFactory::class,
         'shippingRates' => \Stripe\Service\ShippingRateService::class,
         'sigma' => \Stripe\Service\Sigma\SigmaServiceFactory::class,
         'sources' => \Stripe\Service\SourceService::class,

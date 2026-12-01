@@ -2587,7 +2587,7 @@ final class GeneratedExamplesTest extends TestCase
             'get',
             '/v1/quotes/qt_xyz/preview_invoices/in_xyz/lines'
         );
-        $result = $this->client->quotes->allPreviewInvoiceLines(
+        $result = $this->client->v1->quotes->allPreviewInvoiceLines(
             'qt_xyz',
             'in_xyz',
             []
@@ -3313,7 +3313,7 @@ final class GeneratedExamplesTest extends TestCase
             'get',
             '/v1/tax/forms/form_xxxxxxxxxxxxx/pdf'
         );
-        $result = $this->client->tax->forms->pdf(
+        $result = $this->client->v1->tax->forms->pdf(
             'form_xxxxxxxxxxxxx',
             static function () {},
             []
