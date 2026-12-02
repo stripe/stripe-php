@@ -224,7 +224,7 @@ class Customer extends ApiResource
      */
     public function retrievePaymentMethod($payment_method, $params = null, $opts = null)
     {
-        $url = $this->instanceUrl() . '/payment_methods/' . $payment_method;
+        $url = $this->instanceUrl() . '/payment_methods/' . \urlencode(Util\Util::utf8($payment_method));
         list($response, $opts) = $this->_request('get', $url, $params, $opts);
         $obj = Util\Util::convertToStripeObject($response, $opts);
         $obj->setLastResponse($response);
