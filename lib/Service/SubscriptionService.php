@@ -28,24 +28,6 @@ class SubscriptionService extends AbstractService
     }
 
     /**
-     * Attach a Billing Cadence to an existing subscription. When attached, the
-     * subscription is billed by the Billing Cadence, potentially sharing invoices with
-     * the other subscriptions linked to the Billing Cadence.
-     *
-     * @param string $id
-     * @param null|array{billing_cadence: string, expand?: string[]} $params
-     * @param null|RequestOptionsArray|\Stripe\Util\RequestOptions $opts
-     *
-     * @return \Stripe\Subscription
-     *
-     * @throws \Stripe\Exception\ApiErrorException if the request fails
-     */
-    public function attachCadence($id, $params = null, $opts = null)
-    {
-        return $this->request('post', $this->buildPath('/v1/subscriptions/%s/attach_cadence', $id), $params, $opts);
-    }
-
-    /**
      * Cancels a customer’s subscription immediately. The customer won’t be charged
      * again for the subscription. After it’s canceled, the subscription is largely
      * immutable. You can still update its <a href="/metadata">metadata</a> and

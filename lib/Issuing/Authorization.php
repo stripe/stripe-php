@@ -16,6 +16,7 @@ namespace Stripe\Issuing;
  * @property int $amount The total amount that was authorized or rejected. This amount is in <code>currency</code> and in the <a href="https://stripe.com/docs/currencies#zero-decimal">smallest currency unit</a>. <code>amount</code> should be the same as <code>merchant_amount</code>, unless <code>currency</code> and <code>merchant_currency</code> are different.
  * @property null|(object{atm_fee: null|int, cashback_amount: null|int}&\Stripe\StripeObject) $amount_details Detailed breakdown of amount components. These amounts are denominated in <code>currency</code> and in the <a href="https://docs.stripe.com/currencies#zero-decimal">smallest currency unit</a>.
  * @property bool $approved Whether the authorization has been approved.
+ * @property null|(object{location_descriptor?: null|string, name_descriptor?: null|string}&\Stripe\StripeObject) $atm_data Details about ATM activity, such as the ATM name and location. Present only for ATM transactions (MCC 6011) on supported networks; null otherwise.
  * @property string $authorization_method How the card details were provided.
  * @property null|(object{account_type: string, available_balance: int, currency: string, current_balance: int}&\Stripe\StripeObject) $balance_response
  * @property \Stripe\BalanceTransaction[] $balance_transactions List of balance transactions associated with this authorization.

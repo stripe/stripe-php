@@ -271,7 +271,7 @@ class Quote extends ApiResource
      */
     public static function allPreviewInvoiceLines($id, $preview_invoice, $params = null, $opts = null)
     {
-        $url = static::resourceUrl($id) . '/preview_invoices/' . $preview_invoice . '/lines';
+        $url = static::resourceUrl($id) . '/preview_invoices/' . \urlencode(Util\Util::utf8($preview_invoice)) . '/lines';
         list($response, $opts) = static::_staticRequest('get', $url, $params, $opts);
         $obj = Util\Util::convertToStripeObject($response->json, $opts);
         $obj->setLastResponse($response);

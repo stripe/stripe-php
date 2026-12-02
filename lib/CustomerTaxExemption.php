@@ -12,6 +12,7 @@ namespace Stripe;
  * @property null|(object{state: null|string, tax_type: string}&StripeObject) $ca
  * @property string $country Two-letter country code (<a href="https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2">ISO 3166-1 alpha-2</a>).
  * @property int $created Time at which the object was created. Measured in seconds since the Unix epoch.
+ * @property null|string $creation_source How was the exemption created
  * @property string $customer ID of the customer this tax exemption belongs to.
  * @property null|bool $deleted Present and true when the exemption has been deleted.
  * @property string $effective_date ISO 8601 date (YYYY-MM-DD) when the exemption becomes effective.
@@ -25,6 +26,9 @@ namespace Stripe;
 class CustomerTaxExemption extends ApiResource
 {
     const OBJECT_NAME = 'customer_tax_exemption';
+
+    const CREATION_SOURCE_AUTOMATIC_CUSTOMER_LIABILITY_SHIFT = 'automatic_customer_liability_shift';
+    const CREATION_SOURCE_MANUAL = 'manual';
 
     const REASON_DIRECT_PAY_PERMIT = 'direct_pay_permit';
     const REASON_LEGACY_CONTRACT = 'legacy_contract';

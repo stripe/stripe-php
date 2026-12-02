@@ -5,12 +5,20 @@
 namespace Stripe\Service\V2\TestHelpers;
 
 /**
+ * @property MoneyManagement\InboundTransferService $inboundTransfers
+ *
  * @phpstan-import-type RequestOptionsArray from \Stripe\Util\RequestOptions
  *
  * @psalm-import-type RequestOptionsArray from \Stripe\Util\RequestOptions
  */
 class MoneyManagementService extends \Stripe\Service\AbstractService
 {
+    use \Stripe\Service\ServiceNavigatorTrait;
+
+    protected static $classMap = [
+        'inboundTransfers' => MoneyManagement\InboundTransferService::class,
+    ];
+
     /**
      * Creates a RecipientVerification with a specified match result for testing
      * purposes in a Sandbox environment.
@@ -25,5 +33,10 @@ class MoneyManagementService extends \Stripe\Service\AbstractService
     public function recipientVerifications($params = null, $opts = null)
     {
         return $this->request('post', '/v2/test_helpers/money_management/recipient_verifications', $params, $opts);
+    }
+
+    protected function getServiceClass($name)
+    {
+        return \array_key_exists($name, self::$classMap) ? self::$classMap[$name] : null;
     }
 }
