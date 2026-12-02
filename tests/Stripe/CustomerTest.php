@@ -142,6 +142,22 @@ final class CustomerTest extends TestCase
         ];
     }
 
+    public function testRetrievePaymentMethodEncodesId()
+    {
+        $customer = Customer::constructFrom(['id' => self::TEST_RESOURCE_ID]);
+        $this->stubRequest(
+            'get',
+            '/v1/customers/' . self::TEST_RESOURCE_ID . '/payment_methods/pm_%C3%A9%2Fexample',
+            null,
+            null,
+            false,
+            ['id' => 'pm_123', 'object' => 'payment_method']
+        );
+
+        $paymentMethod = $customer->retrievePaymentMethod("pm_\xe9/example");
+        self::assertInstanceOf(PaymentMethod::class, $paymentMethod);
+    }
+
     public function testCanUpdateSource()
     {
         $this->expectsRequest(
