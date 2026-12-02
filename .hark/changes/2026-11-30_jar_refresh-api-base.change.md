@@ -1,7 +1,7 @@
 ---
 title: Make `refresh()` use the `api_base` configured on `StripeClient`
 semver_level: patch
-github_issues_resolved
+github_issues_resolved:
 - https://github.com/stripe/stripe-php/pull/2181
 ---
 
