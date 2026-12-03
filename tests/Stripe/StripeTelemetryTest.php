@@ -240,7 +240,7 @@ final class StripeTelemetryTest extends TestCase
         self::assertSame(2, $metrics['retry_count']);
         self::assertGreaterThanOrEqual($before, $metrics['request_start_ms']);
         self::assertGreaterThanOrEqual(0, $metrics['request_duration_ms']);
-        self::assertMatchesRegularExpression(
+        self::compatAssertMatchesRegularExpression(
             '/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/',
             $metrics['request_metric_id']
         );
