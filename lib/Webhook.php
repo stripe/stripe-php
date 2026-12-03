@@ -33,7 +33,7 @@ abstract class Webhook
         $secret,
         $tolerance = self::DEFAULT_TOLERANCE
     ) {
-        $secret = Util\Secret::protect($secret);
+        $secret = Util\Secret::protectWebhookSecret($secret);
         WebhookSignature::verifyHeader($payload, $sigHeader, $secret, $tolerance);
 
         return self::buildV1Event($payload);

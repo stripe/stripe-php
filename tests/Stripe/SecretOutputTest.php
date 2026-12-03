@@ -24,7 +24,7 @@ final class SecretOutputTest extends TestCase
     use TestHelper;
 
     private const KEY = 'sk_test_dummyCredentialUnique0123456789';
-    private const SIGNING_SECRET = 'whsec_dummySigningUnique0123456789';
+    private const SIGNING_SECRET = 'whsec_0123456789012345678901234567abcd';
 
     public static function discardEvent(): void {}
 
@@ -52,7 +52,7 @@ final class SecretOutputTest extends TestCase
             $client->notificationHandler(self::SIGNING_SECRET, $callback),
             $client->notificationHandlerWithoutVerification($callback),
             new RequestOptions(self::KEY),
-            new Secret(self::SIGNING_SECRET),
+            Secret::protectWebhookSecret(self::SIGNING_SECRET),
         ];
         foreach ($objects as $object) {
             $outputs = self::outputs($object);
@@ -113,6 +113,21 @@ final class SecretOutputTest extends TestCase
         self::assertSame('[redacted]', (new Secret('sk_test_1234', true))->redacted());
 
         self::assertStringContainsString('[redacted]', self::outputs(new Secret(self::SIGNING_SECRET))['VarDumper']);
+    }
+
+    public function testWebhookSecretDumpsShowOnlyTheMaskedIdentifier(): void
+    {
+        $client = new StripeClient(self::KEY);
+        $secret = Secret::protectWebhookSecret(self::SIGNING_SECRET);
+        $handler = $client->notificationHandler(self::SIGNING_SECRET, [self::class, 'discardEvent']);
+        foreach ([$secret, $handler] as $object) {
+            $outputs = self::outputs($object);
+            foreach (['VarDumper', 'var_export', 'print_r', 'var_dump', 'debug_zval_dump'] as $name) {
+                self::assertStringContainsString('whsec_...abcd', $outputs[$name], $name);
+            }
+        }
+
+        self::assertSame('[redacted]', Secret::protectWebhookSecret('whsec_short')->redacted());
     }
 
     public function testRequestOptionsReadWriteAndCloneKeepStringContract(): void

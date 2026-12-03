@@ -702,7 +702,7 @@ class BaseStripeClient implements StripeClientInterface, StripeStreamingClientIn
         $secret,
         $tolerance = Webhook::DEFAULT_TOLERANCE
     ) {
-        $secret = Secret::protect($secret);
+        $secret = Secret::protectWebhookSecret($secret);
         WebhookSignature::verifyHeader($payload, $sigHeader, $secret, $tolerance);
 
         return EventNotification::fromJson(Util::utf8($payload), $this);
@@ -737,7 +737,7 @@ class BaseStripeClient implements StripeClientInterface, StripeStreamingClientIn
         $webhookSecret,
         $fallbackCallback
     ) {
-        $webhookSecret = Secret::protect($webhookSecret);
+        $webhookSecret = Secret::protectWebhookSecret($webhookSecret);
 
         return new StripeEventNotificationHandler($this, $webhookSecret, $fallbackCallback);
     }

@@ -32,7 +32,7 @@ abstract class WebhookSignature
         $secret,
         $tolerance = null
     ) {
-        $secret = Secret::protect($secret);
+        $secret = Secret::protectWebhookSecret($secret);
 
         // Extract timestamp and signatures from header
         $timestamp = self::getTimestamp($header);
@@ -244,7 +244,7 @@ abstract class WebhookSignature
         $secret,
         $timestamp = null
     ) {
-        $secret = Secret::protect($secret);
+        $secret = Secret::protectWebhookSecret($secret);
 
         if (null === $timestamp) {
             $timestamp = \time();

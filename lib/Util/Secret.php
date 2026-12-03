@@ -49,6 +49,29 @@ final class Secret
     /**
      * @template T
      *
+     * @param T $value
+     *
+     * @return self|T
+     */
+    public static function protectWebhookSecret(
+        #[\SensitiveParameter]
+        $value
+    ) {
+        if (!\is_string($value)) {
+            return $value;
+        }
+
+        $secret = new self($value);
+        if (1 === \preg_match('/\Awhsec_[a-zA-Z0-9]{32}\z/', $value)) {
+            $secret->display = 'whsec_...' . \substr($value, -4);
+        }
+
+        return $secret;
+    }
+
+    /**
+     * @template T
+     *
      * @param self|T $value
      *
      * @return string|T
