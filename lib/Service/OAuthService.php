@@ -84,10 +84,6 @@ class OAuthService extends AbstractService
         $params = $params ?: [];
         $params = \array_replace($params, ['client_secret' => $this->_getClientSecret($params)]);
 
-        if (self::class !== static::class) {
-            return $this->requestConnect('post', '/oauth/token', ApiRequestor::forExternalClientParams($params), RequestOptions::forExternalClient($opts));
-        }
-
         return $this->requestConnect('post', '/oauth/token', $params, $opts);
     }
 
@@ -109,10 +105,6 @@ class OAuthService extends AbstractService
         $opts = RequestOptions::protect($opts);
         $params = $params ?: [];
         $params['client_id'] = $this->_getClientId($params);
-
-        if (self::class !== static::class) {
-            return $this->requestConnect('post', '/oauth/deauthorize', ApiRequestor::forExternalClientParams($params), RequestOptions::forExternalClient($opts));
-        }
 
         return $this->requestConnect('post', '/oauth/deauthorize', $params, $opts);
     }

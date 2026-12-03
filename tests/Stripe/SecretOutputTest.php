@@ -160,7 +160,7 @@ final class SecretOutputTest extends TestCase
         self::assertInstanceOf(Secret::class, $protected->headers['Authorization']);
     }
 
-    public function testGeneratedServiceKeepsOptionsPlainForOverrides(): void
+    public function testGeneratedServiceKeepsOptionsProtectedWhenForwarding(): void
     {
         $service = new class(new StripeClient(self::KEY)) extends Service\CustomerService {
             public $received;
@@ -175,7 +175,8 @@ final class SecretOutputTest extends TestCase
         $options = ['api_key' => self::KEY, 'stripe_account' => 'acct_fixture'];
 
         self::assertInstanceOf(Customer::class, $service->create([], $options));
-        self::assertSame($options, $service->received);
+        self::assertStringNotContainsString(self::KEY, \var_export($service->received, true));
+        self::assertSame('acct_fixture', $service->received['stripe_account']);
     }
 
     /** @dataProvider provideNonSerializableObjects */
