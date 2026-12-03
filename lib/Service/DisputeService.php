@@ -21,9 +21,14 @@ class DisputeService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function all($params = null, $opts = null)
-    {
-        return $this->requestCollection('get', '/v1/disputes', $params, $opts);
+    public function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->requestCollection('get', '/v1/disputes', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -42,9 +47,15 @@ class DisputeService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function close($id, $params = null, $opts = null)
-    {
-        return $this->request('post', $this->buildPath('/v1/disputes/%s/close', $id), $params, $opts);
+    public function close(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', $this->buildPath('/v1/disputes/%s/close', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -58,9 +69,15 @@ class DisputeService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
-        return $this->request('get', $this->buildPath('/v1/disputes/%s', $id), $params, $opts);
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('get', $this->buildPath('/v1/disputes/%s', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -82,8 +99,14 @@ class DisputeService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function update($id, $params = null, $opts = null)
-    {
-        return $this->request('post', $this->buildPath('/v1/disputes/%s', $id), $params, $opts);
+    public function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', $this->buildPath('/v1/disputes/%s', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 }

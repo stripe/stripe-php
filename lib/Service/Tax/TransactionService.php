@@ -22,9 +22,15 @@ class TransactionService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function allLineItems($id, $params = null, $opts = null)
-    {
-        return $this->requestCollection('get', $this->buildPath('/v1/tax/transactions/%s/line_items', $id), $params, $opts);
+    public function allLineItems(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->requestCollection('get', $this->buildPath('/v1/tax/transactions/%s/line_items', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -38,9 +44,14 @@ class TransactionService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function createFromCalculation($params = null, $opts = null)
-    {
-        return $this->request('post', '/v1/tax/transactions/create_from_calculation', $params, $opts);
+    public function createFromCalculation(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', '/v1/tax/transactions/create_from_calculation', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -53,9 +64,14 @@ class TransactionService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function createReversal($params = null, $opts = null)
-    {
-        return $this->request('post', '/v1/tax/transactions/create_reversal', $params, $opts);
+    public function createReversal(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', '/v1/tax/transactions/create_reversal', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -69,8 +85,14 @@ class TransactionService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
-        return $this->request('get', $this->buildPath('/v1/tax/transactions/%s', $id), $params, $opts);
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('get', $this->buildPath('/v1/tax/transactions/%s', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 }

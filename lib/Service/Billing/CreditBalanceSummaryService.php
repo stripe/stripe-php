@@ -21,8 +21,13 @@ class CreditBalanceSummaryService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($params = null, $opts = null)
-    {
-        return $this->request('get', '/v1/billing/credit_balance_summary', $params, $opts);
+    public function retrieve(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('get', '/v1/billing/credit_balance_summary', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 }

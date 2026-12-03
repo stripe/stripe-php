@@ -21,9 +21,14 @@ class OutboundPaymentService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function all($params = null, $opts = null)
-    {
-        return $this->requestCollection('get', '/v2/money_management/outbound_payments', $params, $opts);
+    public function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->requestCollection('get', '/v2/money_management/outbound_payments', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -38,9 +43,15 @@ class OutboundPaymentService extends \Stripe\Service\AbstractService
      * @throws \Stripe\Exception\AlreadyCanceledException
      * @throws \Stripe\Exception\NotCancelableException
      */
-    public function cancel($id, $params = null, $opts = null)
-    {
-        return $this->request('post', $this->buildPath('/v2/money_management/outbound_payments/%s/cancel', $id), $params, $opts);
+    public function cancel(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', $this->buildPath('/v2/money_management/outbound_payments/%s/cancel', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -58,9 +69,14 @@ class OutboundPaymentService extends \Stripe\Service\AbstractService
      * @throws \Stripe\Exception\RecipientNotNotifiableException
      * @throws \Stripe\Exception\FeatureNotEnabledException
      */
-    public function create($params = null, $opts = null)
-    {
-        return $this->request('post', '/v2/money_management/outbound_payments', $params, $opts);
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', '/v2/money_management/outbound_payments', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -75,8 +91,14 @@ class OutboundPaymentService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
-        return $this->request('get', $this->buildPath('/v2/money_management/outbound_payments/%s', $id), $params, $opts);
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('get', $this->buildPath('/v2/money_management/outbound_payments/%s', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 }

@@ -57,8 +57,12 @@ class Transfer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function create($params = null, $options = null)
-    {
+    public static function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $options = null
+    ) {
+        $options = Util\RequestOptions::protect($options);
         self::_validateParams($params);
         $url = static::classUrl();
 
@@ -81,8 +85,12 @@ class Transfer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function all($params = null, $opts = null)
-    {
+    public static function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = static::classUrl();
 
         return static::_requestPage($url, Collection::class, $params, $opts);
@@ -100,8 +108,12 @@ class Transfer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieve($id, $opts = null)
-    {
+    public static function retrieve(
+        $id,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $opts = Util\RequestOptions::parse($opts);
         $instance = new static($id, $opts);
         $instance->refresh();
@@ -123,8 +135,13 @@ class Transfer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function update($id, $params = null, $opts = null)
-    {
+    public static function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         self::_validateParams($params);
         $url = static::resourceUrl($id);
 
@@ -146,8 +163,14 @@ class Transfer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function allReversals($id, $params = null, $opts = null)
-    {
+    public static function allReversals(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_allNestedResources($id, static::PATH_REVERSALS, $params, $opts);
     }
 
@@ -160,8 +183,14 @@ class Transfer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function createReversal($id, $params = null, $opts = null)
-    {
+    public static function createReversal(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_createNestedResource($id, static::PATH_REVERSALS, $params, $opts);
     }
 
@@ -175,8 +204,15 @@ class Transfer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieveReversal($id, $reversalId, $params = null, $opts = null)
-    {
+    public static function retrieveReversal(
+        $id,
+        $reversalId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_retrieveNestedResource($id, static::PATH_REVERSALS, $reversalId, $params, $opts);
     }
 
@@ -190,8 +226,15 @@ class Transfer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function updateReversal($id, $reversalId, $params = null, $opts = null)
-    {
+    public static function updateReversal(
+        $id,
+        $reversalId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_updateNestedResource($id, static::PATH_REVERSALS, $reversalId, $params, $opts);
     }
 }

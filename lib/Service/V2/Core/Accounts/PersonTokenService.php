@@ -26,9 +26,15 @@ class PersonTokenService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\RateLimitException
      */
-    public function create($id, $params = null, $opts = null)
-    {
-        return $this->request('post', $this->buildPath('/v2/core/accounts/%s/person_tokens', $id), $params, $opts, [
+    public function create(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', $this->buildPath('/v2/core/accounts/%s/person_tokens', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts), [
             'request_schema' => [
                 'kind' => 'object',
                 'fields' => [
@@ -55,8 +61,15 @@ class PersonTokenService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\RateLimitException
      */
-    public function retrieve($parentId, $id, $params = null, $opts = null)
-    {
-        return $this->request('get', $this->buildPath('/v2/core/accounts/%s/person_tokens/%s', $parentId, $id), $params, $opts);
+    public function retrieve(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('get', $this->buildPath('/v2/core/accounts/%s/person_tokens/%s', $parentId, $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 }
