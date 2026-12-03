@@ -1010,7 +1010,6 @@ class ApiRequestor
     {
         $timing = [
             'request_start_ms' => $requestStartMs,
-            'request_duration_ms' => Util\Util::currentTimeMillis() - $requestStartMs,
             'retry_count' => isset($response[3]) ? $response[3] : null,
         ];
 
@@ -1047,7 +1046,6 @@ class ApiRequestor
         $retryCount = $e instanceof Exception\ApiConnectionException ? $e->getRetryCount() : null;
         $timing = [
             'request_start_ms' => $requestStartMs,
-            'request_duration_ms' => Util\Util::currentTimeMillis() - $requestStartMs,
             'retry_count' => $retryCount,
         ];
         $this->_recordRequestTelemetry($timing, $usage, null, null, $isTimeout ? 'timeout' : 'connection_error');
@@ -1082,7 +1080,7 @@ class ApiRequestor
 
             self::$requestTelemetry = new RequestTelemetry(
                 $requestId,
-                $timing['request_duration_ms'],
+                Util\Util::currentTimeMillis() - $timing['request_start_ms'],
                 $usage,
                 $httpStatus ?: null,
                 $error,
