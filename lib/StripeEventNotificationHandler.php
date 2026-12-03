@@ -2,9 +2,9 @@
 
 namespace Stripe;
 
-class StripeEventNotificationHandler extends AbstractEventNotificationHandler
+final class StripeEventNotificationHandler extends AbstractEventNotificationHandler
 {
-    /** @var string */
+    /** @var null|Util\Secret */
     private $webhookSecret;
 
     /**
@@ -14,9 +14,14 @@ class StripeEventNotificationHandler extends AbstractEventNotificationHandler
      * @param string $webhookSecret The webhook secret for verifying signatures
      * @param callable(V2\Core\EventNotification, StripeClient, UnhandledNotificationDetails): void $fallbackCallback A callback that's invoked for unhandled events
      */
-    public function __construct($client, $webhookSecret, $fallbackCallback)
-    {
-        if (empty($webhookSecret)) {
+    public function __construct(
+        $client,
+        #[\SensitiveParameter]
+        $webhookSecret,
+        $fallbackCallback
+    ) {
+        $webhookSecret = Util\Secret::protect($webhookSecret);
+        if (empty(Util\Secret::unwrap($webhookSecret))) {
             throw new Exception\InvalidArgumentException('webhookSecret must be a non-empty string');
         }
 
@@ -57,7 +62,9 @@ class StripeEventNotificationHandler extends AbstractEventNotificationHandler
         $notif = $this->client->parseEventNotification(
             $payload,
             $sigHeader,
-            $this->webhookSecret
+            \in_array(\get_class($this->client), [StripeClient::class, BaseStripeClient::class], true)
+                ? $this->webhookSecret
+                : Util\Secret::unwrap($this->webhookSecret)
         );
 
         $this->dispatch($notif);

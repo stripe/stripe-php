@@ -21,8 +21,6 @@ abstract class AbstractEventNotificationHandler
     protected $hasHandledEvents = false;
     /** @var callable(V2\Core\EventNotification, StripeClient, UnhandledNotificationDetails): void */
     protected $fallbackCallback;
-    /** @var array<string, mixed> everything we need to duplicate a client */
-    protected $clientConfig;
     /** @var null|callable(V2\Core\EventNotification, StripeClient): bool */
     protected $preHandleCallback = null;
 
@@ -34,20 +32,28 @@ abstract class AbstractEventNotificationHandler
     {
         $this->client = $client;
         $this->fallbackCallback = $fallbackCallback;
+    }
 
-        // Extract configuration from the client for creating new instances
-        $this->clientConfig = [
-            'api_key' => $client->getApiKey(),
-            'client_id' => $client->getClientId(),
-            'stripe_account' => $client->getStripeAccount(),
-            'stripe_version' => $client->getStripeVersion(),
-            'api_base' => $client->getApiBase(),
-            'connect_base' => $client->getConnectBase(),
-            'files_base' => $client->getFilesBase(),
-            'meter_events_base' => $client->getMeterEventsBase(),
-            'max_network_retries' => $client->getMaxNetworkRetries(),
-            'app_info' => $client->getAppInfo(),
+    public function __debugInfo(): array
+    {
+        return [
+            'registeredEventTypes' => $this->getRegisteredHandlers(),
+            'client' => $this->client,
         ];
+    }
+
+    public function __serialize(): array
+    {
+        throw new \LogicException('Event notification handlers cannot be serialized or unserialized. Build a new handler at runtime.');
+    }
+
+    public function __unserialize(
+        #[\SensitiveParameter]
+        array $data
+    ): void {
+        $data = [];
+
+        throw new \LogicException('Event notification handlers cannot be serialized or unserialized. Build a new handler at runtime.');
     }
 
     /**
@@ -97,11 +103,7 @@ abstract class AbstractEventNotificationHandler
      */
     protected function createClientWithContext($context)
     {
-        $config = $this->clientConfig;
-        $config['stripe_account'] = null;
-        $config['stripe_context'] = $context;
-
-        return new StripeClient($config);
+        return $this->client->withStripeContext($context);
     }
 
     /**

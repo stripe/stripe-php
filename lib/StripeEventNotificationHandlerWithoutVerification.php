@@ -13,7 +13,7 @@ namespace Stripe;
  * Prefer StripeEventNotificationHandler::withoutVerification() or
  * $client->notificationHandlerWithoutVerification() to construct one.
  */
-class StripeEventNotificationHandlerWithoutVerification extends AbstractEventNotificationHandler
+final class StripeEventNotificationHandlerWithoutVerification extends AbstractEventNotificationHandler
 {
     /**
      * Handles an incoming webhook payload without signature verification.

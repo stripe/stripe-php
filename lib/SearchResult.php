@@ -88,8 +88,12 @@ class SearchResult extends StripeObject implements \Countable, \IteratorAggregat
      *
      * @throws Exception\ApiErrorException
      */
-    public function all($params = null, $opts = null)
-    {
+    public function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         self::_validateParams($params);
         list($url, $params) = $this->extractPathAndUpdateParams($params);
 
@@ -158,8 +162,12 @@ class SearchResult extends StripeObject implements \Countable, \IteratorAggregat
      *
      * @return SearchResult
      */
-    public static function emptySearchResult($opts = null)
-    {
+    public static function emptySearchResult(
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return SearchResult::constructFrom(['data' => []], $opts);
     }
 
@@ -186,8 +194,12 @@ class SearchResult extends StripeObject implements \Countable, \IteratorAggregat
      *
      * @throws Exception\ApiErrorException
      */
-    public function nextPage($params = null, $opts = null)
-    {
+    public function nextPage(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         if (!$this->has_more) {
             return static::emptySearchResult($opts);
         }
