@@ -23,12 +23,16 @@ class MeterEventStreamService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\TemporarySessionExpiredException
      */
-    public function create($params = null, $opts = null)
-    {
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         if (!isset($opts->apiBase)) {
             $opts->apiBase = $this->getClient()->getMeterEventsBase();
         }
-        $this->request('post', '/v2/billing/meter_event_stream', $params, $opts);
+        $this->request('post', '/v2/billing/meter_event_stream', $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 }

@@ -2,6 +2,10 @@
 
 namespace Stripe\Service;
 
+use Stripe\ApiRequestor;
+use Stripe\Util\RequestOptions;
+use Stripe\Util\Secret;
+
 class OAuthService extends AbstractService
 {
     /**
@@ -10,12 +14,20 @@ class OAuthService extends AbstractService
      * @param 'delete'|'get'|'post' $method the HTTP method
      * @param string $path the path of the request
      * @param array $params the parameters of the request
-     * @param array|\Stripe\Util\RequestOptions $opts the special modifiers of the request
+     * @param array|RequestOptions $opts the special modifiers of the request
      *
      * @return \Stripe\StripeObject the object returned by Stripe's Connect API
      */
-    protected function requestConnect($method, $path, $params, $opts)
-    {
+    protected function requestConnect(
+        $method,
+        $path,
+        #[\SensitiveParameter]
+        $params,
+        #[\SensitiveParameter]
+        $opts
+    ) {
+        $opts = RequestOptions::protect($opts);
+        $params = ApiRequestor::protectOAuthParams($path, $params);
         $opts = $this->_parseOpts($opts);
         $opts->apiBase = $this->_getBase($opts);
 
@@ -30,8 +42,12 @@ class OAuthService extends AbstractService
      *
      * @return string the URL to Stripe's OAuth form
      */
-    public function authorizeUrl($params = null, $opts = null)
-    {
+    public function authorizeUrl(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = RequestOptions::protect($opts);
         $params = $params ?: [];
 
         $opts = $this->_parseOpts($opts);
@@ -57,10 +73,20 @@ class OAuthService extends AbstractService
      *
      * @throws \Stripe\Exception\OAuth\OAuthErrorException if the request fails
      */
-    public function token($params = null, $opts = null)
-    {
+    public function token(
+        #[\SensitiveParameter]
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = RequestOptions::protect($opts);
+        $params = ApiRequestor::protectOAuthParams('/oauth/token', $params);
         $params = $params ?: [];
-        $params['client_secret'] = $this->_getClientSecret($params);
+        $params = \array_replace($params, ['client_secret' => $this->_getClientSecret($params)]);
+
+        if (self::class !== static::class) {
+            return $this->requestConnect('post', '/oauth/token', ApiRequestor::forExternalClientParams($params), RequestOptions::forExternalClient($opts));
+        }
 
         return $this->requestConnect('post', '/oauth/token', $params, $opts);
     }
@@ -75,10 +101,18 @@ class OAuthService extends AbstractService
      *
      * @throws \Stripe\Exception\OAuth\OAuthErrorException if the request fails
      */
-    public function deauthorize($params = null, $opts = null)
-    {
+    public function deauthorize(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = RequestOptions::protect($opts);
         $params = $params ?: [];
         $params['client_id'] = $this->_getClientId($params);
+
+        if (self::class !== static::class) {
+            return $this->requestConnect('post', '/oauth/deauthorize', ApiRequestor::forExternalClientParams($params), RequestOptions::forExternalClient($opts));
+        }
 
         return $this->requestConnect('post', '/oauth/deauthorize', $params, $opts);
     }
@@ -112,13 +146,13 @@ class OAuthService extends AbstractService
             return $params['client_secret'];
         }
 
-        return $this->client->getApiKey();
+        return Secret::protect($this->client->getApiKey());
     }
 
     /**
-     * @param array|\Stripe\Util\RequestOptions $opts the special modifiers of the request
+     * @param array|RequestOptions $opts the special modifiers of the request
      *
-     * @return \Stripe\Util\RequestOptions
+     * @return RequestOptions
      *
      * @throws \Stripe\Exception\InvalidArgumentException
      */
@@ -133,11 +167,11 @@ class OAuthService extends AbstractService
             }
         }
 
-        return \Stripe\Util\RequestOptions::parse($opts);
+        return RequestOptions::parse($opts);
     }
 
     /**
-     * @param \Stripe\Util\RequestOptions $opts
+     * @param RequestOptions $opts
      *
      * @return string
      */

@@ -24,8 +24,13 @@ class BalanceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($params = null, $opts = null)
-    {
-        return $this->request('get', '/v1/balance', $params, $opts);
+    public function retrieve(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('get', '/v1/balance', $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 }

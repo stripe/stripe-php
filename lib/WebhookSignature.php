@@ -2,6 +2,8 @@
 
 namespace Stripe;
 
+use Stripe\Util\Secret;
+
 abstract class WebhookSignature
 {
     const EXPECTED_SCHEME = 'v1';
@@ -23,8 +25,15 @@ abstract class WebhookSignature
      *
      * @throws Exception\SignatureVerificationException if the verification fails
      */
-    public static function verifyHeader($payload, $header, $secret, $tolerance = null)
-    {
+    public static function verifyHeader(
+        $payload,
+        $header,
+        #[\SensitiveParameter]
+        $secret,
+        $tolerance = null
+    ) {
+        $secret = Secret::protect($secret);
+
         // Extract timestamp and signatures from header
         $timestamp = self::getTimestamp($header);
         $signatures = self::getSignatures($header, self::EXPECTED_SCHEME);
@@ -42,7 +51,8 @@ abstract class WebhookSignature
                 $header
             );
         }
-        if (empty($secret) || '' === \trim($secret, " \t\r\n\f\v")) {
+        $secretValue = Secret::unwrap($secret);
+        if (empty($secretValue) || '' === \trim($secretValue, " \t\r\n\f\v")) {
             throw Exception\SignatureVerificationException::factory(
                 'No webhook secret value was provided. It should start with `whsec_`',
                 $payload,
@@ -99,16 +109,21 @@ abstract class WebhookSignature
         $maskedSecret = $metadata['secret'] ?? '';
         $maskedLength = \strlen($maskedSecret);
         $maskedSuffix = \substr($maskedSecret, -4);
-        $secretLength = \strlen($secret);
-        $secretSuffix = \substr($secret, -4);
+        $secretValue = Secret::unwrap($secret);
+        $secretLength = \strlen($secretValue);
+        $secretSuffix = \substr($secretValue, -4);
         if (false !== \strpos($maskedSecret, '*') && ($secretLength !== $maskedLength || $secretSuffix !== $maskedSuffix)) {
             $dashboardUrl = 'https://dashboard.stripe.com/webhooks';
             if (isset($metadata['destination'])) {
                 $dashboardUrl .= '/' . \urlencode($metadata['destination']);
             }
 
+            $suffixDetail = $secretLength > 4 && 1 === \preg_match('/\A[a-zA-Z0-9]{4}\z/', $secretSuffix)
+                ? " and ends in `{$secretSuffix}`"
+                : '';
+
             return "Webhook signature verification failed. This request may not have originated from Stripe.\n\n"
-                . "The signing secret you provided is {$secretLength} characters long and ends in `{$secretSuffix}`. "
+                . "The signing secret you provided is {$secretLength} characters long{$suffixDetail}. "
                 . "However, the signing secret for this destination is {$maskedLength} characters long "
                 . "and looks like `{$maskedSecret}`. Ensure you're using the signing secret for this "
                 . "destination, as shown on the Dashboard: {$dashboardUrl}\n\n"
@@ -223,8 +238,14 @@ abstract class WebhookSignature
      *
      * @return string the full `Stripe-Signature` header value
      */
-    public static function generateSignatureHeader($payload, $secret, $timestamp = null)
-    {
+    public static function generateSignatureHeader(
+        $payload,
+        #[\SensitiveParameter]
+        $secret,
+        $timestamp = null
+    ) {
+        $secret = Secret::protect($secret);
+
         if (null === $timestamp) {
             $timestamp = \time();
         }
@@ -247,6 +268,6 @@ abstract class WebhookSignature
      */
     private static function computeSignature($payload, $secret)
     {
-        return \hash_hmac('sha256', $payload, $secret);
+        return \hash_hmac('sha256', $payload, Secret::unwrap($secret));
     }
 }

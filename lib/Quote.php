@@ -72,12 +72,16 @@ class Quote extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function create($params = null, $options = null)
-    {
+    public static function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $options = null
+    ) {
+        $options = Util\RequestOptions::protect($options);
         self::_validateParams($params);
         $url = static::classUrl();
 
-        list($response, $opts) = static::_staticRequest('post', $url, $params, $options);
+        list($response, $opts) = static::_staticRequest('post', $url, $params, Util\RequestOptions::forExternalClient($options));
         $obj = Util\Util::convertToStripeObject($response->json, $opts);
         $obj->setLastResponse($response);
 
@@ -94,11 +98,15 @@ class Quote extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function all($params = null, $opts = null)
-    {
+    public static function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = static::classUrl();
 
-        return static::_requestPage($url, Collection::class, $params, $opts);
+        return static::_requestPage($url, Collection::class, $params, Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -111,8 +119,12 @@ class Quote extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieve($id, $opts = null)
-    {
+    public static function retrieve(
+        $id,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $opts = Util\RequestOptions::parse($opts);
         $instance = new static($id, $opts);
         $instance->refresh();
@@ -131,12 +143,17 @@ class Quote extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function update($id, $params = null, $opts = null)
-    {
+    public static function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         self::_validateParams($params);
         $url = static::resourceUrl($id);
 
-        list($response, $opts) = static::_staticRequest('post', $url, $params, $opts);
+        list($response, $opts) = static::_staticRequest('post', $url, $params, Util\RequestOptions::forExternalClient($opts));
         $obj = Util\Util::convertToStripeObject($response->json, $opts);
         $obj->setLastResponse($response);
 
@@ -151,10 +168,14 @@ class Quote extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function accept($params = null, $opts = null)
-    {
+    public function accept(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/accept';
-        list($response, $opts) = $this->_request('post', $url, $params, $opts);
+        list($response, $opts) = $this->_request('post', $url, $params, Util\RequestOptions::forExternalClient($opts));
         $this->refreshFrom($response, $opts);
 
         return $this;
@@ -168,10 +189,14 @@ class Quote extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function cancel($params = null, $opts = null)
-    {
+    public function cancel(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/cancel';
-        list($response, $opts) = $this->_request('post', $url, $params, $opts);
+        list($response, $opts) = $this->_request('post', $url, $params, Util\RequestOptions::forExternalClient($opts));
         $this->refreshFrom($response, $opts);
 
         return $this;
@@ -185,10 +210,14 @@ class Quote extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function finalizeQuote($params = null, $opts = null)
-    {
+    public function finalizeQuote(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/finalize';
-        list($response, $opts) = $this->_request('post', $url, $params, $opts);
+        list($response, $opts) = $this->_request('post', $url, $params, Util\RequestOptions::forExternalClient($opts));
         $this->refreshFrom($response, $opts);
 
         return $this;
@@ -203,10 +232,15 @@ class Quote extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function allComputedUpfrontLineItems($id, $params = null, $opts = null)
-    {
+    public static function allComputedUpfrontLineItems(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = static::resourceUrl($id) . '/computed_upfront_line_items';
-        list($response, $opts) = static::_staticRequest('get', $url, $params, $opts);
+        list($response, $opts) = static::_staticRequest('get', $url, $params, Util\RequestOptions::forExternalClient($opts));
         $obj = Util\Util::convertToStripeObject($response->json, $opts);
         $obj->setLastResponse($response);
 
@@ -222,10 +256,15 @@ class Quote extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function allLineItems($id, $params = null, $opts = null)
-    {
+    public static function allLineItems(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = static::resourceUrl($id) . '/line_items';
-        list($response, $opts) = static::_staticRequest('get', $url, $params, $opts);
+        list($response, $opts) = static::_staticRequest('get', $url, $params, Util\RequestOptions::forExternalClient($opts));
         $obj = Util\Util::convertToStripeObject($response->json, $opts);
         $obj->setLastResponse($response);
 
@@ -241,13 +280,18 @@ class Quote extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function pdf($readBodyChunkCallable, $params = null, $opts = null)
-    {
+    public function pdf(
+        $readBodyChunkCallable,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $opts = Util\RequestOptions::parse($opts);
         if (!isset($opts->apiBase)) {
             $opts->apiBase = Stripe::$apiUploadBase;
         }
         $url = $this->instanceUrl() . '/pdf';
-        $this->_requestStream('get', $url, $readBodyChunkCallable, $params, $opts);
+        $this->_requestStream('get', $url, $readBodyChunkCallable, $params, Util\RequestOptions::forExternalClient($opts));
     }
 }

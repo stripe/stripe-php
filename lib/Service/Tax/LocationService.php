@@ -28,9 +28,14 @@ class LocationService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function all($params = null, $opts = null)
-    {
-        return $this->requestCollection('get', '/v1/tax/locations', $params, $opts);
+    public function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->requestCollection('get', '/v1/tax/locations', $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -45,9 +50,14 @@ class LocationService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function create($params = null, $opts = null)
-    {
-        return $this->request('post', '/v1/tax/locations', $params, $opts);
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', '/v1/tax/locations', $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -66,8 +76,14 @@ class LocationService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
-        return $this->request('get', $this->buildPath('/v1/tax/locations/%s', $id), $params, $opts);
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('get', $this->buildPath('/v1/tax/locations/%s', $id), $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 }

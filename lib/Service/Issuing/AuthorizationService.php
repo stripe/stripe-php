@@ -23,9 +23,14 @@ class AuthorizationService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function all($params = null, $opts = null)
-    {
-        return $this->requestCollection('get', '/v1/issuing/authorizations', $params, $opts);
+    public function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->requestCollection('get', '/v1/issuing/authorizations', $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -46,9 +51,15 @@ class AuthorizationService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function approve($id, $params = null, $opts = null)
-    {
-        return $this->request('post', $this->buildPath('/v1/issuing/authorizations/%s/approve', $id), $params, $opts);
+    public function approve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', $this->buildPath('/v1/issuing/authorizations/%s/approve', $id), $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -69,9 +80,15 @@ class AuthorizationService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function decline($id, $params = null, $opts = null)
-    {
-        return $this->request('post', $this->buildPath('/v1/issuing/authorizations/%s/decline', $id), $params, $opts);
+    public function decline(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', $this->buildPath('/v1/issuing/authorizations/%s/decline', $id), $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -85,9 +102,15 @@ class AuthorizationService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
-        return $this->request('get', $this->buildPath('/v1/issuing/authorizations/%s', $id), $params, $opts);
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('get', $this->buildPath('/v1/issuing/authorizations/%s', $id), $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -103,8 +126,14 @@ class AuthorizationService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function update($id, $params = null, $opts = null)
-    {
-        return $this->request('post', $this->buildPath('/v1/issuing/authorizations/%s', $id), $params, $opts);
+    public function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', $this->buildPath('/v1/issuing/authorizations/%s', $id), $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 }

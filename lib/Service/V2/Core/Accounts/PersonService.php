@@ -22,9 +22,15 @@ class PersonService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\RateLimitException
      */
-    public function all($id, $params = null, $opts = null)
-    {
-        return $this->requestCollection('get', $this->buildPath('/v2/core/accounts/%s/persons', $id), $params, $opts, [
+    public function all(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->requestCollection('get', $this->buildPath('/v2/core/accounts/%s/persons', $id), $params, \Stripe\Util\RequestOptions::forExternalClient($opts), [
             'response_schema' => [
                 'kind' => 'object',
                 'fields' => [
@@ -61,9 +67,15 @@ class PersonService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\RateLimitException
      */
-    public function create($id, $params = null, $opts = null)
-    {
-        return $this->request('post', $this->buildPath('/v2/core/accounts/%s/persons', $id), $params, $opts, [
+    public function create(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', $this->buildPath('/v2/core/accounts/%s/persons', $id), $params, \Stripe\Util\RequestOptions::forExternalClient($opts), [
             'request_schema' => [
                 'kind' => 'object',
                 'fields' => [
@@ -101,9 +113,16 @@ class PersonService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\RateLimitException
      */
-    public function delete($parentId, $id, $params = null, $opts = null)
-    {
-        return $this->request('delete', $this->buildPath('/v2/core/accounts/%s/persons/%s', $parentId, $id), $params, $opts);
+    public function delete(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('delete', $this->buildPath('/v2/core/accounts/%s/persons/%s', $parentId, $id), $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -118,9 +137,16 @@ class PersonService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\RateLimitException
      */
-    public function retrieve($parentId, $id, $params = null, $opts = null)
-    {
-        return $this->request('get', $this->buildPath('/v2/core/accounts/%s/persons/%s', $parentId, $id), $params, $opts, [
+    public function retrieve(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('get', $this->buildPath('/v2/core/accounts/%s/persons/%s', $parentId, $id), $params, \Stripe\Util\RequestOptions::forExternalClient($opts), [
             'response_schema' => [
                 'kind' => 'object',
                 'fields' => [
@@ -147,9 +173,16 @@ class PersonService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\RateLimitException
      */
-    public function update($parentId, $id, $params = null, $opts = null)
-    {
-        return $this->request('post', $this->buildPath('/v2/core/accounts/%s/persons/%s', $parentId, $id), $params, $opts, [
+    public function update(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', $this->buildPath('/v2/core/accounts/%s/persons/%s', $parentId, $id), $params, \Stripe\Util\RequestOptions::forExternalClient($opts), [
             'request_schema' => [
                 'kind' => 'object',
                 'fields' => [

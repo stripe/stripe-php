@@ -23,9 +23,15 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function addLines($id, $params = null, $opts = null)
-    {
-        return $this->request('post', $this->buildPath('/v1/invoices/%s/add_lines', $id), $params, $opts);
+    public function addLines(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', $this->buildPath('/v1/invoices/%s/add_lines', $id), $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -40,9 +46,14 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function all($params = null, $opts = null)
-    {
-        return $this->requestCollection('get', '/v1/invoices', $params, $opts);
+    public function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->requestCollection('get', '/v1/invoices', $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -59,9 +70,15 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function allLines($parentId, $params = null, $opts = null)
-    {
-        return $this->requestCollection('get', $this->buildPath('/v1/invoices/%s/lines', $parentId), $params, $opts);
+    public function allLines(
+        $parentId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->requestCollection('get', $this->buildPath('/v1/invoices/%s/lines', $parentId), $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -87,9 +104,15 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function attachPayment($id, $params = null, $opts = null)
-    {
-        return $this->request('post', $this->buildPath('/v1/invoices/%s/attach_payment', $id), $params, $opts);
+    public function attachPayment(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', $this->buildPath('/v1/invoices/%s/attach_payment', $id), $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -105,9 +128,14 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function create($params = null, $opts = null)
-    {
-        return $this->request('post', '/v1/invoices', $params, $opts);
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', '/v1/invoices', $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -146,9 +174,14 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function createPreview($params = null, $opts = null)
-    {
-        return $this->request('post', '/v1/invoices/create_preview', $params, $opts);
+    public function createPreview(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', '/v1/invoices/create_preview', $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -165,9 +198,15 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function delete($id, $params = null, $opts = null)
-    {
-        return $this->request('delete', $this->buildPath('/v1/invoices/%s', $id), $params, $opts);
+    public function delete(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('delete', $this->buildPath('/v1/invoices/%s', $id), $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -183,9 +222,15 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function finalizeInvoice($id, $params = null, $opts = null)
-    {
-        return $this->request('post', $this->buildPath('/v1/invoices/%s/finalize', $id), $params, $opts);
+    public function finalizeInvoice(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', $this->buildPath('/v1/invoices/%s/finalize', $id), $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -200,9 +245,15 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function markUncollectible($id, $params = null, $opts = null)
-    {
-        return $this->request('post', $this->buildPath('/v1/invoices/%s/mark_uncollectible', $id), $params, $opts);
+    public function markUncollectible(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', $this->buildPath('/v1/invoices/%s/mark_uncollectible', $id), $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -220,9 +271,15 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function pay($id, $params = null, $opts = null)
-    {
-        return $this->request('post', $this->buildPath('/v1/invoices/%s/pay', $id), $params, $opts);
+    public function pay(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', $this->buildPath('/v1/invoices/%s/pay', $id), $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -237,9 +294,15 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function removeLines($id, $params = null, $opts = null)
-    {
-        return $this->request('post', $this->buildPath('/v1/invoices/%s/remove_lines', $id), $params, $opts);
+    public function removeLines(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', $this->buildPath('/v1/invoices/%s/remove_lines', $id), $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -253,9 +316,15 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
-        return $this->request('get', $this->buildPath('/v1/invoices/%s', $id), $params, $opts);
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('get', $this->buildPath('/v1/invoices/%s', $id), $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -273,9 +342,14 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function search($params = null, $opts = null)
-    {
-        return $this->requestSearchResult('get', '/v1/invoices/search', $params, $opts);
+    public function search(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->requestSearchResult('get', '/v1/invoices/search', $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -296,9 +370,15 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function sendInvoice($id, $params = null, $opts = null)
-    {
-        return $this->request('post', $this->buildPath('/v1/invoices/%s/send', $id), $params, $opts);
+    public function sendInvoice(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', $this->buildPath('/v1/invoices/%s/send', $id), $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -321,9 +401,15 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function update($id, $params = null, $opts = null)
-    {
-        return $this->request('post', $this->buildPath('/v1/invoices/%s', $id), $params, $opts);
+    public function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', $this->buildPath('/v1/invoices/%s', $id), $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -343,9 +429,16 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function updateLine($parentId, $id, $params = null, $opts = null)
-    {
-        return $this->request('post', $this->buildPath('/v1/invoices/%s/lines/%s', $parentId, $id), $params, $opts);
+    public function updateLine(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', $this->buildPath('/v1/invoices/%s/lines/%s', $parentId, $id), $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -360,9 +453,15 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function updateLines($id, $params = null, $opts = null)
-    {
-        return $this->request('post', $this->buildPath('/v1/invoices/%s/update_lines', $id), $params, $opts);
+    public function updateLines(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', $this->buildPath('/v1/invoices/%s/update_lines', $id), $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -385,8 +484,14 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function voidInvoice($id, $params = null, $opts = null)
-    {
-        return $this->request('post', $this->buildPath('/v1/invoices/%s/void', $id), $params, $opts);
+    public function voidInvoice(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', $this->buildPath('/v1/invoices/%s/void', $id), $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 }

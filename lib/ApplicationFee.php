@@ -44,11 +44,15 @@ class ApplicationFee extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function all($params = null, $opts = null)
-    {
+    public static function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = static::classUrl();
 
-        return static::_requestPage($url, Collection::class, $params, $opts);
+        return static::_requestPage($url, Collection::class, $params, Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -62,8 +66,12 @@ class ApplicationFee extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieve($id, $opts = null)
-    {
+    public static function retrieve(
+        $id,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $opts = Util\RequestOptions::parse($opts);
         $instance = new static($id, $opts);
         $instance->refresh();
@@ -82,9 +90,15 @@ class ApplicationFee extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function allRefunds($id, $params = null, $opts = null)
-    {
-        return self::_allNestedResources($id, static::PATH_REFUNDS, $params, $opts);
+    public static function allRefunds(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
+        return self::_allNestedResources($id, static::PATH_REFUNDS, $params, Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -96,9 +110,15 @@ class ApplicationFee extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function createRefund($id, $params = null, $opts = null)
-    {
-        return self::_createNestedResource($id, static::PATH_REFUNDS, $params, $opts);
+    public static function createRefund(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
+        return self::_createNestedResource($id, static::PATH_REFUNDS, $params, Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -111,9 +131,16 @@ class ApplicationFee extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieveRefund($id, $refundId, $params = null, $opts = null)
-    {
-        return self::_retrieveNestedResource($id, static::PATH_REFUNDS, $refundId, $params, $opts);
+    public static function retrieveRefund(
+        $id,
+        $refundId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
+        return self::_retrieveNestedResource($id, static::PATH_REFUNDS, $refundId, $params, Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -126,8 +153,15 @@ class ApplicationFee extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function updateRefund($id, $refundId, $params = null, $opts = null)
-    {
-        return self::_updateNestedResource($id, static::PATH_REFUNDS, $refundId, $params, $opts);
+    public static function updateRefund(
+        $id,
+        $refundId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
+        return self::_updateNestedResource($id, static::PATH_REFUNDS, $refundId, $params, Util\RequestOptions::forExternalClient($opts));
     }
 }

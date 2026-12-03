@@ -31,12 +31,16 @@ class EphemeralKey extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function delete($params = null, $opts = null)
-    {
+    public function delete(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         self::_validateParams($params);
 
         $url = $this->instanceUrl();
-        list($response, $opts) = $this->_request('delete', $url, $params, $opts);
+        list($response, $opts) = $this->_request('delete', $url, $params, Util\RequestOptions::forExternalClient($opts));
         $this->refreshFrom($response, $opts);
 
         return $this;
@@ -55,12 +59,16 @@ class EphemeralKey extends ApiResource
      * @throws Exception\InvalidArgumentException if stripe_version is missing
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function create($params = null, $opts = null)
-    {
-        if (!$opts || !isset($opts['stripe_version'])) {
+    public static function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+        if (!$opts || $opts instanceof Util\Secret || !isset($opts['stripe_version'])) {
             throw new Exception\InvalidArgumentException('stripe_version must be specified to create an ephemeral key');
         }
 
-        return self::_create($params, $opts);
+        return self::_create($params, Util\RequestOptions::forExternalClient($opts));
     }
 }

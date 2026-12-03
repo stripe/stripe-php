@@ -88,12 +88,16 @@ class SearchResult extends StripeObject implements \Countable, \IteratorAggregat
      *
      * @throws Exception\ApiErrorException
      */
-    public function all($params = null, $opts = null)
-    {
+    public function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         self::_validateParams($params);
         list($url, $params) = $this->extractPathAndUpdateParams($params);
 
-        list($response, $opts) = $this->_request('get', $url, $params, $opts);
+        list($response, $opts) = $this->_request('get', $url, $params, Util\RequestOptions::forExternalClient($opts));
         $obj = Util\Util::convertToStripeObject($response, $opts);
         if (!$obj instanceof SearchResult) {
             throw new Exception\UnexpectedValueException(
@@ -158,8 +162,12 @@ class SearchResult extends StripeObject implements \Countable, \IteratorAggregat
      *
      * @return SearchResult
      */
-    public static function emptySearchResult($opts = null)
-    {
+    public static function emptySearchResult(
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return SearchResult::constructFrom(['data' => []], $opts);
     }
 
@@ -186,10 +194,14 @@ class SearchResult extends StripeObject implements \Countable, \IteratorAggregat
      *
      * @throws Exception\ApiErrorException
      */
-    public function nextPage($params = null, $opts = null)
-    {
+    public function nextPage(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         if (!$this->has_more) {
-            return static::emptySearchResult($opts);
+            return static::emptySearchResult(Util\RequestOptions::forExternalClient($opts));
         }
 
         $params = \array_merge(
@@ -198,7 +210,7 @@ class SearchResult extends StripeObject implements \Countable, \IteratorAggregat
             $params ?: []
         );
 
-        return $this->all($params, $opts);
+        return $this->all($params, Util\RequestOptions::forExternalClient($opts));
     }
 
     /**

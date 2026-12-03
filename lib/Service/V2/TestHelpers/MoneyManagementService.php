@@ -22,8 +22,13 @@ class MoneyManagementService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function recipientVerifications($params = null, $opts = null)
-    {
-        return $this->request('post', '/v2/test_helpers/money_management/recipient_verifications', $params, $opts);
+    public function recipientVerifications(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', '/v2/test_helpers/money_management/recipient_verifications', $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 }

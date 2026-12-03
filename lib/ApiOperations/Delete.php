@@ -17,13 +17,17 @@ trait Delete
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function delete($params = null, $opts = null)
-    {
+    public function delete(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         self::_validateParams($params);
 
         $url = $this->instanceUrl();
-        list($response, $opts) = $this->_request('delete', $url, $params, $opts);
-        $this->refreshFrom($response, $opts);
+        list($response, $opts) = $this->_request('delete', $url, $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
+        $this->refreshFrom($response, \Stripe\Util\RequestOptions::forExternalClient($opts));
 
         return $this;
     }

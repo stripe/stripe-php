@@ -24,6 +24,7 @@ class StripeEventNotificationHandlerWithoutVerification extends AbstractEventNot
      */
     public function handle($payload)
     {
+        $this->assertRuntimeHandler();
         $this->hasHandledEvents = true;
 
         $notif = $this->client->parseEventNotificationWithoutVerification($payload);

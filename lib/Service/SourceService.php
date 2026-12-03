@@ -22,9 +22,15 @@ class SourceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function allSourceTransactions($id, $params = null, $opts = null)
-    {
-        return $this->requestCollection('get', $this->buildPath('/v1/sources/%s/source_transactions', $id), $params, $opts);
+    public function allSourceTransactions(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->requestCollection('get', $this->buildPath('/v1/sources/%s/source_transactions', $id), $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -37,9 +43,14 @@ class SourceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function create($params = null, $opts = null)
-    {
-        return $this->request('post', '/v1/sources', $params, $opts);
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', '/v1/sources', $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -54,9 +65,16 @@ class SourceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function detach($parentId, $id, $params = null, $opts = null)
-    {
-        return $this->request('delete', $this->buildPath('/v1/customers/%s/sources/%s', $parentId, $id), $params, $opts);
+    public function detach(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('delete', $this->buildPath('/v1/customers/%s/sources/%s', $parentId, $id), $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -72,9 +90,15 @@ class SourceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
-        return $this->request('get', $this->buildPath('/v1/sources/%s', $id), $params, $opts);
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('get', $this->buildPath('/v1/sources/%s', $id), $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -94,9 +118,15 @@ class SourceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function update($id, $params = null, $opts = null)
-    {
-        return $this->request('post', $this->buildPath('/v1/sources/%s', $id), $params, $opts);
+    public function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', $this->buildPath('/v1/sources/%s', $id), $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -110,8 +140,14 @@ class SourceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function verify($id, $params = null, $opts = null)
-    {
-        return $this->request('post', $this->buildPath('/v1/sources/%s/verify', $id), $params, $opts);
+    public function verify(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', $this->buildPath('/v1/sources/%s/verify', $id), $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 }

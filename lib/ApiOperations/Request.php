@@ -38,10 +38,18 @@ trait Request
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    protected function _request($method, $url, $params = [], $options = null, $usage = [], $apiMode = 'v1')
-    {
+    protected function _request(
+        $method,
+        $url,
+        $params = [],
+        #[\SensitiveParameter]
+        $options = null,
+        $usage = [],
+        $apiMode = 'v1'
+    ) {
+        $options = \Stripe\Util\RequestOptions::protect($options);
         $opts = $this->_opts->merge($options);
-        list($resp, $options) = static::_staticRequest($method, $url, $params, $opts, $usage, $apiMode);
+        list($resp, $options) = static::_staticRequest($method, $url, $params, \Stripe\Util\RequestOptions::forExternalClient($opts), $usage, $apiMode);
         $this->setLastResponse($resp);
 
         return [$resp->json, $options];
@@ -58,11 +66,18 @@ trait Request
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    protected static function _requestPage($url, $resultClass, $params = null, $options = null, $usage = [])
-    {
+    protected static function _requestPage(
+        $url,
+        $resultClass,
+        $params = null,
+        #[\SensitiveParameter]
+        $options = null,
+        $usage = []
+    ) {
+        $options = \Stripe\Util\RequestOptions::protect($options);
         self::_validateParams($params);
 
-        list($response, $opts) = static::_staticRequest('get', $url, $params, $options, $usage);
+        list($response, $opts) = static::_staticRequest('get', $url, $params, \Stripe\Util\RequestOptions::forExternalClient($options), $usage);
         $obj = \Stripe\Util\Util::convertToStripeObject($response->json, $opts);
         if (!$obj instanceof $resultClass) {
             throw new \Stripe\Exception\UnexpectedValueException(
@@ -85,10 +100,18 @@ trait Request
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    protected function _requestStream($method, $url, $readBodyChunk, $params = [], $options = null, $usage = [])
-    {
+    protected function _requestStream(
+        $method,
+        $url,
+        $readBodyChunk,
+        $params = [],
+        #[\SensitiveParameter]
+        $options = null,
+        $usage = []
+    ) {
+        $options = \Stripe\Util\RequestOptions::protect($options);
         $opts = $this->_opts->merge($options);
-        static::_staticStreamingRequest($method, $url, $readBodyChunk, $params, $opts, $usage);
+        static::_staticStreamingRequest($method, $url, $readBodyChunk, $params, \Stripe\Util\RequestOptions::forExternalClient($opts), $usage);
     }
 
     /**
@@ -103,11 +126,19 @@ trait Request
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    protected static function _staticRequest($method, $url, $params, $options, $usage = [], $apiMode = 'v1')
-    {
+    protected static function _staticRequest(
+        $method,
+        $url,
+        $params,
+        #[\SensitiveParameter]
+        $options,
+        $usage = [],
+        $apiMode = 'v1'
+    ) {
+        $options = \Stripe\Util\RequestOptions::protect($options);
         $opts = \Stripe\Util\RequestOptions::parse($options);
         $baseUrl = isset($opts->apiBase) ? $opts->apiBase : static::baseUrl();
-        $requestor = new \Stripe\ApiRequestor($opts->apiKey, $baseUrl);
+        $requestor = new \Stripe\ApiRequestor($opts->apiKeySecret(), $baseUrl);
         list($response, $opts->apiKey) = $requestor->request($method, $url, $params, $opts->headers, $apiMode, $usage);
         $opts->discardNonPersistentHeaders();
 
@@ -124,11 +155,19 @@ trait Request
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    protected static function _staticStreamingRequest($method, $url, $readBodyChunk, $params, $options, $usage = [])
-    {
+    protected static function _staticStreamingRequest(
+        $method,
+        $url,
+        $readBodyChunk,
+        $params,
+        #[\SensitiveParameter]
+        $options,
+        $usage = []
+    ) {
+        $options = \Stripe\Util\RequestOptions::protect($options);
         $opts = \Stripe\Util\RequestOptions::parse($options);
         $baseUrl = isset($opts->apiBase) ? $opts->apiBase : static::baseUrl();
-        $requestor = new \Stripe\ApiRequestor($opts->apiKey, $baseUrl);
+        $requestor = new \Stripe\ApiRequestor($opts->apiKeySecret(), $baseUrl);
         $requestor->requestStream($method, $url, $readBodyChunk, $params, $opts->headers);
     }
 }

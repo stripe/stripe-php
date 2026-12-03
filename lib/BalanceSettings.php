@@ -26,8 +26,11 @@ class BalanceSettings extends SingletonApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieve($opts = null)
-    {
+    public static function retrieve(
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $opts = Util\RequestOptions::parse($opts);
         $instance = new static(null, $opts);
         $instance->refresh();
@@ -47,12 +50,17 @@ class BalanceSettings extends SingletonApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function update($id, $params = null, $opts = null)
-    {
+    public static function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         self::_validateParams($params);
         $url = static::resourceUrl($id);
 
-        list($response, $opts) = static::_staticRequest('post', $url, $params, $opts);
+        list($response, $opts) = static::_staticRequest('post', $url, $params, Util\RequestOptions::forExternalClient($opts));
         $obj = Util\Util::convertToStripeObject($response->json, $opts);
         $obj->setLastResponse($response);
 

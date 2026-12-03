@@ -21,8 +21,13 @@ class AssociationService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function find($params = null, $opts = null)
-    {
-        return $this->request('get', '/v1/tax/associations/find', $params, $opts);
+    public function find(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('get', '/v1/tax/associations/find', $params, \Stripe\Util\RequestOptions::forExternalClient($opts));
     }
 }

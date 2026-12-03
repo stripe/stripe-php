@@ -80,12 +80,16 @@ class Account extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function create($params = null, $options = null)
-    {
+    public static function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $options = null
+    ) {
+        $options = Util\RequestOptions::protect($options);
         self::_validateParams($params);
         $url = static::classUrl();
 
-        list($response, $opts) = static::_staticRequest('post', $url, $params, $options);
+        list($response, $opts) = static::_staticRequest('post', $url, $params, Util\RequestOptions::forExternalClient($options));
         $obj = Util\Util::convertToStripeObject($response->json, $opts);
         $obj->setLastResponse($response);
 
@@ -113,12 +117,16 @@ class Account extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function delete($params = null, $opts = null)
-    {
+    public function delete(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         self::_validateParams($params);
 
         $url = $this->instanceUrl();
-        list($response, $opts) = $this->_request('delete', $url, $params, $opts);
+        list($response, $opts) = $this->_request('delete', $url, $params, Util\RequestOptions::forExternalClient($opts));
         $this->refreshFrom($response, $opts);
 
         return $this;
@@ -135,11 +143,15 @@ class Account extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function all($params = null, $opts = null)
-    {
+    public static function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = static::classUrl();
 
-        return static::_requestPage($url, Collection::class, $params, $opts);
+        return static::_requestPage($url, Collection::class, $params, Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -171,12 +183,17 @@ class Account extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function update($id, $params = null, $opts = null)
-    {
+    public static function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         self::_validateParams($params);
         $url = static::resourceUrl($id);
 
-        list($response, $opts) = static::_staticRequest('post', $url, $params, $opts);
+        list($response, $opts) = static::_staticRequest('post', $url, $params, Util\RequestOptions::forExternalClient($opts));
         $obj = Util\Util::convertToStripeObject($response->json, $opts);
         $obj->setLastResponse($response);
 
@@ -218,10 +235,14 @@ class Account extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieve($id = null, $opts = null)
-    {
-        if (!$opts && \is_string($id) && 'sk_' === \substr($id, 0, 3)) {
-            $opts = $id;
+    public static function retrieve(
+        $id = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+        if ((!$opts || ($opts instanceof Util\Secret && !$opts->reveal())) && \is_string($id) && 'sk_' === \substr($id, 0, 3)) {
+            $opts = Util\RequestOptions::protect($id);
             $id = null;
         }
 
@@ -287,8 +308,12 @@ class Account extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function deauthorize($clientId = null, $opts = null)
-    {
+    public function deauthorize(
+        $clientId = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $params = [
             'client_id' => $clientId,
             'stripe_user_id' => $this->id,
@@ -305,10 +330,14 @@ class Account extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function reject($params = null, $opts = null)
-    {
+    public function reject(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/reject';
-        list($response, $opts) = $this->_request('post', $url, $params, $opts);
+        list($response, $opts) = $this->_request('post', $url, $params, Util\RequestOptions::forExternalClient($opts));
         $this->refreshFrom($response, $opts);
 
         return $this;
@@ -322,10 +351,14 @@ class Account extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function unreject($params = null, $opts = null)
-    {
+    public function unreject(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/unreject';
-        list($response, $opts) = $this->_request('post', $url, $params, $opts);
+        list($response, $opts) = $this->_request('post', $url, $params, Util\RequestOptions::forExternalClient($opts));
         $this->refreshFrom($response, $opts);
 
         return $this;
@@ -342,9 +375,15 @@ class Account extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function allCapabilities($id, $params = null, $opts = null)
-    {
-        return self::_allNestedResources($id, static::PATH_CAPABILITIES, $params, $opts);
+    public static function allCapabilities(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
+        return self::_allNestedResources($id, static::PATH_CAPABILITIES, $params, Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -357,9 +396,16 @@ class Account extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieveCapability($id, $capabilityId, $params = null, $opts = null)
-    {
-        return self::_retrieveNestedResource($id, static::PATH_CAPABILITIES, $capabilityId, $params, $opts);
+    public static function retrieveCapability(
+        $id,
+        $capabilityId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
+        return self::_retrieveNestedResource($id, static::PATH_CAPABILITIES, $capabilityId, $params, Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -372,9 +418,16 @@ class Account extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function updateCapability($id, $capabilityId, $params = null, $opts = null)
-    {
-        return self::_updateNestedResource($id, static::PATH_CAPABILITIES, $capabilityId, $params, $opts);
+    public static function updateCapability(
+        $id,
+        $capabilityId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
+        return self::_updateNestedResource($id, static::PATH_CAPABILITIES, $capabilityId, $params, Util\RequestOptions::forExternalClient($opts));
     }
     const PATH_EXTERNAL_ACCOUNTS = '/external_accounts';
 
@@ -387,9 +440,15 @@ class Account extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function allExternalAccounts($id, $params = null, $opts = null)
-    {
-        return self::_allNestedResources($id, static::PATH_EXTERNAL_ACCOUNTS, $params, $opts);
+    public static function allExternalAccounts(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
+        return self::_allNestedResources($id, static::PATH_EXTERNAL_ACCOUNTS, $params, Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -401,9 +460,15 @@ class Account extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function createExternalAccount($id, $params = null, $opts = null)
-    {
-        return self::_createNestedResource($id, static::PATH_EXTERNAL_ACCOUNTS, $params, $opts);
+    public static function createExternalAccount(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
+        return self::_createNestedResource($id, static::PATH_EXTERNAL_ACCOUNTS, $params, Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -416,9 +481,16 @@ class Account extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function deleteExternalAccount($id, $externalAccountId, $params = null, $opts = null)
-    {
-        return self::_deleteNestedResource($id, static::PATH_EXTERNAL_ACCOUNTS, $externalAccountId, $params, $opts);
+    public static function deleteExternalAccount(
+        $id,
+        $externalAccountId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
+        return self::_deleteNestedResource($id, static::PATH_EXTERNAL_ACCOUNTS, $externalAccountId, $params, Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -431,9 +503,16 @@ class Account extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieveExternalAccount($id, $externalAccountId, $params = null, $opts = null)
-    {
-        return self::_retrieveNestedResource($id, static::PATH_EXTERNAL_ACCOUNTS, $externalAccountId, $params, $opts);
+    public static function retrieveExternalAccount(
+        $id,
+        $externalAccountId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
+        return self::_retrieveNestedResource($id, static::PATH_EXTERNAL_ACCOUNTS, $externalAccountId, $params, Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -446,9 +525,16 @@ class Account extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function updateExternalAccount($id, $externalAccountId, $params = null, $opts = null)
-    {
-        return self::_updateNestedResource($id, static::PATH_EXTERNAL_ACCOUNTS, $externalAccountId, $params, $opts);
+    public static function updateExternalAccount(
+        $id,
+        $externalAccountId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
+        return self::_updateNestedResource($id, static::PATH_EXTERNAL_ACCOUNTS, $externalAccountId, $params, Util\RequestOptions::forExternalClient($opts));
     }
     const PATH_LOGIN_LINKS = '/login_links';
 
@@ -461,9 +547,15 @@ class Account extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function createLoginLink($id, $params = null, $opts = null)
-    {
-        return self::_createNestedResource($id, static::PATH_LOGIN_LINKS, $params, $opts);
+    public static function createLoginLink(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
+        return self::_createNestedResource($id, static::PATH_LOGIN_LINKS, $params, Util\RequestOptions::forExternalClient($opts));
     }
     const PATH_PERSONS = '/persons';
 
@@ -476,9 +568,15 @@ class Account extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function allPersons($id, $params = null, $opts = null)
-    {
-        return self::_allNestedResources($id, static::PATH_PERSONS, $params, $opts);
+    public static function allPersons(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
+        return self::_allNestedResources($id, static::PATH_PERSONS, $params, Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -490,9 +588,15 @@ class Account extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function createPerson($id, $params = null, $opts = null)
-    {
-        return self::_createNestedResource($id, static::PATH_PERSONS, $params, $opts);
+    public static function createPerson(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
+        return self::_createNestedResource($id, static::PATH_PERSONS, $params, Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -505,9 +609,16 @@ class Account extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function deletePerson($id, $personId, $params = null, $opts = null)
-    {
-        return self::_deleteNestedResource($id, static::PATH_PERSONS, $personId, $params, $opts);
+    public static function deletePerson(
+        $id,
+        $personId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
+        return self::_deleteNestedResource($id, static::PATH_PERSONS, $personId, $params, Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -520,9 +631,16 @@ class Account extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrievePerson($id, $personId, $params = null, $opts = null)
-    {
-        return self::_retrieveNestedResource($id, static::PATH_PERSONS, $personId, $params, $opts);
+    public static function retrievePerson(
+        $id,
+        $personId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
+        return self::_retrieveNestedResource($id, static::PATH_PERSONS, $personId, $params, Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -535,8 +653,15 @@ class Account extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function updatePerson($id, $personId, $params = null, $opts = null)
-    {
-        return self::_updateNestedResource($id, static::PATH_PERSONS, $personId, $params, $opts);
+    public static function updatePerson(
+        $id,
+        $personId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
+        return self::_updateNestedResource($id, static::PATH_PERSONS, $personId, $params, Util\RequestOptions::forExternalClient($opts));
     }
 }

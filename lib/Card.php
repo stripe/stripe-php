@@ -66,12 +66,16 @@ class Card extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function delete($params = null, $opts = null)
-    {
+    public function delete(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         self::_validateParams($params);
 
         $url = $this->instanceUrl();
-        list($response, $opts) = $this->_request('delete', $url, $params, $opts);
+        list($response, $opts) = $this->_request('delete', $url, $params, Util\RequestOptions::forExternalClient($opts));
         $this->refreshFrom($response, $opts);
 
         return $this;
@@ -137,8 +141,12 @@ class Card extends ApiResource
      *
      * @throws Exception\BadMethodCallException
      */
-    public static function retrieve($_id, $_opts = null)
-    {
+    public static function retrieve(
+        $_id,
+        #[\SensitiveParameter]
+        $_opts = null
+    ) {
+        $_opts = Util\RequestOptions::protect($_opts);
         $msg = 'Cards cannot be retrieved without a customer ID or an '
                . 'account ID. Retrieve a card using '
                . "`Customer::retrieveSource('customer_id', 'card_id')` or "
@@ -154,8 +162,13 @@ class Card extends ApiResource
      *
      * @throws Exception\BadMethodCallException
      */
-    public static function update($_id, $_params = null, $_options = null)
-    {
+    public static function update(
+        $_id,
+        $_params = null,
+        #[\SensitiveParameter]
+        $_options = null
+    ) {
+        $_options = Util\RequestOptions::protect($_options);
         $msg = 'Cards cannot be updated without a customer ID or an '
                . 'account ID. Update a card using '
                . "`Customer::updateSource('customer_id', 'card_id', "
@@ -176,12 +189,15 @@ class Card extends ApiResource
      *     future major version of the library. Use the static method `update`
      *     on the resource instead.
      */
-    public function save($opts = null)
-    {
+    public function save(
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $params = $this->serializeParameters();
         if (\count($params) > 0) {
             $url = $this->instanceUrl();
-            list($response, $opts) = $this->_request('post', $url, $params, $opts, ['save']);
+            list($response, $opts) = $this->_request('post', $url, $params, Util\RequestOptions::forExternalClient($opts), ['save']);
             $this->refreshFrom($response, $opts);
         }
 

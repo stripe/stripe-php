@@ -21,10 +21,10 @@ abstract class AbstractEventNotificationHandler
     protected $hasHandledEvents = false;
     /** @var callable(V2\Core\EventNotification, StripeClient, UnhandledNotificationDetails): void */
     protected $fallbackCallback;
-    /** @var array<string, mixed> everything we need to duplicate a client */
-    protected $clientConfig;
     /** @var null|callable(V2\Core\EventNotification, StripeClient): bool */
     protected $preHandleCallback = null;
+    /** @var bool */
+    private $restored = false;
 
     /**
      * @param StripeClient $client The Stripe client to use for API interactions
@@ -34,20 +34,34 @@ abstract class AbstractEventNotificationHandler
     {
         $this->client = $client;
         $this->fallbackCallback = $fallbackCallback;
+    }
 
-        // Extract configuration from the client for creating new instances
-        $this->clientConfig = [
-            'api_key' => $client->getApiKey(),
-            'client_id' => $client->getClientId(),
-            'stripe_account' => $client->getStripeAccount(),
-            'stripe_version' => $client->getStripeVersion(),
-            'api_base' => $client->getApiBase(),
-            'connect_base' => $client->getConnectBase(),
-            'files_base' => $client->getFilesBase(),
-            'meter_events_base' => $client->getMeterEventsBase(),
-            'max_network_retries' => $client->getMaxNetworkRetries(),
-            'app_info' => $client->getAppInfo(),
+    public function __debugInfo(): array
+    {
+        return [
+            'registeredEventTypes' => $this->getRegisteredHandlers(),
+            'client' => $this->client,
         ];
+    }
+
+    public function __unserialize(
+        #[\SensitiveParameter]
+        array $data
+    ): void {
+        $data = Util\Util::unmangleSerializedProperties($data);
+        $this->registeredHandlers = $data['registeredHandlers'] ?? [];
+        $this->client = $data['client'] ?? null;
+        $this->hasHandledEvents = $data['hasHandledEvents'] ?? false;
+        $this->fallbackCallback = $data['fallbackCallback'] ?? null;
+        $this->preHandleCallback = $data['preHandleCallback'] ?? null;
+        $this->restored = true;
+    }
+
+    protected function assertRuntimeHandler(): void
+    {
+        if ($this->restored) {
+            throw new \LogicException('This event notification handler was unserialized without credentials. Build a new handler before handling events.');
+        }
     }
 
     /**
@@ -97,11 +111,7 @@ abstract class AbstractEventNotificationHandler
      */
     protected function createClientWithContext($context)
     {
-        $config = $this->clientConfig;
-        $config['stripe_account'] = null;
-        $config['stripe_context'] = $context;
-
-        return new StripeClient($config);
+        return $this->client->withStripeContext($context);
     }
 
     /**

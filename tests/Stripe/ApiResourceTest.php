@@ -28,6 +28,87 @@ final class ApiResourceTest extends TestCase
 {
     use TestHelper;
 
+    /**
+     * @dataProvider provideLegacyTraceHidesPerCallApiKeyCases
+     *
+     * @param bool $arrayOptions
+     */
+    public function testLegacyTraceHidesPerCallApiKey($arrayOptions)
+    {
+        $secret = 'sk_test_legacy_trace_secret';
+        $opts = $arrayOptions ? ['api_key' => $secret] : $secret;
+
+        $this->assertLegacyTraceHidesApiKey(FooResource::class, 'retrieve', $secret, static function () use ($opts) {
+            FooResource::retrieve(null, $opts);
+        });
+
+        $collection = Collection::emptyCollection();
+        $this->assertLegacyTraceHidesApiKey(Collection::class, 'all', $secret, static function () use ($collection, $opts) {
+            $collection->all('invalid params', $opts);
+        });
+    }
+
+    public static function provideLegacyTraceHidesPerCallApiKeyCases(): iterable
+    {
+        return [[false], [true]];
+    }
+
+    public function testCollectionOverrideReceivesPlainRequestOptions()
+    {
+        $collection = new class extends Collection {
+            /** @var mixed */
+            public $receivedOptions;
+
+            public function all($params = null, $opts = null)
+            {
+                $this->receivedOptions = $opts;
+
+                return $this;
+            }
+        };
+        $collection->refreshFrom(['data' => [['id' => 'customer_1']], 'has_more' => true], null);
+
+        $key = 'sk_test_override_credential';
+        $collection->nextPage(null, $key);
+        self::assertSame($key, $collection->receivedOptions);
+
+        $opts = ['api_key' => $key, 'headers' => ['authorization' => 'Bearer ' . $key]];
+        $collection->previousPage(null, $opts);
+        self::assertSame($opts, $collection->receivedOptions);
+    }
+
+    public function testReattachFailureHidesApiKeyFromTrace()
+    {
+        $secret = 'sk_test_reattach_trace_secret';
+        $this->assertLegacyTraceHidesApiKey(StripeObject::class, 'reattachApiKey', $secret, static function () use ($secret) {
+            (new StripeObject())->reattachApiKey($secret);
+        });
+    }
+
+    private function assertLegacyTraceHidesApiKey($class, $method, $secret, callable $call)
+    {
+        $ignoreArgs = \ini_set('zend.exception_ignore_args', '0');
+
+        try {
+            $call();
+            self::fail('Expected legacy request validation to fail');
+        } catch (Exception\InvalidArgumentException|Exception\UnexpectedValueException $e) {
+            foreach ($e->getTrace() as $frame) {
+                if ($class === ($frame['class'] ?? null) && $method === $frame['function']) {
+                    self::assertArrayHasKey('args', $frame);
+                    self::assertStringNotContainsString($secret, \print_r($frame['args'], true));
+
+                    return;
+                }
+            }
+            self::fail("Expected {$class}::{$method} in the trace");
+        } finally {
+            if (false !== $ignoreArgs) {
+                \ini_set('zend.exception_ignore_args', $ignoreArgs);
+            }
+        }
+    }
+
     public function testRestoredResourceRequiresAuthentication()
     {
         Stripe::setApiKey(null);

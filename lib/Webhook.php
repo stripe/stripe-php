@@ -26,8 +26,14 @@ abstract class Webhook
      * @throws Exception\UnexpectedValueException if the payload is not valid JSON,
      * @throws Exception\SignatureVerificationException if the verification fails
      */
-    public static function constructEvent($payload, $sigHeader, $secret, $tolerance = self::DEFAULT_TOLERANCE)
-    {
+    public static function constructEvent(
+        $payload,
+        $sigHeader,
+        #[\SensitiveParameter]
+        $secret,
+        $tolerance = self::DEFAULT_TOLERANCE
+    ) {
+        $secret = Util\Secret::protect($secret);
         WebhookSignature::verifyHeader($payload, $sigHeader, $secret, $tolerance);
 
         return self::buildV1Event($payload);

@@ -52,11 +52,15 @@ class PaymentRecord extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function all($params = null, $opts = null)
-    {
+    public static function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = static::classUrl();
 
-        return static::_requestPage($url, Collection::class, $params, $opts);
+        return static::_requestPage($url, Collection::class, $params, Util\RequestOptions::forExternalClient($opts));
     }
 
     /**
@@ -69,8 +73,12 @@ class PaymentRecord extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieve($id, $opts = null)
-    {
+    public static function retrieve(
+        $id,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $opts = Util\RequestOptions::parse($opts);
         $instance = new static($id, $opts);
         $instance->refresh();
@@ -86,10 +94,14 @@ class PaymentRecord extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function reportPayment($params = null, $opts = null)
-    {
+    public static function reportPayment(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = static::classUrl() . '/report_payment';
-        list($response, $opts) = static::_staticRequest('post', $url, $params, $opts);
+        list($response, $opts) = static::_staticRequest('post', $url, $params, Util\RequestOptions::forExternalClient($opts));
         $obj = Util\Util::convertToStripeObject($response->json, $opts);
         $obj->setLastResponse($response);
 
@@ -104,10 +116,14 @@ class PaymentRecord extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function reportPaymentAttempt($params = null, $opts = null)
-    {
+    public function reportPaymentAttempt(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/report_payment_attempt';
-        list($response, $opts) = $this->_request('post', $url, $params, $opts);
+        list($response, $opts) = $this->_request('post', $url, $params, Util\RequestOptions::forExternalClient($opts));
         $this->refreshFrom($response, $opts);
 
         return $this;
@@ -121,10 +137,14 @@ class PaymentRecord extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function reportPaymentAttemptCanceled($params = null, $opts = null)
-    {
+    public function reportPaymentAttemptCanceled(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/report_payment_attempt_canceled';
-        list($response, $opts) = $this->_request('post', $url, $params, $opts);
+        list($response, $opts) = $this->_request('post', $url, $params, Util\RequestOptions::forExternalClient($opts));
         $this->refreshFrom($response, $opts);
 
         return $this;
@@ -138,10 +158,14 @@ class PaymentRecord extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function reportPaymentAttemptFailed($params = null, $opts = null)
-    {
+    public function reportPaymentAttemptFailed(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/report_payment_attempt_failed';
-        list($response, $opts) = $this->_request('post', $url, $params, $opts);
+        list($response, $opts) = $this->_request('post', $url, $params, Util\RequestOptions::forExternalClient($opts));
         $this->refreshFrom($response, $opts);
 
         return $this;
@@ -155,10 +179,14 @@ class PaymentRecord extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function reportPaymentAttemptGuaranteed($params = null, $opts = null)
-    {
+    public function reportPaymentAttemptGuaranteed(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/report_payment_attempt_guaranteed';
-        list($response, $opts) = $this->_request('post', $url, $params, $opts);
+        list($response, $opts) = $this->_request('post', $url, $params, Util\RequestOptions::forExternalClient($opts));
         $this->refreshFrom($response, $opts);
 
         return $this;
@@ -172,10 +200,14 @@ class PaymentRecord extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function reportPaymentAttemptInformational($params = null, $opts = null)
-    {
+    public function reportPaymentAttemptInformational(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/report_payment_attempt_informational';
-        list($response, $opts) = $this->_request('post', $url, $params, $opts);
+        list($response, $opts) = $this->_request('post', $url, $params, Util\RequestOptions::forExternalClient($opts));
         $this->refreshFrom($response, $opts);
 
         return $this;
@@ -189,10 +221,14 @@ class PaymentRecord extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function reportRefund($params = null, $opts = null)
-    {
+    public function reportRefund(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/report_refund';
-        list($response, $opts) = $this->_request('post', $url, $params, $opts);
+        list($response, $opts) = $this->_request('post', $url, $params, Util\RequestOptions::forExternalClient($opts));
         $this->refreshFrom($response, $opts);
 
         return $this;

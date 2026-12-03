@@ -1,0 +1,318 @@
+<?php
+
+namespace Stripe;
+
+use Stripe\Util\RequestOptions;
+use Stripe\Util\Secret;
+use Symfony\Component\VarDumper\Cloner\VarCloner;
+use Symfony\Component\VarDumper\Dumper\CliDumper;
+
+/**
+ * @internal
+ *
+ * @covers \Stripe\AbstractEventNotificationHandler
+ * @covers \Stripe\BaseStripeClient
+ * @covers \Stripe\StripeEventNotificationHandler
+ * @covers \Stripe\StripeEventNotificationHandlerWithoutVerification
+ * @covers \Stripe\Util\RequestOptions
+ * @covers \Stripe\Util\Secret
+ * @covers \Stripe\Webhook
+ * @covers \Stripe\WebhookSignature
+ */
+final class SecretOutputTest extends TestCase
+{
+    use TestHelper;
+
+    private const KEY = 'sk_test_dummyCredentialUnique0123456789';
+    private const SIGNING_SECRET = 'whsec_dummySigningUnique0123456789';
+
+    public static function discardEvent(): void {}
+
+    public function testSdkObjectsDoNotExposeCredentials(): void
+    {
+        $client = new StripeClient(self::KEY);
+        $service = new Service\CustomerService($client);
+        $this->stubRequest('GET', '/v1/customers', [], null, false, [
+            'object' => 'list',
+            'data' => [['object' => 'customer', 'id' => 'cus_fixture']],
+            'url' => '/v1/customers',
+            'has_more' => false,
+        ], 200, $client->getApiBase());
+        $list = $service->all();
+        $notification = $client->parseEventNotificationWithoutVerification(
+            '{"id":"evt_fixture","object":"v2.core.event","type":"fixture.unknown","livemode":false,"created":"2026-01-01T00:00:00Z","context":"acct_fixture"}'
+        );
+        $callback = [self::class, 'discardEvent'];
+        $objects = [
+            $client,
+            $service,
+            $list,
+            $list->data[0],
+            $notification,
+            $client->notificationHandler(self::SIGNING_SECRET, $callback),
+            $client->notificationHandlerWithoutVerification($callback),
+            new RequestOptions(self::KEY),
+            new Secret(self::SIGNING_SECRET),
+        ];
+        foreach ($objects as $object) {
+            foreach (self::outputs($object) as $name => $output) {
+                self::assertStringNotContainsString(self::KEY, $output, \get_class($object) . ': ' . $name);
+                self::assertStringNotContainsString(self::SIGNING_SECRET, $output, \get_class($object) . ': ' . $name);
+            }
+        }
+
+        foreach (self::outputs((object) ['key' => self::KEY]) as $name => $output) {
+            self::assertStringContainsString(self::KEY, $output, 'plaintext control: ' . $name);
+        }
+    }
+
+    /** @return array<string, string> */
+    private static function outputs(object $object): array
+    {
+        $dumper = new CliDumper();
+        $dumper->setColors(false);
+        $entries = [];
+        foreach ($object as $key => $value) {
+            $entries[$key] = $value;
+        }
+
+        \ob_start();
+        \var_dump($object);
+        $varDump = (string) \ob_get_clean();
+        \ob_start();
+        \debug_zval_dump($object);
+        $zvalDump = (string) \ob_get_clean();
+
+        return [
+            'VarDumper' => $dumper->dump((new VarCloner())->cloneVar($object), true),
+            'var_export' => \var_export($object, true),
+            'cast' => \var_export((array) $object, true),
+            'get_object_vars' => \var_export(\get_object_vars($object), true),
+            'foreach' => \var_export($entries, true),
+            'json_encode' => \json_encode($object, \JSON_THROW_ON_ERROR),
+            'print_r' => \print_r($object, true),
+            'var_dump' => $varDump,
+            'debug_zval_dump' => $zvalDump,
+            'serialize' => \serialize($object),
+        ];
+    }
+
+    public function testSecretCloneAndRestoreDoNotShareStorageLifetime(): void
+    {
+        $original = new Secret(self::KEY, true);
+        $clone = clone $original;
+        $restored = \unserialize(\serialize($original));
+        self::assertSame($original->redacted(), $restored->redacted());
+        unset($original);
+        \gc_collect_cycles();
+        self::assertSame(self::KEY, $clone->reveal());
+        self::assertSame('[redacted]', (new Secret('x_y_z', true))->redacted());
+        self::assertSame('[redacted]', (new Secret("sk_test_key\n", true))->redacted());
+        self::assertSame('[redacted]', (new Secret('sk_test_1234', true))->redacted());
+
+        $this->expectException(\LogicException::class);
+        $this->expectExceptionMessage('unserialized without its secret');
+        $restored->reveal();
+    }
+
+    public function testRequestOptionsReadWriteAndCloneKeepStringContract(): void
+    {
+        $key = self::KEY;
+        $options = RequestOptions::parse(['api_key' => &$key]);
+        $clone = clone $options;
+        list($clone->apiKey) = ['replacement'];
+        $clone->apiKey .= '-suffix';
+        self::assertSame('replacement-suffix', $clone->apiKey);
+        self::assertSame(self::KEY, $options->apiKey);
+        self::assertSame(self::KEY, $key);
+        self::assertFalse(\property_exists($options, 'apiKey'));
+        self::assertTrue(isset($clone->apiKey));
+        $clone->apiKey = null;
+        self::assertFalse(isset($clone->apiKey));
+        self::assertSame(self::KEY, $options->apiKey);
+        self::assertSame(RequestOptions::API_KEY_SERIALIZATION_CONSTANT, \unserialize(\serialize($options))->apiKey);
+    }
+
+    public function testProtectingHeadersDoesNotWriteThroughCallerReferences(): void
+    {
+        $header = 'Bearer ' . self::KEY;
+        $headers = ['Authorization' => &$header];
+        $options = new RequestOptions(self::KEY);
+        $options->headers = &$headers;
+        $protected = RequestOptions::protect($options);
+
+        self::assertNotSame($options, $protected);
+        self::assertSame('Bearer ' . self::KEY, $headers['Authorization']);
+        self::assertInstanceOf(Secret::class, $protected->headers['Authorization']);
+
+        $external = RequestOptions::forExternalClient($protected);
+        self::assertSame('Bearer ' . self::KEY, $external->headers['Authorization']);
+        self::assertInstanceOf(Secret::class, $protected->headers['Authorization']);
+    }
+
+    public function testGeneratedServiceKeepsOptionsPlainForOverrides(): void
+    {
+        $service = new class(new StripeClient(self::KEY)) extends Service\CustomerService {
+            public $received;
+
+            protected function request($method, $path, $params, $opts, $schemas = null)
+            {
+                $this->received = $opts;
+
+                return new Customer('cus_fixture');
+            }
+        };
+        $options = ['api_key' => self::KEY, 'stripe_account' => 'acct_fixture'];
+
+        self::assertInstanceOf(Customer::class, $service->create([], $options));
+        self::assertSame($options, $service->received);
+    }
+
+    public function testRestoredHandlersNeedRuntimeConstruction(): void
+    {
+        $client = new StripeClient(self::KEY);
+        $callback = [self::class, 'discardEvent'];
+        $handlers = [
+            \unserialize(\serialize($client->notificationHandler(self::SIGNING_SECRET, $callback))),
+            \unserialize(\serialize($client->notificationHandlerWithoutVerification($callback))),
+        ];
+        // Build a diagnostic payload with the property names used by older handlers.
+        $oldObject = (object) [
+            'client' => $client,
+            'clientConfig' => ['api_key' => self::KEY],
+            'webhookSecret' => self::SIGNING_SECRET,
+            'fallbackCallback' => $callback,
+        ];
+        $serialized = \serialize($oldObject);
+        $class = StripeEventNotificationHandler::class;
+        $handlers[] = \unserialize(\sprintf('O:%d:"%s":%s', \strlen($class), $class, \substr($serialized, \strlen('O:8:"stdClass":'))));
+        foreach ($handlers as $handler) {
+            self::assertStringNotContainsString(self::KEY, \serialize($handler));
+            self::assertStringNotContainsString(self::SIGNING_SECRET, \serialize($handler));
+
+            try {
+                if ($handler instanceof StripeEventNotificationHandler) {
+                    $handler->handle('{}', 'synthetic signature');
+                } else {
+                    $handler->handle('{}');
+                }
+                self::fail('Expected the handler to require runtime construction.');
+            } catch (\LogicException $e) {
+                self::assertStringContainsString('Build a new handler', $e->getMessage());
+            }
+        }
+    }
+
+    public function testWebhookTraceDoesNotExposeSigningSecret(): void
+    {
+        $client = new StripeClient(self::KEY);
+        $this->assertProtectedTrace(
+            static function () use ($client) {
+                $client->parseEventNotification('{}', 'synthetic signature', self::SIGNING_SECRET);
+            },
+            Exception\SignatureVerificationException::class,
+            self::SIGNING_SECRET
+        );
+        $this->assertProtectedTrace(
+            static function () {
+                Webhook::constructEvent('{}', 'synthetic signature', self::SIGNING_SECRET);
+            },
+            Exception\SignatureVerificationException::class,
+            self::SIGNING_SECRET
+        );
+    }
+
+    public function testInvalidClientKeyIsProtectedBeforeValidation(): void
+    {
+        $this->assertProtectedTrace(
+            static function () {
+                new StripeClient(['api_key' => self::KEY . "\n"]);
+            },
+            Exception\InvalidArgumentException::class,
+            self::KEY
+        );
+    }
+
+    public function testRequestOptionsAreProtectedInGeneratedAndDirectClientFrames(): void
+    {
+        $client = new StripeClient(self::KEY);
+        $this->assertProtectedTrace(
+            static function () use ($client) {
+                $client->customers->create([], ['api_key' => self::KEY, 'unknown_option' => true]);
+            },
+            Exception\InvalidArgumentException::class,
+            self::KEY
+        );
+        $this->assertProtectedTrace(
+            static function () use ($client) {
+                $client->rawRequest('get', '/v1/customers', [], ['api_key' => self::KEY]);
+            },
+            Exception\InvalidArgumentException::class,
+            self::KEY
+        );
+        $this->assertProtectedTrace(
+            static function () {
+                EphemeralKey::create([], self::KEY);
+            },
+            Exception\InvalidArgumentException::class,
+            self::KEY
+        );
+    }
+
+    public function testShortSigningSecretDoesNotAppearInDiagnostic(): void
+    {
+        $short = 'B1C2';
+        $header = WebhookTest::generateHeader([
+            'signature' => 'synthetic signature',
+            'debug_metadata' => ['secret' => '*other'],
+        ]);
+
+        try {
+            WebhookSignature::verifyHeader('{}', $header, $short);
+            self::fail('Expected signature verification to fail.');
+        } catch (Exception\SignatureVerificationException $e) {
+            self::assertStringNotContainsString($short, $e->getMessage());
+        }
+    }
+
+    private function assertProtectedTrace(callable $call, string $error, string $marker): void
+    {
+        $old = \ini_set('zend.exception_ignore_args', '0');
+
+        try {
+            try {
+                $call();
+                self::fail('Expected an SDK exception.');
+            } catch (\Throwable $e) {
+                self::assertInstanceOf($error, $e);
+                $checked = 0;
+                foreach ($e->getTrace() as $frame) {
+                    if (0 === \strpos($frame['class'] ?? '', 'Stripe\\') && self::class !== ($frame['class'] ?? null)) {
+                        self::assertArrayHasKey('args', $frame);
+                        self::assertTraceArgumentHidden($frame['args'], $marker);
+                        ++$checked;
+                    }
+                }
+                self::assertGreaterThan(0, $checked);
+            }
+        } finally {
+            if (false !== $old) {
+                \ini_set('zend.exception_ignore_args', $old);
+            }
+        }
+    }
+
+    private static function assertTraceArgumentHidden($value, string $marker): void
+    {
+        if ($value instanceof \SensitiveParameterValue) {
+            // Check the SDK protection itself even with PHP's built-in backstop.
+            self::assertTraceArgumentHidden($value->getValue(), $marker);
+        } elseif (\is_array($value)) {
+            foreach ($value as $child) {
+                self::assertTraceArgumentHidden($child, $marker);
+            }
+        } elseif (\is_string($value)) {
+            self::assertStringNotContainsString($marker, $value);
+        }
+    }
+}

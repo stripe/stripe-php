@@ -54,7 +54,7 @@ abstract class ApiResource extends StripeObject
     public function refresh()
     {
         $baseUrl = isset($this->_opts->apiBase) ? $this->_opts->apiBase : static::baseUrl();
-        $requestor = new ApiRequestor($this->_opts->apiKey, $baseUrl);
+        $requestor = new ApiRequestor($this->_opts->apiKeySecret(), $baseUrl);
         $url = $this->instanceUrl();
 
         list($response, $this->_opts->apiKey) = $requestor->request(
@@ -64,7 +64,7 @@ abstract class ApiResource extends StripeObject
             $this->_opts->headers
         );
         $this->setLastResponse($response);
-        $this->refreshFrom($response->json, $this->_opts);
+        $this->refreshFrom($response->json, Util\RequestOptions::forExternalClient($this->_opts));
 
         return $this;
     }
