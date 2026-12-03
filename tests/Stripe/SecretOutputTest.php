@@ -140,24 +140,21 @@ final class SecretOutputTest extends TestCase
         $serialized = \serialize($options);
         self::assertStringNotContainsString(self::KEY, $serialized);
         self::assertSame(['Stripe-Account' => 'acct_fixture'], \unserialize($serialized)->headers);
-        self::assertSame($headers, RequestOptions::forExternalClient($options)->headers);
+        self::assertSame($headers, $options->headers);
     }
 
-    public function testProtectingHeadersDoesNotWriteThroughCallerReferences(): void
+    public function testProtectingOptionsLeavesCallerHeadersUntouched(): void
     {
-        $header = 'Bearer ' . self::KEY;
+        $header = 'Bearer caller-supplied-value';
         $headers = ['Authorization' => &$header];
-        $options = new RequestOptions(self::KEY);
-        $options->headers = &$headers;
-        $protected = RequestOptions::protect($options);
+        $options = new RequestOptions(self::KEY, $headers);
 
-        self::assertNotSame($options, $protected);
-        self::assertSame('Bearer ' . self::KEY, $headers['Authorization']);
-        self::assertInstanceOf(Secret::class, $protected->headers['Authorization']);
+        self::assertSame($options, RequestOptions::protect($options));
+        self::assertSame($header, $options->headers['Authorization']);
 
-        $external = RequestOptions::forExternalClient($protected);
-        self::assertSame('Bearer ' . self::KEY, $external->headers['Authorization']);
-        self::assertInstanceOf(Secret::class, $protected->headers['Authorization']);
+        $protected = RequestOptions::protect(['api_key' => self::KEY, 'headers' => $headers]);
+        self::assertInstanceOf(Secret::class, $protected['api_key']);
+        self::assertSame($headers, $protected['headers']);
     }
 
     public function testGeneratedServiceKeepsOptionsProtectedWhenForwarding(): void

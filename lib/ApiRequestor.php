@@ -199,7 +199,7 @@ class ApiRequestor
         $maxNetworkRetries = null
     ) {
         $params = self::protectOAuthParams($url, $params) ?: [];
-        $headers = \is_array($headers) ? Util\RequestOptions::protectHeaders($headers) : ($headers ?: []);
+        $headers = $headers ?: [];
         list($rbody, $rcode, $rheaders, $myApiKey)
             = $this->_requestRaw($method, $url, $params, $headers, $apiMode, $usage, $maxNetworkRetries);
         $this->_maybeEmitStripeNotice($rheaders);
@@ -234,7 +234,7 @@ class ApiRequestor
         $maxNetworkRetries = null
     ) {
         $params = self::protectOAuthParams($url, $params) ?: [];
-        $headers = \is_array($headers) ? Util\RequestOptions::protectHeaders($headers) : ($headers ?: []);
+        $headers = $headers ?: [];
         list($rbody, $rcode, $rheaders, $myApiKey)
             = $this->_requestRawStreaming($method, $url, $params, $headers, $apiMode, $usage, $readBodyChunkCallable, $maxNetworkRetries);
         $this->_maybeEmitStripeNotice($rheaders);

@@ -28,7 +28,12 @@ class RequestOptions
         'Stripe-Version',
     ];
 
-    /** @var array<string, string> */
+    /**
+     * Caller-supplied headers may appear in dumps and exception traces.
+     * Set API keys through the client or request options instead of a custom header.
+     *
+     * @var array<string, string>
+     */
     public $headers;
 
     /** @var null|Secret */
@@ -124,7 +129,7 @@ class RequestOptions
     }
 
     /**
-     * Replaces credentials in an ingress argument before validation or delegation.
+     * Wraps a per-request API key before validation or delegation.
      *
      * @internal
      *
@@ -136,17 +141,6 @@ class RequestOptions
         #[\SensitiveParameter]
         $options
     ) {
-        if ($options instanceof self) {
-            $headers = self::protectHeaders($options->headers);
-            if ($headers !== $options->headers) {
-                $options = clone $options;
-                // Detach the clone from any reference to the original headers.
-                $options->headers = &$headers;
-            }
-
-            return $options;
-        }
-
         if (!\is_array($options)) {
             return Secret::protect($options, true);
         }
@@ -154,27 +148,8 @@ class RequestOptions
         if (\array_key_exists('api_key', $options)) {
             $options = \array_replace($options, ['api_key' => Secret::protect($options['api_key'], true)]);
         }
-        if (\is_array($options['headers'] ?? null)) {
-            $options = \array_replace($options, ['headers' => self::protectHeaders($options['headers'])]);
-        }
 
         return $options;
-    }
-
-    /**
-     * @internal
-     */
-    public static function protectHeaders(
-        #[\SensitiveParameter]
-        array $headers
-    ): array {
-        foreach ($headers as $name => $value) {
-            if (\is_string($name) && 0 === \strcasecmp($name, 'Authorization')) {
-                $headers = \array_replace($headers, [$name => Secret::protect($value)]);
-            }
-        }
-
-        return $headers;
     }
 
     /**
@@ -186,26 +161,12 @@ class RequestOptions
      */
     public static function forExternalClient($options)
     {
-        if ($options instanceof self) {
-            $headers = \array_map([Secret::class, 'unwrap'], $options->headers);
-            if ($headers !== $options->headers) {
-                $options = clone $options;
-                // Detach the clone from any reference to the original headers.
-                $options->headers = &$headers;
-            }
-
-            return $options;
-        }
-
         if (!\is_array($options)) {
             return Secret::unwrap($options);
         }
 
         if (\array_key_exists('api_key', $options)) {
             $options = \array_replace($options, ['api_key' => Secret::unwrap($options['api_key'])]);
-        }
-        if (\is_array($options['headers'] ?? null)) {
-            $options = \array_replace($options, ['headers' => \array_map([Secret::class, 'unwrap'], $options['headers'])]);
         }
 
         return $options;
