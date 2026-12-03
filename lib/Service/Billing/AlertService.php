@@ -30,7 +30,7 @@ class AlertService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', $this->buildPath('/v1/billing/alerts/%s/activate', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', $this->buildPath('/v1/billing/alerts/%s/activate', $id), $params, $opts);
     }
 
     /**
@@ -50,7 +50,7 @@ class AlertService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->requestCollection('get', '/v1/billing/alerts', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->requestCollection('get', '/v1/billing/alerts', $params, $opts);
     }
 
     /**
@@ -73,7 +73,7 @@ class AlertService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', $this->buildPath('/v1/billing/alerts/%s/archive', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', $this->buildPath('/v1/billing/alerts/%s/archive', $id), $params, $opts);
     }
 
     /**
@@ -93,7 +93,7 @@ class AlertService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', '/v1/billing/alerts', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', '/v1/billing/alerts', $params, $opts);
     }
 
     /**
@@ -115,7 +115,7 @@ class AlertService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', $this->buildPath('/v1/billing/alerts/%s/deactivate', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', $this->buildPath('/v1/billing/alerts/%s/deactivate', $id), $params, $opts);
     }
 
     /**
@@ -137,6 +137,6 @@ class AlertService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('get', $this->buildPath('/v1/billing/alerts/%s', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('get', $this->buildPath('/v1/billing/alerts/%s', $id), $params, $opts);
     }
 }

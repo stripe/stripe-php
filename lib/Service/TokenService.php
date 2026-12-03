@@ -33,7 +33,7 @@ class TokenService extends AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', '/v1/tokens', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', '/v1/tokens', $params, $opts);
     }
 
     /**
@@ -55,6 +55,6 @@ class TokenService extends AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('get', $this->buildPath('/v1/tokens/%s', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('get', $this->buildPath('/v1/tokens/%s', $id), $params, $opts);
     }
 }

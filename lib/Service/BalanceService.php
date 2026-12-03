@@ -31,6 +31,6 @@ class BalanceService extends AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('get', '/v1/balance', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('get', '/v1/balance', $params, $opts);
     }
 }

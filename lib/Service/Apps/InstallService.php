@@ -37,7 +37,7 @@ class InstallService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->requestCollection('get', '/v1/apps/installs', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->requestCollection('get', '/v1/apps/installs', $params, $opts);
     }
 
     /**
@@ -65,7 +65,7 @@ class InstallService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', '/v1/apps/installs', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', '/v1/apps/installs', $params, $opts);
     }
 
     /**
@@ -89,7 +89,7 @@ class InstallService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('get', $this->buildPath('/v1/apps/installs/%s', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('get', $this->buildPath('/v1/apps/installs/%s', $id), $params, $opts);
     }
 
     /**
@@ -111,7 +111,7 @@ class InstallService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', $this->buildPath('/v1/apps/installs/%s/uninstall', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', $this->buildPath('/v1/apps/installs/%s/uninstall', $id), $params, $opts);
     }
 
     /**
@@ -142,6 +142,6 @@ class InstallService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', $this->buildPath('/v1/apps/installs/%s', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', $this->buildPath('/v1/apps/installs/%s', $id), $params, $opts);
     }
 }

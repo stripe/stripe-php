@@ -28,7 +28,7 @@ class CreditBalanceTransactionService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->requestCollection('get', '/v1/billing/credit_balance_transactions', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->requestCollection('get', '/v1/billing/credit_balance_transactions', $params, $opts);
     }
 
     /**
@@ -50,6 +50,6 @@ class CreditBalanceTransactionService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('get', $this->buildPath('/v1/billing/credit_balance_transactions/%s', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('get', $this->buildPath('/v1/billing/credit_balance_transactions/%s', $id), $params, $opts);
     }
 }

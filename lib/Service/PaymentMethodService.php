@@ -28,7 +28,7 @@ class PaymentMethodService extends AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->requestCollection('get', '/v1/payment_methods', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->requestCollection('get', '/v1/payment_methods', $params, $opts);
     }
 
     /**
@@ -67,7 +67,7 @@ class PaymentMethodService extends AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', $this->buildPath('/v1/payment_methods/%s/attach', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', $this->buildPath('/v1/payment_methods/%s/attach', $id), $params, $opts);
     }
 
     /**
@@ -95,7 +95,7 @@ class PaymentMethodService extends AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', '/v1/payment_methods', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', '/v1/payment_methods', $params, $opts);
     }
 
     /**
@@ -119,7 +119,7 @@ class PaymentMethodService extends AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', $this->buildPath('/v1/payment_methods/%s/detach', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', $this->buildPath('/v1/payment_methods/%s/detach', $id), $params, $opts);
     }
 
     /**
@@ -144,7 +144,7 @@ class PaymentMethodService extends AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('get', $this->buildPath('/v1/payment_methods/%s', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('get', $this->buildPath('/v1/payment_methods/%s', $id), $params, $opts);
     }
 
     /**
@@ -167,6 +167,6 @@ class PaymentMethodService extends AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', $this->buildPath('/v1/payment_methods/%s', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', $this->buildPath('/v1/payment_methods/%s', $id), $params, $opts);
     }
 }

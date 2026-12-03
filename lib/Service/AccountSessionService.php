@@ -29,6 +29,6 @@ class AccountSessionService extends AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', '/v1/account_sessions', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', '/v1/account_sessions', $params, $opts);
     }
 }

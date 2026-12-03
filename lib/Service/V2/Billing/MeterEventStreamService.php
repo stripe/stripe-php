@@ -33,6 +33,6 @@ class MeterEventStreamService extends \Stripe\Service\AbstractService
         if (!isset($opts->apiBase)) {
             $opts->apiBase = $this->getClient()->getMeterEventsBase();
         }
-        $this->request('post', '/v2/billing/meter_event_stream', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        $this->request('post', '/v2/billing/meter_event_stream', $params, $opts);
     }
 }

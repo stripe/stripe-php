@@ -28,7 +28,7 @@ class ConfigurationService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->requestCollection('get', '/v1/terminal/configurations', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->requestCollection('get', '/v1/terminal/configurations', $params, $opts);
     }
 
     /**
@@ -48,7 +48,7 @@ class ConfigurationService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', '/v1/terminal/configurations', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', '/v1/terminal/configurations', $params, $opts);
     }
 
     /**
@@ -70,7 +70,7 @@ class ConfigurationService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('delete', $this->buildPath('/v1/terminal/configurations/%s', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('delete', $this->buildPath('/v1/terminal/configurations/%s', $id), $params, $opts);
     }
 
     /**
@@ -92,7 +92,7 @@ class ConfigurationService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('get', $this->buildPath('/v1/terminal/configurations/%s', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('get', $this->buildPath('/v1/terminal/configurations/%s', $id), $params, $opts);
     }
 
     /**
@@ -114,6 +114,6 @@ class ConfigurationService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', $this->buildPath('/v1/terminal/configurations/%s', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', $this->buildPath('/v1/terminal/configurations/%s', $id), $params, $opts);
     }
 }

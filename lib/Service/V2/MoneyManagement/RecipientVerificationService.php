@@ -31,7 +31,7 @@ class RecipientVerificationService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', $this->buildPath('/v2/money_management/recipient_verifications/%s/acknowledge', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', $this->buildPath('/v2/money_management/recipient_verifications/%s/acknowledge', $id), $params, $opts);
     }
 
     /**
@@ -52,7 +52,7 @@ class RecipientVerificationService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', '/v2/money_management/recipient_verifications', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', '/v2/money_management/recipient_verifications', $params, $opts);
     }
 
     /**
@@ -75,6 +75,6 @@ class RecipientVerificationService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('get', $this->buildPath('/v2/money_management/recipient_verifications/%s', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('get', $this->buildPath('/v2/money_management/recipient_verifications/%s', $id), $params, $opts);
     }
 }

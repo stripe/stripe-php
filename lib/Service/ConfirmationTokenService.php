@@ -30,6 +30,6 @@ class ConfirmationTokenService extends AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('get', $this->buildPath('/v1/confirmation_tokens/%s', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('get', $this->buildPath('/v1/confirmation_tokens/%s', $id), $params, $opts);
     }
 }

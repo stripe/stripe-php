@@ -29,7 +29,7 @@ class SubscriptionService extends AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->requestCollection('get', '/v1/subscriptions', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->requestCollection('get', '/v1/subscriptions', $params, $opts);
     }
 
     /**
@@ -70,7 +70,7 @@ class SubscriptionService extends AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('delete', $this->buildPath('/v1/subscriptions/%s', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('delete', $this->buildPath('/v1/subscriptions/%s', $id), $params, $opts);
     }
 
     /**
@@ -102,7 +102,7 @@ class SubscriptionService extends AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', '/v1/subscriptions', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', '/v1/subscriptions', $params, $opts);
     }
 
     /**
@@ -124,7 +124,7 @@ class SubscriptionService extends AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('delete', $this->buildPath('/v1/subscriptions/%s/discount', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('delete', $this->buildPath('/v1/subscriptions/%s/discount', $id), $params, $opts);
     }
 
     /**
@@ -146,7 +146,7 @@ class SubscriptionService extends AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', $this->buildPath('/v1/subscriptions/%s/migrate', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', $this->buildPath('/v1/subscriptions/%s/migrate', $id), $params, $opts);
     }
 
     /**
@@ -171,7 +171,7 @@ class SubscriptionService extends AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', $this->buildPath('/v1/subscriptions/%s/pause', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', $this->buildPath('/v1/subscriptions/%s/pause', $id), $params, $opts);
     }
 
     /**
@@ -204,7 +204,7 @@ class SubscriptionService extends AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', $this->buildPath('/v1/subscriptions/%s/resume', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', $this->buildPath('/v1/subscriptions/%s/resume', $id), $params, $opts);
     }
 
     /**
@@ -226,7 +226,7 @@ class SubscriptionService extends AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('get', $this->buildPath('/v1/subscriptions/%s', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('get', $this->buildPath('/v1/subscriptions/%s', $id), $params, $opts);
     }
 
     /**
@@ -251,7 +251,7 @@ class SubscriptionService extends AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->requestSearchResult('get', '/v1/subscriptions/search', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->requestSearchResult('get', '/v1/subscriptions/search', $params, $opts);
     }
 
     /**
@@ -324,6 +324,6 @@ class SubscriptionService extends AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', $this->buildPath('/v1/subscriptions/%s', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', $this->buildPath('/v1/subscriptions/%s', $id), $params, $opts);
     }
 }

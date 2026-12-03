@@ -29,6 +29,6 @@ class PaymentEvaluationService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', '/v1/radar/payment_evaluations', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', '/v1/radar/payment_evaluations', $params, $opts);
     }
 }

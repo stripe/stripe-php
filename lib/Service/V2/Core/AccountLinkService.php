@@ -30,6 +30,6 @@ class AccountLinkService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', '/v2/core/account_links', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', '/v2/core/account_links', $params, $opts);
     }
 }

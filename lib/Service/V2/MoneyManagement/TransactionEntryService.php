@@ -28,7 +28,7 @@ class TransactionEntryService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->requestCollection('get', '/v2/money_management/transaction_entries', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->requestCollection('get', '/v2/money_management/transaction_entries', $params, $opts);
     }
 
     /**
@@ -50,6 +50,6 @@ class TransactionEntryService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('get', $this->buildPath('/v2/money_management/transaction_entries/%s', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('get', $this->buildPath('/v2/money_management/transaction_entries/%s', $id), $params, $opts);
     }
 }

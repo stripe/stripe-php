@@ -29,6 +29,6 @@ class MoneyManagementService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', '/v2/test_helpers/money_management/recipient_verifications', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', '/v2/test_helpers/money_management/recipient_verifications', $params, $opts);
     }
 }

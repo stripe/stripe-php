@@ -28,7 +28,7 @@ class SecretService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->requestCollection('get', '/v1/apps/secrets', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->requestCollection('get', '/v1/apps/secrets', $params, $opts);
     }
 
     /**
@@ -48,7 +48,7 @@ class SecretService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', '/v1/apps/secrets', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', '/v1/apps/secrets', $params, $opts);
     }
 
     /**
@@ -68,7 +68,7 @@ class SecretService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', '/v1/apps/secrets/delete', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', '/v1/apps/secrets/delete', $params, $opts);
     }
 
     /**
@@ -88,6 +88,6 @@ class SecretService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('get', '/v1/apps/secrets/find', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('get', '/v1/apps/secrets/find', $params, $opts);
     }
 }

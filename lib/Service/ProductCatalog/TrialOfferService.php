@@ -28,7 +28,7 @@ class TrialOfferService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->requestCollection('get', '/v1/product_catalog/trial_offers', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->requestCollection('get', '/v1/product_catalog/trial_offers', $params, $opts);
     }
 
     /**
@@ -48,7 +48,7 @@ class TrialOfferService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', '/v1/product_catalog/trial_offers', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', '/v1/product_catalog/trial_offers', $params, $opts);
     }
 
     /**
@@ -70,7 +70,7 @@ class TrialOfferService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('get', $this->buildPath('/v1/product_catalog/trial_offers/%s', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('get', $this->buildPath('/v1/product_catalog/trial_offers/%s', $id), $params, $opts);
     }
 
     /**
@@ -93,6 +93,6 @@ class TrialOfferService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', $this->buildPath('/v1/product_catalog/trial_offers/%s', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', $this->buildPath('/v1/product_catalog/trial_offers/%s', $id), $params, $opts);
     }
 }

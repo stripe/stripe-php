@@ -29,7 +29,7 @@ class BalanceSettingsService extends AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('get', '/v1/balance_settings', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('get', '/v1/balance_settings', $params, $opts);
     }
 
     /**
@@ -50,6 +50,6 @@ class BalanceSettingsService extends AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', '/v1/balance_settings', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', '/v1/balance_settings', $params, $opts);
     }
 }

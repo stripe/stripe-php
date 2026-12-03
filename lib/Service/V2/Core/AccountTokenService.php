@@ -32,7 +32,7 @@ class AccountTokenService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', '/v2/core/account_tokens', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts), [
+        return $this->request('post', '/v2/core/account_tokens', $params, $opts, [
             'request_schema' => [
                 'kind' => 'object',
                 'fields' => [
@@ -78,6 +78,6 @@ class AccountTokenService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('get', $this->buildPath('/v2/core/account_tokens/%s', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('get', $this->buildPath('/v2/core/account_tokens/%s', $id), $params, $opts);
     }
 }

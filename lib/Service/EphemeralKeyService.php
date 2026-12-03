@@ -30,7 +30,7 @@ class EphemeralKeyService extends AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('delete', $this->buildPath('/v1/ephemeral_keys/%s', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('delete', $this->buildPath('/v1/ephemeral_keys/%s', $id), $params, $opts);
     }
 
     /**
@@ -53,6 +53,6 @@ class EphemeralKeyService extends AbstractService
             throw new \Stripe\Exception\InvalidArgumentException('stripe_version must be specified to create an ephemeral key');
         }
 
-        return $this->request('post', '/v1/ephemeral_keys', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', '/v1/ephemeral_keys', $params, $opts);
     }
 }

@@ -31,6 +31,6 @@ class PayoutMethodsBankAccountSpecService extends \Stripe\Service\AbstractServic
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('get', '/v2/money_management/payout_methods_bank_account_spec', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('get', '/v2/money_management/payout_methods_bank_account_spec', $params, $opts);
     }
 }

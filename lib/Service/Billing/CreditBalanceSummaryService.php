@@ -28,6 +28,6 @@ class CreditBalanceSummaryService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('get', '/v1/billing/credit_balance_summary', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('get', '/v1/billing/credit_balance_summary', $params, $opts);
     }
 }

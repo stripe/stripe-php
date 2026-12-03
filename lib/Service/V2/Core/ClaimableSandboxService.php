@@ -30,7 +30,7 @@ class ClaimableSandboxService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', '/v2/core/claimable_sandboxes', $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', '/v2/core/claimable_sandboxes', $params, $opts);
     }
 
     /**
@@ -54,7 +54,7 @@ class ClaimableSandboxService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('post', $this->buildPath('/v2/core/claimable_sandboxes/%s/renew_onboarding_link', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('post', $this->buildPath('/v2/core/claimable_sandboxes/%s/renew_onboarding_link', $id), $params, $opts);
     }
 
     /**
@@ -78,6 +78,6 @@ class ClaimableSandboxService extends \Stripe\Service\AbstractService
     ) {
         $opts = \Stripe\Util\RequestOptions::protect($opts);
 
-        return $this->request('get', $this->buildPath('/v2/core/claimable_sandboxes/%s', $id), $params, self::class === static::class ? $opts : \Stripe\Util\RequestOptions::forExternalClient($opts));
+        return $this->request('get', $this->buildPath('/v2/core/claimable_sandboxes/%s', $id), $params, $opts);
     }
 }
