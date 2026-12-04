@@ -462,13 +462,12 @@ class CurlClient implements ClientInterface, StreamingClientInterface
         $headers = self::protectHeaders($headers);
         $params = ApiRequestor::protectOAuthParams($absUrl, $params);
         list($opts, $absUrl) = $this->constructRequest($method, $absUrl, $headers, $params, $hasFile, $apiMode, $maxNetworkRetries);
-        list($rbody, $rcode, $rheaders) = $this->executeRequestWithRetries(
+
+        return $this->executeRequestWithRetries(
             self::class === static::class ? $opts : self::forExternalCurlOptions($opts),
             $absUrl,
             $maxNetworkRetries
         );
-
-        return [$rbody, $rcode, $rheaders];
     }
 
     /**
@@ -497,14 +496,13 @@ class CurlClient implements ClientInterface, StreamingClientInterface
         $params = ApiRequestor::protectOAuthParams($absUrl, $params);
         list($opts, $absUrl) = $this->constructRequest($method, $absUrl, $headers, $params, $hasFile, $apiMode, $maxNetworkRetries);
         $opts[\CURLOPT_RETURNTRANSFER] = false;
-        list($rbody, $rcode, $rheaders) = $this->executeStreamingRequestWithRetries(
+
+        return $this->executeStreamingRequestWithRetries(
             self::class === static::class ? $opts : self::forExternalCurlOptions($opts),
             $absUrl,
             $readBodyChunk,
             $maxNetworkRetries
         );
-
-        return [$rbody, $rcode, $rheaders];
     }
 
     /**
@@ -676,7 +674,7 @@ class CurlClient implements ClientInterface, StreamingClientInterface
             $this->handleCurlError($absUrl, $errno, $message, $numRetries);
         }
 
-        return [$rbody, $rcode, $lastRHeaders];
+        return [$rbody, $rcode, $lastRHeaders, $numRetries];
     }
 
     /**
@@ -741,7 +739,7 @@ class CurlClient implements ClientInterface, StreamingClientInterface
             $this->handleCurlError($absUrl, $errno, $message, $numRetries);
         }
 
-        return [$rbody, $rcode, $rheaders];
+        return [$rbody, $rcode, $rheaders, $numRetries];
     }
 
     /**
@@ -786,7 +784,11 @@ class CurlClient implements ClientInterface, StreamingClientInterface
             $msg .= "\n\nRequest was retried {$numRetries} times.";
         }
 
-        throw new Exception\ApiConnectionException($msg);
+        $exception = new Exception\ApiConnectionException($msg);
+        $exception->setTimeout(\CURLE_OPERATION_TIMEOUTED === $errno);
+        $exception->setRetryCount($numRetries);
+
+        throw $exception;
     }
 
     /**

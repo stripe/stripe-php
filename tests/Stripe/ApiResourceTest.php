@@ -284,6 +284,24 @@ final class ApiResourceTest extends TestCase
         $customer->save(['api_key' => 'per_call_test_secret']);
     }
 
+    public function testRefreshUsesResourceOptionsAfterKeyNamedOptsIsRemoved()
+    {
+        Stripe::setApiKey(null);
+        $opts = ['api_key' => 'resource_test_secret', 'stripe_account' => 'acct_real'];
+        $customer = Customer::constructFrom([
+            'id' => 'test_customer',
+            'object' => 'customer',
+            '_opts' => ['apiKey' => 'other_test_secret', 'headers' => []],
+        ], $opts);
+        $customer->refreshFrom(['id' => 'test_customer', 'object' => 'customer'], $opts);
+        $this->stubRequest('GET', '/v1/customers/test_customer', [], [
+            'Authorization: Bearer resource_test_secret',
+            'Stripe-Account: acct_real',
+        ], false, ['id' => 'test_customer', 'object' => 'customer']);
+
+        $customer->refresh();
+    }
+
     /**
      * @return Customer
      */
