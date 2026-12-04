@@ -25,8 +25,13 @@ class AccountTokenService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\RateLimitException
      */
-    public function create($params = null, $opts = null)
-    {
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v2/core/account_tokens', $params, $opts, [
             'request_schema' => [
                 'kind' => 'object',
@@ -65,8 +70,14 @@ class AccountTokenService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\RateLimitException
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v2/core/account_tokens/%s', $id), $params, $opts);
     }
 }

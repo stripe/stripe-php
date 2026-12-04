@@ -2,6 +2,7 @@
 
 namespace Stripe\HttpClient;
 
+use Stripe\ApiRequestor;
 use Stripe\Exception;
 use Stripe\Stripe;
 use Stripe\Util;
@@ -196,7 +197,7 @@ class CurlClient implements ClientInterface, StreamingClientInterface
     /**
      * @param 'delete'|'get'|'post' $method
      * @param string $absUrl
-     * @param string $params
+     * @param array $params
      * @param bool $hasFile
      * @param 'v1'|'v2' $apiMode
      */
@@ -222,10 +223,15 @@ class CurlClient implements ClientInterface, StreamingClientInterface
                     return [$absUrl, null];
                 }
 
-                return [$absUrl, \json_encode($params)];
+                $body = \json_encode(ApiRequestor::forExternalClientParams($params));
+
+                return [
+                    $absUrl,
+                    ($params['client_secret'] ?? null) instanceof Util\Secret ? Util\Secret::protect($body) : $body,
+                ];
             }
 
-            return [$absUrl, Util\Util::encodeParameters($params)];
+            return [$absUrl, self::encodeParameters($params)];
         }
         if ($hasFile) {
             throw new Exception\UnexpectedValueException("Unexpected. {$method} methods don't support file attachments");
@@ -233,7 +239,7 @@ class CurlClient implements ClientInterface, StreamingClientInterface
         if (0 === \count($params)) {
             return [Util\Util::utf8($absUrl), null];
         }
-        $encoded = Util\Util::encodeParameters($params, $apiMode);
+        $encoded = Util\Secret::unwrap(self::encodeParameters($params, $apiMode));
 
         $absUrl = "{$absUrl}?{$encoded}";
         $absUrl = Util\Util::utf8($absUrl);
@@ -241,18 +247,99 @@ class CurlClient implements ClientInterface, StreamingClientInterface
         return [$absUrl, null];
     }
 
+    /**
+     * @param array $params
+     * @param 'v1'|'v2' $apiMode
+     *
+     * @return string|Util\Secret
+     */
+    private static function encodeParameters($params, $apiMode = 'v1')
+    {
+        if (!($params['client_secret'] ?? null) instanceof Util\Secret) {
+            return Util\Util::encodeParameters($params, $apiMode);
+        }
+
+        $pieces = [];
+        foreach (Util\Util::flattenParams($params, null, $apiMode) as [$key, $value]) {
+            if ($value instanceof Util\Secret) {
+                // Match Util::urlEncode without forwarding the plaintext to another SDK frame.
+                $encoded = \str_replace(['%5B', '%5D'], ['[', ']'], \urlencode($value->reveal()));
+            } else {
+                $encoded = Util\Util::urlEncode($value);
+            }
+            $pieces[] = Util\Util::urlEncode($key) . '=' . $encoded;
+        }
+
+        return new Util\Secret(\implode('&', $pieces));
+    }
+
+    private static function protectHeaders(
+        #[\SensitiveParameter]
+        $headers
+    ) {
+        if (\is_array($headers)) {
+            foreach ($headers as $key => $line) {
+                if (\is_string($line) && 0 === \strncasecmp($line, 'Authorization:', \strlen('Authorization:'))) {
+                    $headers = \array_replace($headers, [$key => new Util\Secret($line)]);
+                }
+            }
+        }
+
+        return $headers;
+    }
+
+    private static function protectCurlOptions(
+        #[\SensitiveParameter]
+        $opts
+    ) {
+        if (\is_array($opts) && \array_key_exists(\CURLOPT_HTTPHEADER, $opts)) {
+            $opts = \array_replace($opts, [\CURLOPT_HTTPHEADER => self::protectHeaders($opts[\CURLOPT_HTTPHEADER])]);
+        }
+        $body = $opts[\CURLOPT_POSTFIELDS] ?? null;
+        if (\is_array($body)) {
+            $opts = \array_replace($opts, [\CURLOPT_POSTFIELDS => ApiRequestor::protectOAuthParams('/oauth/token', $body)]);
+        } elseif (\is_string($body) && 1 === \preg_match('/(?:\A|&)client_secret=/', $body)) {
+            $opts = \array_replace($opts, [\CURLOPT_POSTFIELDS => new Util\Secret($body)]);
+        }
+
+        return $opts;
+    }
+
+    private static function forExternalCurlOptions($opts)
+    {
+        if (\is_array($opts[\CURLOPT_HTTPHEADER] ?? null)) {
+            $opts = \array_replace($opts, [
+                \CURLOPT_HTTPHEADER => \array_map([Util\Secret::class, 'unwrap'], $opts[\CURLOPT_HTTPHEADER]),
+            ]);
+        }
+        $body = $opts[\CURLOPT_POSTFIELDS] ?? null;
+        if ($body instanceof Util\Secret) {
+            $opts = \array_replace($opts, [\CURLOPT_POSTFIELDS => $body->reveal()]);
+        } elseif (\is_array($body)) {
+            $opts = \array_replace($opts, [\CURLOPT_POSTFIELDS => ApiRequestor::forExternalClientParams($body)]);
+        }
+
+        return $opts;
+    }
+
     private function calculateDefaultOptions($method, $absUrl, $headers, $params, $hasFile)
     {
         if (\is_callable($this->defaultOptions)) { // call defaultOptions callback, set options to return value
-            $ret = \call_user_func_array($this->defaultOptions, [$method, $absUrl, $headers, $params, $hasFile]);
+            $ret = \call_user_func_array($this->defaultOptions, [
+                $method,
+                $absUrl,
+                \is_array($headers) ? \array_map([Util\Secret::class, 'unwrap'], $headers) : $headers,
+                ApiRequestor::forExternalClientParams($params),
+                $hasFile,
+            ]);
             if (!\is_array($ret)) {
                 throw new Exception\UnexpectedValueException('Non-array value returned by defaultOptions CurlClient callback');
             }
 
-            return $ret;
+            return self::protectCurlOptions($ret);
         }
         if (\is_array($this->defaultOptions)) { // set default curlopts from array
-            return $this->defaultOptions;
+            return self::protectCurlOptions($this->defaultOptions);
         }
 
         return [];
@@ -361,10 +448,25 @@ class CurlClient implements ClientInterface, StreamingClientInterface
      * @param 'v1'|'v2' $apiMode
      * @param null|int $maxNetworkRetries
      */
-    public function request($method, $absUrl, $headers, $params, $hasFile, $apiMode = 'v1', $maxNetworkRetries = null)
-    {
+    public function request(
+        $method,
+        $absUrl,
+        #[\SensitiveParameter]
+        $headers,
+        #[\SensitiveParameter]
+        $params,
+        $hasFile,
+        $apiMode = 'v1',
+        $maxNetworkRetries = null
+    ) {
+        $headers = self::protectHeaders($headers);
+        $params = ApiRequestor::protectOAuthParams($absUrl, $params);
         list($opts, $absUrl) = $this->constructRequest($method, $absUrl, $headers, $params, $hasFile, $apiMode, $maxNetworkRetries);
-        list($rbody, $rcode, $rheaders) = $this->executeRequestWithRetries($opts, $absUrl, $maxNetworkRetries);
+        list($rbody, $rcode, $rheaders) = $this->executeRequestWithRetries(
+            self::class === static::class ? $opts : self::forExternalCurlOptions($opts),
+            $absUrl,
+            $maxNetworkRetries
+        );
 
         return [$rbody, $rcode, $rheaders];
     }
@@ -379,11 +481,28 @@ class CurlClient implements ClientInterface, StreamingClientInterface
      * @param 'v1'|'v2' $apiMode
      * @param null|int $maxNetworkRetries
      */
-    public function requestStream($method, $absUrl, $headers, $params, $hasFile, $readBodyChunk, $apiMode = 'v1', $maxNetworkRetries = null)
-    {
+    public function requestStream(
+        $method,
+        $absUrl,
+        #[\SensitiveParameter]
+        $headers,
+        #[\SensitiveParameter]
+        $params,
+        $hasFile,
+        $readBodyChunk,
+        $apiMode = 'v1',
+        $maxNetworkRetries = null
+    ) {
+        $headers = self::protectHeaders($headers);
+        $params = ApiRequestor::protectOAuthParams($absUrl, $params);
         list($opts, $absUrl) = $this->constructRequest($method, $absUrl, $headers, $params, $hasFile, $apiMode, $maxNetworkRetries);
         $opts[\CURLOPT_RETURNTRANSFER] = false;
-        list($rbody, $rcode, $rheaders) = $this->executeStreamingRequestWithRetries($opts, $absUrl, $readBodyChunk, $maxNetworkRetries);
+        list($rbody, $rcode, $rheaders) = $this->executeStreamingRequestWithRetries(
+            self::class === static::class ? $opts : self::forExternalCurlOptions($opts),
+            $absUrl,
+            $readBodyChunk,
+            $maxNetworkRetries
+        );
 
         return [$rbody, $rcode, $rheaders];
     }
@@ -451,8 +570,14 @@ class CurlClient implements ClientInterface, StreamingClientInterface
      *
      * @return array
      */
-    public function executeStreamingRequestWithRetries($opts, $absUrl, $readBodyChunk, $maxNetworkRetries = null)
-    {
+    public function executeStreamingRequestWithRetries(
+        #[\SensitiveParameter]
+        $opts,
+        $absUrl,
+        $readBodyChunk,
+        $maxNetworkRetries = null
+    ) {
+        $opts = self::protectCurlOptions($opts);
         /** @var bool */
         $shouldRetry = false;
         /** @var int */
@@ -521,7 +646,7 @@ class CurlClient implements ClientInterface, StreamingClientInterface
             $shouldRetry = false;
             $rbody = null;
             $this->resetCurlHandle();
-            \curl_setopt_array($this->curlHandle, $opts);
+            \curl_setopt_array($this->curlHandle, self::forExternalCurlOptions($opts));
             $result = \curl_exec($this->curlHandle);
             $errno = \curl_errno($this->curlHandle);
             if (0 !== $errno) {
@@ -559,8 +684,13 @@ class CurlClient implements ClientInterface, StreamingClientInterface
      * @param string $absUrl
      * @param null|int $maxNetworkRetries
      */
-    public function executeRequestWithRetries($opts, $absUrl, $maxNetworkRetries = null)
-    {
+    public function executeRequestWithRetries(
+        #[\SensitiveParameter]
+        $opts,
+        $absUrl,
+        $maxNetworkRetries = null
+    ) {
+        $opts = self::protectCurlOptions($opts);
         $numRetries = 0;
 
         while (true) {
@@ -576,7 +706,7 @@ class CurlClient implements ClientInterface, StreamingClientInterface
             $opts[\CURLOPT_HEADERFUNCTION] = $headerCallback;
 
             $this->resetCurlHandle();
-            \curl_setopt_array($this->curlHandle, $opts);
+            \curl_setopt_array($this->curlHandle, self::forExternalCurlOptions($opts));
             $rbody = \curl_exec($this->curlHandle);
 
             if (false === $rbody) {
@@ -793,7 +923,7 @@ class CurlClient implements ClientInterface, StreamingClientInterface
     /**
      * Checks if a list of headers contains a specific header name.
      *
-     * @param string[] $headers
+     * @param (string|Util\Secret)[] $headers
      * @param string $name
      *
      * @return bool
@@ -801,7 +931,7 @@ class CurlClient implements ClientInterface, StreamingClientInterface
     private function hasHeader($headers, $name)
     {
         foreach ($headers as $header) {
-            if (0 === \strncasecmp($header, "{$name}: ", \strlen($name) + 2)) {
+            if (0 === \strncasecmp(Util\Secret::unwrap($header), "{$name}: ", \strlen($name) + 2)) {
                 return true;
             }
         }

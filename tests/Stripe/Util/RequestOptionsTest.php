@@ -252,7 +252,7 @@ final class RequestOptionsTest extends \Stripe\TestCase
 
         $opts = RequestOptions::parse(['api_key' => '1234567890abcdefghijklmn']);
         $debugInfo = \print_r($opts, true);
-        self::compatAssertStringContainsString('[apiKey] => ********************klmn', $debugInfo);
+        self::compatAssertStringContainsString('[apiKey] => [redacted]', $debugInfo);
 
         $opts = RequestOptions::parse([]);
         $debugInfo = \print_r($opts, true);

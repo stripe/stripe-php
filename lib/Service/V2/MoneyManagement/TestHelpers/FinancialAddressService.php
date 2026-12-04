@@ -23,8 +23,14 @@ class FinancialAddressService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\FeatureNotEnabledException
      */
-    public function credit($id, $params = null, $opts = null)
-    {
+    public function credit(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/money_management/test_helpers/financial_addresses/%s/credit', $id), $params, $opts);
     }
 }

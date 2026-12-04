@@ -21,8 +21,13 @@ class PayoutMethodService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function all($params = null, $opts = null)
-    {
+    public function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', '/v2/money_management/payout_methods', $params, $opts);
     }
 
@@ -42,8 +47,14 @@ class PayoutMethodService extends \Stripe\Service\AbstractService
      * @throws \Stripe\Exception\InvalidPayoutMethodException
      * @throws \Stripe\Exception\ControlledByAlternateResourceException
      */
-    public function archive($id, $params = null, $opts = null)
-    {
+    public function archive(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/money_management/payout_methods/%s/archive', $id), $params, $opts);
     }
 
@@ -58,8 +69,14 @@ class PayoutMethodService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\InvalidPayoutMethodException
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v2/money_management/payout_methods/%s', $id), $params, $opts);
     }
 
@@ -77,8 +94,14 @@ class PayoutMethodService extends \Stripe\Service\AbstractService
      * @throws \Stripe\Exception\InvalidPayoutMethodException
      * @throws \Stripe\Exception\ControlledByAlternateResourceException
      */
-    public function unarchive($id, $params = null, $opts = null)
-    {
+    public function unarchive(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/money_management/payout_methods/%s/unarchive', $id), $params, $opts);
     }
 }
