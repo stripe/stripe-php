@@ -361,8 +361,10 @@ class StripeObject implements \ArrayAccess, \Countable, \JsonSerializable
             $removed = new Util\Set(\array_diff(\array_keys($this->_values), \array_keys($values)));
         }
 
+        // Call __unset directly: unset($this->{$k}) inside the class would
+        // remove a declared property such as _opts instead of the value.
         foreach ($removed->toArray() as $k) {
-            unset($this->{$k});
+            $this->__unset($k);
         }
 
         $this->updateAttributes($values, $opts, false, $apiMode);
