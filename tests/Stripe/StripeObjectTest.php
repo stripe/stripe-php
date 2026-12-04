@@ -764,6 +764,74 @@ final class StripeObjectTest extends TestCase
         // Without fieldEncodings(), string values stay as strings
         self::assertSame('12345', $obj['amount']);
     }
+
+    public function testRefreshFromKeepsRequestOptionsWhenKeyNamedOptsIsRemoved()
+    {
+        $opts = ['api_key' => 'sk_test_real', 'stripe_account' => 'acct_real'];
+        $obj = StripeObject::constructFrom([
+            'id' => 'obj_123',
+            '_opts' => ['apiKey' => 'sk_test_other', 'headers' => ['Stripe-Account' => 'acct_other']],
+        ], $opts);
+
+        self::assertSame('sk_test_other', $obj['_opts']['apiKey']);
+
+        $obj->refreshFrom(['id' => 'obj_123'], $opts);
+
+        $requestOptions = $this->optsReflector->getValue($obj);
+        self::assertInstanceOf(Util\RequestOptions::class, $requestOptions);
+        self::assertSame('sk_test_real', $requestOptions->apiKey);
+        self::assertSame(['Stripe-Account' => 'acct_real'], $requestOptions->headers);
+        self::assertSame(['id'], $obj->keys());
+        self::assertNull($obj['_opts']);
+    }
+
+    /**
+     * @dataProvider provideRefreshFromRemovesKeysNamedLikeInternalPropertiesCases
+     *
+     * @param string $key
+     */
+    public function testRefreshFromRemovesKeysNamedLikeInternalProperties($key)
+    {
+        $obj = StripeObject::constructFrom(['id' => 'obj_123', $key => 'value', 'name' => 'old'], 'sk_test_real');
+
+        self::assertSame('value', $obj[$key]);
+
+        $obj->refreshFrom(['id' => 'obj_123', 'name' => 'new'], 'sk_test_real');
+
+        self::assertSame(['id', 'name'], $obj->keys());
+        self::assertSame('new', $obj['name']);
+        self::assertSame('sk_test_real', $this->optsReflector->getValue($obj)->apiKey);
+        self::assertSame([], $this->retrieveOptionsReflector->getValue($obj));
+    }
+
+    public static function provideRefreshFromRemovesKeysNamedLikeInternalPropertiesCases(): iterable
+    {
+        return [
+            ['_opts'],
+            ['_originalValues'],
+            ['_values'],
+            ['_unsavedValues'],
+            ['_transientValues'],
+            ['_retrieveOptions'],
+            ['_lastResponse'],
+            ['opts'],
+            ['_opts_'],
+            ['apiKey'],
+        ];
+    }
+
+    public function testRefreshFromMarksRemovedKeyNamedOptsAsTransient()
+    {
+        /** @var mixed $obj */
+        $obj = StripeObject::constructFrom(['id' => 'obj_123', '_opts' => 'value'], 'sk_test_real');
+
+        self::assertSame('value', $obj->_opts);
+
+        $obj->refreshFrom(['id' => 'obj_123'], 'sk_test_real');
+
+        self::assertFalse(isset($obj->_opts));
+        self::assertNull($obj->_opts);
+    }
 }
 
 /**
