@@ -134,6 +134,41 @@ final class StripeClientTest extends TestCase
         self::assertSame(['pi_123', 'pi_456'], $seen);
     }
 
+    public function testRefreshUsesClientApiBase()
+    {
+        $curlClientStub = $this->getMockBuilder(HttpClient\CurlClient::class)
+            ->setMethods(['executeRequestWithRetries'])
+            ->getMock()
+        ;
+
+        $curlClientStub->method('executeRequestWithRetries')
+            ->willReturn([
+                '{"id": "pi_123", "object": "payment_intent"}',
+                200,
+                [],
+            ])
+        ;
+
+        $curlClientStub->expects(self::exactly(2))
+            ->method('executeRequestWithRetries')
+            ->withConsecutive(
+                [self::anything(), MOCK_URL . '/v1/payment_intents/pi_123'],
+                [self::anything(), MOCK_URL . '/v1/payment_intents/pi_123']
+            )
+        ;
+
+        ApiRequestor::setHttpClient($curlClientStub);
+        Stripe::$apiBase = 'https://global-api-base.example';
+
+        $client = new StripeClient([
+            'api_key' => 'sk_test_client',
+            'api_base' => MOCK_URL,
+        ]);
+
+        $paymentIntent = $client->v1->paymentIntents->retrieve('pi_123');
+        $paymentIntent->refresh();
+    }
+
     // TODO(DEVSDK_3434): remove when the root accessors are dropped.
     public function testListMethodUsesClientApiBaseForPaginationViaRootAccessors()
     {

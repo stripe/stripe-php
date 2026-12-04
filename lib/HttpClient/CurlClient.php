@@ -364,9 +364,8 @@ class CurlClient implements ClientInterface, StreamingClientInterface
     public function request($method, $absUrl, $headers, $params, $hasFile, $apiMode = 'v1', $maxNetworkRetries = null)
     {
         list($opts, $absUrl) = $this->constructRequest($method, $absUrl, $headers, $params, $hasFile, $apiMode, $maxNetworkRetries);
-        list($rbody, $rcode, $rheaders) = $this->executeRequestWithRetries($opts, $absUrl, $maxNetworkRetries);
 
-        return [$rbody, $rcode, $rheaders];
+        return $this->executeRequestWithRetries($opts, $absUrl, $maxNetworkRetries);
     }
 
     /**
@@ -383,9 +382,8 @@ class CurlClient implements ClientInterface, StreamingClientInterface
     {
         list($opts, $absUrl) = $this->constructRequest($method, $absUrl, $headers, $params, $hasFile, $apiMode, $maxNetworkRetries);
         $opts[\CURLOPT_RETURNTRANSFER] = false;
-        list($rbody, $rcode, $rheaders) = $this->executeStreamingRequestWithRetries($opts, $absUrl, $readBodyChunk, $maxNetworkRetries);
 
-        return [$rbody, $rcode, $rheaders];
+        return $this->executeStreamingRequestWithRetries($opts, $absUrl, $readBodyChunk, $maxNetworkRetries);
     }
 
     /**
@@ -551,7 +549,7 @@ class CurlClient implements ClientInterface, StreamingClientInterface
             $this->handleCurlError($absUrl, $errno, $message, $numRetries);
         }
 
-        return [$rbody, $rcode, $lastRHeaders];
+        return [$rbody, $rcode, $lastRHeaders, $numRetries];
     }
 
     /**
@@ -611,7 +609,7 @@ class CurlClient implements ClientInterface, StreamingClientInterface
             $this->handleCurlError($absUrl, $errno, $message, $numRetries);
         }
 
-        return [$rbody, $rcode, $rheaders];
+        return [$rbody, $rcode, $rheaders, $numRetries];
     }
 
     /**
@@ -656,7 +654,11 @@ class CurlClient implements ClientInterface, StreamingClientInterface
             $msg .= "\n\nRequest was retried {$numRetries} times.";
         }
 
-        throw new Exception\ApiConnectionException($msg);
+        $exception = new Exception\ApiConnectionException($msg);
+        $exception->setTimeout(\CURLE_OPERATION_TIMEOUTED === $errno);
+        $exception->setRetryCount($numRetries);
+
+        throw $exception;
     }
 
     /**
