@@ -47,7 +47,7 @@ class RequestOptions
 
     /**
      * @param null|string $key
-     * @param array<string, string> $headers
+     * @param array<string, string> $headers Caller-supplied headers may appear in dumps and exception traces. Set API keys through the client or the $key argument instead of a custom header.
      * @param null|string $base
      * @param null|int $maxNetworkRetries
      */
