@@ -42,7 +42,7 @@ class TransactionService extends \Stripe\Service\AbstractService
     }
 
     /**
-     * Refund a test-mode Transaction.
+     * Refund a Transaction in a sandbox.
      *
      * @param string $id
      * @param null|array{expand?: string[], refund_amount?: int} $params

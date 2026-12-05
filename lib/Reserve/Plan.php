@@ -15,7 +15,7 @@ namespace Stripe\Reserve;
  * @property string $destination The balance destination to which the reserved funds are sent.
  * @property null|int $disabled_at Time at which the ReservePlan was disabled.
  * @property null|(object{release_after: int, scheduled_release: int}&\Stripe\StripeObject) $fixed_release
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property null|(object{}&\Stripe\StripeObject) $manual_release
  * @property null|\Stripe\StripeObject $metadata Set of <a href="https://docs.stripe.com/api/metadata">key-value pairs</a> that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
  * @property int $percent The percent of each Charge to reserve.

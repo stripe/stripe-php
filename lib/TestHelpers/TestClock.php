@@ -5,7 +5,7 @@
 namespace Stripe\TestHelpers;
 
 /**
- * A test clock enables deterministic control over objects in testmode. With a test clock, you can create
+ * A test clock enables deterministic control over objects in a sandbox. With a test clock, you can create
  * objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances,
  * you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time.
  *
@@ -14,7 +14,7 @@ namespace Stripe\TestHelpers;
  * @property int $created Time at which the object was created. Measured in seconds since the Unix epoch.
  * @property int $deletes_after Time at which this clock is scheduled to auto delete.
  * @property int $frozen_time Time at which all objects belonging to this clock are frozen.
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property null|string $name The custom name supplied at creation.
  * @property string $status The status of the Test Clock.
  * @property (object{advancing?: (object{target_frozen_time: int}&\Stripe\StripeObject)}&\Stripe\StripeObject) $status_details

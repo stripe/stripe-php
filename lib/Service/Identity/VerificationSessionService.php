@@ -54,8 +54,8 @@ class VerificationSessionService extends \Stripe\Service\AbstractService
      * session <code>client_secret</code> or send your users to the session’s
      * <code>url</code>.
      *
-     * If your API key is in test mode, verification checks won’t actually process,
-     * though everything else will occur as if in live mode.
+     * If you use a sandbox API key, verification checks don’t process, though
+     * everything else occurs as if in live mode.
      *
      * Related guide: <a href="/docs/identity/verify-identity-documents">Verify your
      * users’ identity documents</a>
