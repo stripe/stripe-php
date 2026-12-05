@@ -13,7 +13,7 @@ namespace Stripe\FinancialConnections;
  * @property string $consent_text The exact localized text that must be displayed before collecting affirmative consent.
  * @property int $created Time at which the object was created. Measured in seconds since the Unix epoch.
  * @property int $expires_at The exclusive time after which this Consent can no longer be used as launch evidence.
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property string $locale The BCP 47 locale used to render <code>consent_text</code>.
  */
 class Consent extends \Stripe\ApiResource

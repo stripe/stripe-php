@@ -8840,6 +8840,29 @@ final class GeneratedExamplesTest extends TestCase
         self::assertInstanceOf(V2\Core\Account::class, $result);
     }
 
+    public function testV2CoreAccountPost6()
+    {
+        $this->stubRequest(
+            'post',
+            '/v2/core/accounts/id_123/update_tax_information_requirements',
+            [],
+            [],
+            false,
+            [
+                'object' => 'v2.core.account_tax_information_requirements_update_result',
+                'livemode' => [],
+                'success' => [],
+            ],
+            200,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+        $result = $this->v2Client->v2->core->accounts->updateTaxInformationRequirements(
+            'id_123',
+            []
+        );
+        self::assertInstanceOf(V2\Core\AccountTaxInformationRequirementsUpdateResult::class, $result);
+    }
+
     public function testV2CoreAccountsPersonGet()
     {
         $this->stubRequest(

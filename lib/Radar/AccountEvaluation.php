@@ -12,7 +12,7 @@ namespace Stripe\Radar;
  * @property int $created_at Time at which the object was created. Measured in seconds since the Unix epoch.
  * @property string $customer The ID of the Stripe customer the account evaluation is associated with.
  * @property null|((object{login_failed?: (object{reason: string}&\Stripe\StripeObject), login_succeeded?: (object{qualification: null|string}&\Stripe\StripeObject), occurred_at: int, registration_failed?: (object{reason: string}&\Stripe\StripeObject), registration_succeeded?: (object{qualification: null|string}&\Stripe\StripeObject), type: string}&\Stripe\StripeObject))[] $events The list of events that were reported for this Account Evaluation object via the report API.
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property null|(object{account_sharing?: (object{additional_details?: (object{is_disposable_email: null|bool}&\Stripe\StripeObject), score: float}&\Stripe\StripeObject), multi_accounting?: (object{additional_details?: (object{is_device_fingerprint_reuse: null|bool, is_disposable_email: null|bool, is_email_reuse: null|bool, is_ip_reuse: null|bool}&\Stripe\StripeObject), score: float}&\Stripe\StripeObject)}&\Stripe\StripeObject) $signals A hash of signal objects providing Radar's evaluation for the lifecycle event.
  * @property string $type The type of evaluation returned, based on the user's request.
  */

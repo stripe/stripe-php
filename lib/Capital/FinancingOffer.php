@@ -13,12 +13,13 @@ namespace Stripe\Capital;
  * @property null|(object{advance_amount: int, currency: string, fee_amount: int, previous_financing_fee_discount_amount: null|int, total_due_amount?: int, withhold_rate: float}&\Stripe\StripeObject) $accepted_terms This is an object representing the terms of an offer of financing from Stripe Capital to a Connected account. This resource represents the terms accepted by the Connected account, which may differ from those offered.
  * @property string $account The ID of the merchant associated with this financing object.
  * @property null|int $charged_off_at The time at which this financing offer was charged off, if applicable. Given in seconds since unix epoch.
+ * @property null|string $country Two-letter ISO 3166-1 alpha-2 country code of the connected account when the financing offer was created.
  * @property int $created Time at which the offer was created. Given in seconds since unix epoch.
  * @property null|string $disclaimer_variant The type of disclaimer to use for a financing offer in user-facing surfaces. The corresponding disclaimer text to use for each disclaimer_variant value can be found in the <a href="https://docs.stripe.com/capital/marketing">marketing docs</a>.
  * @property float $expires_after Time at which the offer expires. Given in seconds since unix epoch.
  * @property null|(object{financing_agreement: null|string|\Stripe\File, state_sales_based_financing_agreement: null|string|\Stripe\File, transfer_agreements: null|(string|\Stripe\File)[]}&\Stripe\StripeObject) $financing_documents Documents associated with a financing offer.
  * @property null|string $financing_type The type of financing being offered.
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property null|\Stripe\StripeObject $metadata Set of <a href="https://docs.stripe.com/api/metadata">key-value pairs</a> that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
  * @property null|(object{advance_amount: int, campaign_type: string, currency: string, fee_amount: int, previous_financing_fee_discount_rate: null|float, withhold_rate: float}&\Stripe\StripeObject) $offered_terms This is an object representing the terms of an offer of financing from Stripe Capital to a Connected account. This resource represents both the terms offered to the Connected account.
  * @property null|string $product_type Financing product identifier.

@@ -13,7 +13,7 @@ namespace Stripe;
  * @property null|(object{siret: null|string}&StripeObject) $business_registration Identification numbers associated with the location.
  * @property null|(object{fr_meal_vouchers_conecs_payments: null|(object{supported_issuers: null|(object{card: null|string[], card_present: null|string[]}&StripeObject)}&StripeObject)}&StripeObject) $capability_settings The capability settings for the location. Only applicable for locations with requested payment location capabilities.
  * @property string $display_name The display name of the location.
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  */
 class PaymentLocation extends ApiResource
 {

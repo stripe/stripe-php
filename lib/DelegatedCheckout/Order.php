@@ -13,7 +13,7 @@ namespace Stripe\DelegatedCheckout;
  * @property string $currency Three-letter <a href="https://www.iso.org/iso-4217-currency-codes.html">ISO currency code</a>, in lowercase. Must be a <a href="https://stripe.com/docs/currencies">supported currency</a>.
  * @property null|OrderEvent $latest_order_event The latest order event for this order.
  * @property ((object{key: string, product_details: (object{description: null|string, images: null|string[], title: string}&\Stripe\StripeObject), quantity: (object{current: int, ordered: int, shipped: int}&\Stripe\StripeObject), sku_id: string, totals: null|(object{base_amount: null|int, discount: null|int, subtotal: null|int, tax: null|int, total: null|int}&\Stripe\StripeObject), unit_amount: int}&\Stripe\StripeObject))[] $line_items The line items in this order.
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property null|string $permalink_url The permalink URL for this order.
  * @property string $requested_session The requested session associated with this order.
  * @property null|string $seller_reference The seller reference for this order.

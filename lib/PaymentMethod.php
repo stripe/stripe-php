@@ -57,7 +57,7 @@ namespace Stripe;
  * @property null|(object{brand: null|string, last4: null|string}&StripeObject) $kr_card
  * @property null|Mandate $latest_active_mandate The Mandate object of the most recently created Mandate associated with this payment method
  * @property null|(object{email: null|string, persistent_token?: string}&StripeObject) $link
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property null|(object{}&StripeObject) $mb_way
  * @property null|(object{}&StripeObject) $merpay
  * @property null|StripeObject $metadata Set of <a href="https://docs.stripe.com/api/metadata">key-value pairs</a> that you can attach to an object. This can be useful for storing additional information about the object in a structured format.

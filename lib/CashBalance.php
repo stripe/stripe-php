@@ -11,7 +11,7 @@ namespace Stripe;
  * @property null|StripeObject $available A hash of all cash balances available to this customer. You can't delete a customer that has a positive cash balance in any currency. You can delete it after all of its cash balances are 0. Amounts are represented in the <a href="https://docs.stripe.com/currencies#zero-decimal">smallest currency unit</a>.
  * @property string $customer The ID of the customer whose cash balance this object represents.
  * @property null|string $customer_account The ID of an Account representing a customer whose cash balance this object represents.
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property (object{reconciliation_mode: string, using_merchant_default: bool}&StripeObject) $settings
  */
 class CashBalance extends ApiResource

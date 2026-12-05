@@ -19,7 +19,7 @@ namespace Stripe;
  * @property int $created Time at which the object was created. Measured in seconds since the Unix epoch.
  * @property null|string $failure_code The failure code of the operation. Only present if the status is failed.
  * @property GiftCard|string $gift_card The gift card this operation was performed on.
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property null|string $location ID of the location that this transaction's reader is assigned to.
  * @property null|string $on_behalf_of The connected account whose credentials were used to perform this operation.
  * @property null|string $reader ID of the reader this transaction was made on.

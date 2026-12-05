@@ -13,7 +13,8 @@ class CertificateService extends \Stripe\Service\AbstractService
 {
     /**
      * Lists a tax exemption’s certificates, ordered from newest to oldest. The list
-     * excludes deleted certificates.
+     * excludes deleted certificates. The paginated list contains zero or one
+     * certificate.
      *
      * @param null|array{ending_before?: string, expand?: string[], limit?: int, starting_after?: string, tax_exemption: string} $params
      * @param null|RequestOptionsArray|\Stripe\Util\RequestOptions $opts
@@ -30,7 +31,13 @@ class CertificateService extends \Stripe\Service\AbstractService
     /**
      * Creates a Tax Certificate associated with a tax exemption. Before creating the
      * certificate, <a href="/api/files/create">upload a file</a> with purpose
-     * <code>tax_certificate</code>.
+     * <code>tax_certificate</code>. A tax exemption can have at most one certificate
+     * with <code>deleted</code> set to <code>false</code>. Creating another
+     * certificate returns a <code>tax_exemption_already_has_certificate</code> error.
+     * To replace a certificate, upload the new file, delete the existing certificate,
+     * then create a new certificate. If creation fails after deletion, the exemption
+     * has no certificate until a create succeeds. Removing or replacing a certificate
+     * doesn’t change the exemption or its tax treatment.
      *
      * @param null|array{expand?: string[], file: string, tax_exemption: string} $params
      * @param null|RequestOptionsArray|\Stripe\Util\RequestOptions $opts

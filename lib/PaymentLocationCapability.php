@@ -10,7 +10,7 @@ namespace Stripe;
  * @property string $object String representing the object's type. Objects of the same type share the same value.
  * @property string $account The account that the capability enables functionality for.
  * @property string $capability The identifier for the capability.
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property string $location The payment location that the capability enables functionality for.
  * @property bool $requested Whether the capability has been requested.
  * @property null|int $requested_at Time when the capability was requested. Measured in seconds since the Unix epoch.

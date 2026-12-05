@@ -9,7 +9,7 @@ namespace Stripe\Crypto;
  *
  * @property string $id Unique identifier for the object.
  * @property string $object String representing the object's type. Objects of the same type share the same value.
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property string $network The blockchain network for this wallet
  * @property bool $verified_ownership Whether ownership of this wallet has been verified
  * @property string $wallet_address The wallet address

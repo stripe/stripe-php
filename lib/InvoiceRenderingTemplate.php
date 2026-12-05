@@ -12,7 +12,7 @@ namespace Stripe;
  * @property string $object String representing the object's type. Objects of the same type share the same value.
  * @property int $created Time at which the object was created. Measured in seconds since the Unix epoch.
  * @property null|(object{display: null|string}&StripeObject) $line_item_policy The policy that controls how individual line items are rendered
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property null|StripeObject $metadata Set of <a href="https://docs.stripe.com/api/metadata">key-value pairs</a> that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
  * @property null|string $nickname A brief description of the template, hidden from customers
  * @property null|(object{invoice_pdf: (object{blocks: (object{custom_plain_text?: (object{plain_text: string}&StripeObject), custom_plain_text_cel?: (object{cel_expression: string}&StripeObject), key: string, type: string}&StripeObject)[]}&StripeObject)}&StripeObject) $rendering_settings

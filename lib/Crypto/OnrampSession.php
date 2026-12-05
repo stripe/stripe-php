@@ -16,7 +16,7 @@ namespace Stripe\Crypto;
  * @property string $client_secret <p>A client secret that can be used to drive a single session using our embedded widget.</p><p>Related guide: <a href="https://docs.stripe.com/crypto/integrate-the-onramp">Set up an onramp integration</a></p>
  * @property int $created Time at which the object was created. Measured in seconds since the Unix epoch.
  * @property bool $kyc_details_provided Has the value <code>true</code> if any user kyc details were provided during the creation of the onramp session. Otherwise, has the value <code>false</code>.
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property null|\Stripe\StripeObject $metadata Set of <a href="https://docs.stripe.com/api/metadata">key-value pairs</a> that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
  * @property null|string $redirect_url <p>Redirect your users to the URL for a prebuilt frontend integration of the crypto onramp on the standalone hosted onramp.</p><p>Related guide: <a href="https://docs.stripe.com/crypto/standalone-hosted-onramp#mint-a-session-with-a-redirect-url">Mint a session with a redirect url</a></p>
  * @property string $status The status of the Onramp Session. One of = <code>{initialized, rejected, requires_payment, fulfillment_processing, fulfillment_complete}</code>

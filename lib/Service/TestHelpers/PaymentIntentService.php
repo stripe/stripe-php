@@ -12,7 +12,7 @@ namespace Stripe\Service\TestHelpers;
 class PaymentIntentService extends \Stripe\Service\AbstractService
 {
     /**
-     * Simulate an incoming crypto deposit for a testmode PaymentIntent with
+     * Simulate an incoming crypto deposit in a sandbox for a PaymentIntent with
      * <code>payment_method_options[crypto][mode]=deposit</code>. The
      * <code>transaction_hash</code> parameter determines whether the simulated deposit
      * succeeds or fails. Learn more about <a

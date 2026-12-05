@@ -16,7 +16,7 @@ namespace Stripe\FinancialConnections;
  * @property null|(object{account_subcategories: null|string[], country: null|string, institution?: string, require_payment_method_support?: string}&\Stripe\StripeObject) $filters
  * @property null|(object{delivery_method?: string, return_url: null|string}&\Stripe\StripeObject) $hosted Settings for the Hosted UI mode.
  * @property null|(object{accounts: int}&\Stripe\StripeObject) $limits
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property null|(object{mode?: string}&\Stripe\StripeObject) $manual_entry
  * @property string[] $permissions Permissions requested for accounts collected during this session.
  * @property null|(object{outcome: string}&\Stripe\StripeObject) $pre_collected_consent

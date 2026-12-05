@@ -8,8 +8,9 @@ namespace Stripe;
  * For new integrations, we recommend using the <a href="/api/v2/core/accounts">Accounts v2 API</a>, in place of /v1/accounts and /v1/customers to represent a user.
  *
  * This is an object representing a Stripe account. You can retrieve it to see
- * properties on the account like its current requirements or if the account is
- * enabled to make live charges or receive payouts.
+ * properties on the account like whether the account is enabled to make live charges
+ * or receive payouts. Connect platforms can also retrieve a connected account to see
+ * its current requirements.
  *
  * For accounts where <a href="/api/accounts/object#account_object-controller-requirement_collection">controller.requirement_collection</a>
  * is <code>application</code>, which includes Custom accounts, the properties below are always
@@ -97,7 +98,7 @@ class Account extends ApiResource
     /**
      * With <a href="/connect">Connect</a>, you can delete accounts you manage.
      *
-     * Test-mode accounts can be deleted at any time.
+     * Sandbox accounts can be deleted at any time.
      *
      * Live-mode accounts that have access to the standard dashboard and Stripe is
      * responsible for negative account balances cannot be deleted, which includes

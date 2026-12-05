@@ -9,7 +9,7 @@ namespace Stripe\Orchestration;
  *
  * @property string $id Unique identifier for the object.
  * @property string $object String representing the object's type. Objects of the same type share the same value.
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property null|string $return_url If present, the return URL for this payment attempt.
  */
 class PaymentAttempt extends \Stripe\ApiResource
