@@ -10,7 +10,7 @@ namespace Stripe\Terminal;
  * @property string $id Unique identifier for the object.
  * @property string $object String representing the object's type. Objects of the same type share the same value.
  * @property int $created Time at which the object was created. Measured in seconds since the Unix epoch.
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property null|(object{data: null|string}&\Stripe\StripeObject) $magstripe The magstripe data collected by the reader.
  * @property string $type The type of data collected by the reader.
  */

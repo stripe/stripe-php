@@ -54,7 +54,7 @@ namespace Stripe\Checkout;
  * @property null|string|\Stripe\Invoice $invoice ID of the invoice created by the Checkout Session, if it exists.
  * @property null|(object{enabled: bool, invoice_data: (object{account_tax_ids: null|(string|\Stripe\TaxId)[], custom_fields: null|(object{name: string, value: string}&\Stripe\StripeObject)[], description: null|string, footer: null|string, issuer: null|(object{account?: string|\Stripe\Account, type: string}&\Stripe\StripeObject), metadata: null|\Stripe\StripeObject, rendering_options: null|(object{amount_tax_display: null|string, template: null|string}&\Stripe\StripeObject)}&\Stripe\StripeObject)}&\Stripe\StripeObject) $invoice_creation Details on the state of invoice creation for the Checkout Session.
  * @property null|\Stripe\Collection<\Stripe\LineItem> $line_items The line items purchased by the customer.
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property null|string $locale The IETF language tag of the locale Checkout is displayed in. If blank or <code>auto</code>, the browser's locale is used.
  * @property null|(object{enabled: bool}&\Stripe\StripeObject) $managed_payments Settings for Managed Payments for this Checkout Session and resulting <a href="/api/payment_intents/object">PaymentIntents</a>, <a href="/api/invoices/object">Invoices</a>, and <a href="/api/subscriptions/object">Subscriptions</a>.
  * @property null|\Stripe\StripeObject $metadata Set of <a href="https://docs.stripe.com/api/metadata">key-value pairs</a> that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -202,7 +202,7 @@ class Session extends \Stripe\ApiResource
     /**
      * Updates a Checkout Session object.
      *
-     * Related guide: <a href="/payments/advanced/dynamic-updates">Dynamically update a
+     * Related guide: <a href="/payments/checkout/dynamic-updates">Dynamically update a
      * Checkout Session</a>
      *
      * @param string $id the ID of the resource to update

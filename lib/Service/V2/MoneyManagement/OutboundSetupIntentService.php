@@ -62,6 +62,22 @@ class OutboundSetupIntentService extends \Stripe\Service\AbstractService
     }
 
     /**
+     * Create an OutboundSetupIntent object.
+     *
+     * @param null|array{financial_connections_account?: string, usage_intent?: string} $params
+     * @param null|RequestOptionsArray|\Stripe\Util\RequestOptions $opts
+     *
+     * @return \Stripe\V2\MoneyManagement\OutboundSetupIntent
+     *
+     * @throws \Stripe\Exception\BlockedByStripeException
+     * @throws \Stripe\Exception\QuotaExceededException
+     */
+    public function createFromFinancialConnections($params = null, $opts = null)
+    {
+        return $this->request('post', '/v2/money_management/outbound_setup_intents/create_from_financial_connections', $params, $opts);
+    }
+
+    /**
      * Retrieve an OutboundSetupIntent object.
      *
      * @param string $id

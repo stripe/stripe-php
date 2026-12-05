@@ -12,7 +12,7 @@ namespace Stripe\SharedPayment;
  * @property int $created Time at which the object was created. Measured in seconds since the Unix epoch.
  * @property null|int $deactivated_at Time at which this SharedPaymentIssuedToken was deactivated.
  * @property null|string $deactivated_reason The reason why the SharedPaymentIssuedToken has been deactivated.
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property null|(object{redirect_to_url: null|(object{return_url: string, url: string}&\Stripe\StripeObject), type: string, use_stripe_sdk: null|(object{value: string}&\Stripe\StripeObject)}&\Stripe\StripeObject) $next_action If present, describes the action required to make this <code>SharedPaymentIssuedToken</code> usable for payments. Present when the token is in <code>requires_action</code> state.
  * @property string $payment_method ID of an existing PaymentMethod.
  * @property null|string $return_url If the customer does not exit their browser while authenticating, they will be redirected to this specified URL after completion.
