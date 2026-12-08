@@ -13,7 +13,7 @@ namespace Stripe\Billing;
  * @property null|string $custom_pricing_unit Custom pricing unit for the threshold value
  * @property string $customer ID of customer for which the alert recovered
  * @property null|string $external_customer_id External customer ID for the customer for which the alert recovered
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property string $value The value at which the alert recovered
  */
 class AlertRecovered extends \Stripe\ApiResource

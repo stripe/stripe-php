@@ -29,7 +29,7 @@ namespace Stripe;
  * @property null|BalanceTransaction|string $failure_balance_transaction If the payout fails or cancels, this is the ID of the balance transaction that reverses the initial balance transaction and returns the funds from the failed payout back in your balance.
  * @property null|string $failure_code Error code that provides a reason for a payout failure, if available.
  * @property null|string $failure_message Message that provides the reason for a payout failure, if available.
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property null|StripeObject $metadata Set of <a href="https://docs.stripe.com/api/metadata">key-value pairs</a> that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
  * @property string $method The method used to send this payout, which can be <code>standard</code> or <code>instant</code>. <code>instant</code> is supported for payouts to debit cards and bank accounts in certain countries. Learn more about <a href="https://stripe.com/docs/payouts/instant-payouts-banks">bank support for Instant Payouts</a>.
  * @property null|Payout|string $original_payout If the payout reverses another, this is the ID of the original payout.
@@ -70,8 +70,8 @@ class Payout extends ApiResource
      * href="#balance">Stripe balance</a> must cover the payout amount. If it doesn’t,
      * you receive an “Insufficient Funds” error.
      *
-     * If your API key is in test mode, money won’t actually be sent, though every
-     * other action occurs as if you’re in live mode.
+     * If you use a sandbox API key, Stripe doesn’t send money, though every other
+     * action occurs as if you’re in live mode.
      *
      * If you create a manual payout on a Stripe account that uses multiple payment
      * source types, you need to specify the source type balance that the payout draws
@@ -85,8 +85,12 @@ class Payout extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function create($params = null, $options = null)
-    {
+    public static function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $options = null
+    ) {
+        $options = Util\RequestOptions::protect($options);
         self::_validateParams($params);
         $url = static::classUrl();
 
@@ -109,8 +113,12 @@ class Payout extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function all($params = null, $opts = null)
-    {
+    public static function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = static::classUrl();
 
         return static::_requestPage($url, Collection::class, $params, $opts);
@@ -128,8 +136,12 @@ class Payout extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieve($id, $opts = null)
-    {
+    public static function retrieve(
+        $id,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $opts = Util\RequestOptions::parse($opts);
         $instance = new static($id, $opts);
         $instance->refresh();
@@ -150,8 +162,13 @@ class Payout extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function update($id, $params = null, $opts = null)
-    {
+    public static function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         self::_validateParams($params);
         $url = static::resourceUrl($id);
 
@@ -186,8 +203,12 @@ class Payout extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function cancel($params = null, $opts = null)
-    {
+    public function cancel(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/cancel';
         list($response, $opts) = $this->_request('post', $url, $params, $opts);
         $this->refreshFrom($response, $opts);
@@ -203,8 +224,12 @@ class Payout extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function reverse($params = null, $opts = null)
-    {
+    public function reverse(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/reverse';
         list($response, $opts) = $this->_request('post', $url, $params, $opts);
         $this->refreshFrom($response, $opts);

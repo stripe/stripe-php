@@ -22,8 +22,14 @@ class SplitService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function all($id, $params = null, $opts = null)
-    {
+    public function all(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', $this->buildPath('/v2/payments/settlement_allocation_intents/%s/splits', $id), $params, $opts);
     }
 
@@ -39,8 +45,15 @@ class SplitService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function cancel($parentId, $id, $params = null, $opts = null)
-    {
+    public function cancel(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/payments/settlement_allocation_intents/%s/splits/%s/cancel', $parentId, $id), $params, $opts);
     }
 
@@ -55,8 +68,14 @@ class SplitService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function create($id, $params = null, $opts = null)
-    {
+    public function create(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/payments/settlement_allocation_intents/%s/splits', $id), $params, $opts);
     }
 
@@ -72,8 +91,15 @@ class SplitService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($parentId, $id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v2/payments/settlement_allocation_intents/%s/splits/%s', $parentId, $id), $params, $opts);
     }
 }

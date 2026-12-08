@@ -22,8 +22,13 @@ class TaxRateService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function all($params = null, $opts = null)
-    {
+    public function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', '/v1/tax_rates', $params, $opts);
     }
 
@@ -37,8 +42,13 @@ class TaxRateService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function create($params = null, $opts = null)
-    {
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v1/tax_rates', $params, $opts);
     }
 
@@ -53,8 +63,14 @@ class TaxRateService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v1/tax_rates/%s', $id), $params, $opts);
     }
 
@@ -69,8 +85,14 @@ class TaxRateService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function update($id, $params = null, $opts = null)
-    {
+    public function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/tax_rates/%s', $id), $params, $opts);
     }
 
@@ -82,8 +104,12 @@ class TaxRateService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchCreate($params = null, $opts = null)
-    {
+    public function serializeBatchCreate(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -110,8 +136,13 @@ class TaxRateService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchUpdate($tax_rate, $params = null, $opts = null)
-    {
+    public function serializeBatchUpdate(
+        $tax_rate,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();

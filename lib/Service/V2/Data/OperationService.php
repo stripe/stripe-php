@@ -22,8 +22,13 @@ class OperationService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function search($params = null, $opts = null)
-    {
+    public function search(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v2/data/operations/search', $params, $opts, [
             'response_schema' => [
                 'kind' => 'object',

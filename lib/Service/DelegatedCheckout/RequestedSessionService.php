@@ -22,8 +22,14 @@ class RequestedSessionService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function allOrders($id, $params = null, $opts = null)
-    {
+    public function allOrders(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', $this->buildPath('/v1/delegated_checkout/requested_sessions/%s/orders', $id), $params, $opts);
     }
 
@@ -38,8 +44,14 @@ class RequestedSessionService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function confirm($id, $params = null, $opts = null)
-    {
+    public function confirm(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/delegated_checkout/requested_sessions/%s/confirm', $id), $params, $opts);
     }
 
@@ -53,8 +65,13 @@ class RequestedSessionService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function create($params = null, $opts = null)
-    {
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v1/delegated_checkout/requested_sessions', $params, $opts);
     }
 
@@ -69,8 +86,14 @@ class RequestedSessionService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function expire($id, $params = null, $opts = null)
-    {
+    public function expire(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/delegated_checkout/requested_sessions/%s/expire', $id), $params, $opts);
     }
 
@@ -85,8 +108,14 @@ class RequestedSessionService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v1/delegated_checkout/requested_sessions/%s', $id), $params, $opts);
     }
 
@@ -101,8 +130,14 @@ class RequestedSessionService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function update($id, $params = null, $opts = null)
-    {
+    public function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/delegated_checkout/requested_sessions/%s', $id), $params, $opts);
     }
 }

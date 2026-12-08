@@ -24,8 +24,14 @@ class RateService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function all($id, $params = null, $opts = null)
-    {
+    public function all(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', $this->buildPath('/v2/billing/rate_cards/%s/rates', $id), $params, $opts, [
             'response_schema' => [
                 'kind' => 'object',
@@ -75,8 +81,14 @@ class RateService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function create($id, $params = null, $opts = null)
-    {
+    public function create(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/billing/rate_cards/%s/rates', $id), $params, $opts, [
             'request_schema' => [
                 'kind' => 'object',
@@ -130,8 +142,15 @@ class RateService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function delete($parentId, $id, $params = null, $opts = null)
-    {
+    public function delete(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('delete', $this->buildPath('/v2/billing/rate_cards/%s/rates/%s', $parentId, $id), $params, $opts);
     }
 
@@ -147,8 +166,15 @@ class RateService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($parentId, $id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v2/billing/rate_cards/%s/rates/%s', $parentId, $id), $params, $opts, [
             'response_schema' => [
                 'kind' => 'object',

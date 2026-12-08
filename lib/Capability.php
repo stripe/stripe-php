@@ -58,8 +58,12 @@ class Capability extends ApiResource
      *
      * @throws Exception\BadMethodCallException
      */
-    public static function retrieve($_id, $_opts = null)
-    {
+    public static function retrieve(
+        $_id,
+        #[\SensitiveParameter]
+        $_opts = null
+    ) {
+        $_opts = Util\RequestOptions::protect($_opts);
         $msg = 'Capabilities cannot be retrieved without an account ID. '
                . 'Retrieve a capability using `Account::retrieveCapability('
                . "'account_id', 'capability_id')`.";
@@ -74,8 +78,13 @@ class Capability extends ApiResource
      *
      * @throws Exception\BadMethodCallException
      */
-    public static function update($_id, $_params = null, $_options = null)
-    {
+    public static function update(
+        $_id,
+        $_params = null,
+        #[\SensitiveParameter]
+        $_options = null
+    ) {
+        $_options = Util\RequestOptions::protect($_options);
         $msg = 'Capabilities cannot be updated without an account ID. '
                . 'Update a capability using `Account::updateCapability('
                . "'account_id', 'capability_id', \$updateParams)`.";
@@ -94,8 +103,11 @@ class Capability extends ApiResource
      *     future major version of the library. Use the static method `update`
      *     on the resource instead.
      */
-    public function save($opts = null)
-    {
+    public function save(
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $params = $this->serializeParameters();
         if (\count($params) > 0) {
             $url = $this->instanceUrl();

@@ -23,8 +23,14 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function addLines($id, $params = null, $opts = null)
-    {
+    public function addLines(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/invoices/%s/add_lines', $id), $params, $opts);
     }
 
@@ -33,15 +39,20 @@ class InvoiceService extends AbstractService
      * invoices are returned sorted by creation date, with the most recently created
      * invoices appearing first.
      *
-     * @param null|array{billing_group?: string, collection_method?: string, created?: array{gt?: int, gte?: int, lt?: int, lte?: int}|int, customer?: string, customer_account?: string, due_date?: array{gt?: int, gte?: int, lt?: int, lte?: int}|int, ending_before?: string, expand?: string[], limit?: int, starting_after?: string, status?: string, subscription?: string} $params
+     * @param null|array{billing_group?: string, collection_method?: string, contract?: string, created?: array{gt?: int, gte?: int, lt?: int, lte?: int}|int, customer?: string, customer_account?: string, due_date?: array{gt?: int, gte?: int, lt?: int, lte?: int}|int, ending_before?: string, expand?: string[], limit?: int, starting_after?: string, status?: string, subscription?: string} $params
      * @param null|RequestOptionsArray|\Stripe\Util\RequestOptions $opts
      *
      * @return \Stripe\Collection<\Stripe\Invoice>
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function all($params = null, $opts = null)
-    {
+    public function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', '/v1/invoices', $params, $opts);
     }
 
@@ -59,8 +70,14 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function allLines($parentId, $params = null, $opts = null)
-    {
+    public function allLines(
+        $parentId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', $this->buildPath('/v1/invoices/%s/lines', $parentId), $params, $opts);
     }
 
@@ -87,8 +104,14 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function attachPayment($id, $params = null, $opts = null)
-    {
+    public function attachPayment(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/invoices/%s/attach_payment', $id), $params, $opts);
     }
 
@@ -105,8 +128,13 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function create($params = null, $opts = null)
-    {
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v1/invoices', $params, $opts);
     }
 
@@ -146,8 +174,13 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function createPreview($params = null, $opts = null)
-    {
+    public function createPreview(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v1/invoices/create_preview', $params, $opts);
     }
 
@@ -165,8 +198,14 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function delete($id, $params = null, $opts = null)
-    {
+    public function delete(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('delete', $this->buildPath('/v1/invoices/%s', $id), $params, $opts);
     }
 
@@ -182,8 +221,14 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function detachPayment($id, $params = null, $opts = null)
-    {
+    public function detachPayment(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/invoices/%s/detach_payment', $id), $params, $opts);
     }
 
@@ -200,8 +245,14 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function finalizeInvoice($id, $params = null, $opts = null)
-    {
+    public function finalizeInvoice(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/invoices/%s/finalize', $id), $params, $opts);
     }
 
@@ -217,8 +268,14 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function markUncollectible($id, $params = null, $opts = null)
-    {
+    public function markUncollectible(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/invoices/%s/mark_uncollectible', $id), $params, $opts);
     }
 
@@ -237,8 +294,14 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function pay($id, $params = null, $opts = null)
-    {
+    public function pay(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/invoices/%s/pay', $id), $params, $opts);
     }
 
@@ -254,8 +317,14 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function removeLines($id, $params = null, $opts = null)
-    {
+    public function removeLines(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/invoices/%s/remove_lines', $id), $params, $opts);
     }
 
@@ -270,8 +339,14 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v1/invoices/%s', $id), $params, $opts);
     }
 
@@ -290,8 +365,13 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function search($params = null, $opts = null)
-    {
+    public function search(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestSearchResult('get', '/v1/invoices/search', $params, $opts);
     }
 
@@ -302,7 +382,7 @@ class InvoiceService extends AbstractService
      * customer out of the normal schedule, you can do so. When sending invoices that
      * have already been paid, there will be no reference to the payment in the email.
      *
-     * Requests made in test-mode result in no emails being sent, despite sending an
+     * Requests made in a sandbox result in no emails being sent, despite sending an
      * <code>invoice.sent</code> event.
      *
      * @param string $id
@@ -313,8 +393,14 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function sendInvoice($id, $params = null, $opts = null)
-    {
+    public function sendInvoice(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/invoices/%s/send', $id), $params, $opts);
     }
 
@@ -338,8 +424,14 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function update($id, $params = null, $opts = null)
-    {
+    public function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/invoices/%s', $id), $params, $opts);
     }
 
@@ -360,8 +452,15 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function updateLine($parentId, $id, $params = null, $opts = null)
-    {
+    public function updateLine(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/invoices/%s/lines/%s', $parentId, $id), $params, $opts);
     }
 
@@ -377,8 +476,14 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function updateLines($id, $params = null, $opts = null)
-    {
+    public function updateLines(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/invoices/%s/update_lines', $id), $params, $opts);
     }
 
@@ -402,8 +507,14 @@ class InvoiceService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function voidInvoice($id, $params = null, $opts = null)
-    {
+    public function voidInvoice(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/invoices/%s/void', $id), $params, $opts);
     }
 
@@ -416,8 +527,13 @@ class InvoiceService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchAddLines($invoice, $params = null, $opts = null)
-    {
+    public function serializeBatchAddLines(
+        $invoice,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -444,8 +560,12 @@ class InvoiceService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchCreate($params = null, $opts = null)
-    {
+    public function serializeBatchCreate(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -471,8 +591,12 @@ class InvoiceService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchCreatePreview($params = null, $opts = null)
-    {
+    public function serializeBatchCreatePreview(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -499,8 +623,13 @@ class InvoiceService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchDelete($invoice, $params = null, $opts = null)
-    {
+    public function serializeBatchDelete(
+        $invoice,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -528,8 +657,13 @@ class InvoiceService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchFinalizeInvoice($invoice, $params = null, $opts = null)
-    {
+    public function serializeBatchFinalizeInvoice(
+        $invoice,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -558,8 +692,14 @@ class InvoiceService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchInvoiceLineItemUpdate($invoice, $line_item_id, $params = null, $opts = null)
-    {
+    public function serializeBatchInvoiceLineItemUpdate(
+        $invoice,
+        $line_item_id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -587,8 +727,13 @@ class InvoiceService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchMarkUncollectible($invoice, $params = null, $opts = null)
-    {
+    public function serializeBatchMarkUncollectible(
+        $invoice,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -616,8 +761,13 @@ class InvoiceService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchPay($invoice, $params = null, $opts = null)
-    {
+    public function serializeBatchPay(
+        $invoice,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -645,8 +795,13 @@ class InvoiceService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchRemoveLines($invoice, $params = null, $opts = null)
-    {
+    public function serializeBatchRemoveLines(
+        $invoice,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -674,8 +829,13 @@ class InvoiceService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchSendInvoice($invoice, $params = null, $opts = null)
-    {
+    public function serializeBatchSendInvoice(
+        $invoice,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -703,8 +863,13 @@ class InvoiceService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchUpdate($invoice, $params = null, $opts = null)
-    {
+    public function serializeBatchUpdate(
+        $invoice,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -732,8 +897,13 @@ class InvoiceService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchUpdateLines($invoice, $params = null, $opts = null)
-    {
+    public function serializeBatchUpdateLines(
+        $invoice,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -761,8 +931,13 @@ class InvoiceService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchVoidInvoice($invoice, $params = null, $opts = null)
-    {
+    public function serializeBatchVoidInvoice(
+        $invoice,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();

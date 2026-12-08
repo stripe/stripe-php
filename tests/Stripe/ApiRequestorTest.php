@@ -78,7 +78,7 @@ final class ApiRequestorTest extends TestCase
         $apiKey = 'sk_test_notarealkey';
         $clientInfo = ['httplib' => 'testlib 0.1.2'];
 
-        $headers = $method->invoke(null, $apiKey, $clientInfo);
+        $headers = $method->invoke(null, new Util\Secret($apiKey, true), $clientInfo);
 
         $ua = \json_decode($headers['X-Stripe-Client-User-Agent']);
         self::assertSame($ua->application->name, 'MyTestApp');
@@ -98,7 +98,8 @@ final class ApiRequestorTest extends TestCase
             Stripe::getApiVersion()
         );
 
-        self::assertSame($headers['Authorization'], 'Bearer ' . $apiKey);
+        self::assertInstanceOf(Util\Secret::class, $headers['Authorization']);
+        self::assertSame('Bearer ' . $apiKey, $headers['Authorization']->reveal());
     }
 
     public function testDefaultHeadersIncludeTelemetryIdWhenTelemetryEnabled()

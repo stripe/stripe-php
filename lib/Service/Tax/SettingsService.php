@@ -21,8 +21,13 @@ class SettingsService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($params = null, $opts = null)
-    {
+    public function retrieve(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', '/v1/tax/settings', $params, $opts);
     }
 
@@ -39,8 +44,13 @@ class SettingsService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function update($params = null, $opts = null)
-    {
+    public function update(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v1/tax/settings', $params, $opts);
     }
 
@@ -52,8 +62,12 @@ class SettingsService extends \Stripe\Service\AbstractService
      *
      * @return string
      */
-    public function serializeBatchUpdate($params = null, $opts = null)
-    {
+    public function serializeBatchUpdate(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();

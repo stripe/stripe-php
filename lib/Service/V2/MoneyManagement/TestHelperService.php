@@ -29,8 +29,13 @@ class TestHelperService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function earnedCredits($params = null, $opts = null)
-    {
+    public function earnedCredits(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v2/money_management/test_helpers/earned_credits', $params, $opts);
     }
 

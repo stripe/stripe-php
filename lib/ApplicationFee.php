@@ -23,7 +23,7 @@ namespace Stripe;
  * @property string $currency Three-letter <a href="https://www.iso.org/iso-4217-currency-codes.html">ISO currency code</a>, in lowercase. Must be a <a href="https://stripe.com/docs/currencies">supported currency</a>.
  * @property null|(object{charge?: string, payment_record?: string, payout?: string, transfer?: string, type: string}&StripeObject) $fee_source Polymorphic source of the application fee. Includes the ID of the object the application fee was created from.
  * @property null|(object{invoice?: string, type: string}&StripeObject) $funding_source Polymorphic funding source of the application fee. Includes the type and details of the funding source.
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property null|Charge|string $originating_transaction ID of the corresponding charge on the platform account, if this fee was the result of a charge using the <code>destination</code> parameter.
  * @property bool $refunded Whether the fee has been fully refunded. If the fee is only partially refunded, this attribute will still be false.
  * @property Collection<ApplicationFeeRefund> $refunds A list of refunds that have been applied to the fee.
@@ -49,8 +49,12 @@ class ApplicationFee extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function all($params = null, $opts = null)
-    {
+    public static function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = static::classUrl();
 
         return static::_requestPage($url, Collection::class, $params, $opts);
@@ -67,8 +71,12 @@ class ApplicationFee extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieve($id, $opts = null)
-    {
+    public static function retrieve(
+        $id,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $opts = Util\RequestOptions::parse($opts);
         $instance = new static($id, $opts);
         $instance->refresh();
@@ -87,8 +95,14 @@ class ApplicationFee extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function allRefunds($id, $params = null, $opts = null)
-    {
+    public static function allRefunds(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_allNestedResources($id, static::PATH_REFUNDS, $params, $opts);
     }
 
@@ -101,8 +115,14 @@ class ApplicationFee extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function createRefund($id, $params = null, $opts = null)
-    {
+    public static function createRefund(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_createNestedResource($id, static::PATH_REFUNDS, $params, $opts);
     }
 
@@ -116,8 +136,15 @@ class ApplicationFee extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieveRefund($id, $refundId, $params = null, $opts = null)
-    {
+    public static function retrieveRefund(
+        $id,
+        $refundId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_retrieveNestedResource($id, static::PATH_REFUNDS, $refundId, $params, $opts);
     }
 
@@ -131,8 +158,15 @@ class ApplicationFee extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function updateRefund($id, $refundId, $params = null, $opts = null)
-    {
+    public static function updateRefund(
+        $id,
+        $refundId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_updateNestedResource($id, static::PATH_REFUNDS, $refundId, $params, $opts);
     }
 }

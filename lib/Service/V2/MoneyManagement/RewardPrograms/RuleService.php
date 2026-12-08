@@ -25,8 +25,15 @@ class RuleService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function activate($parentId, $id, $params = null, $opts = null)
-    {
+    public function activate(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/money_management/reward_programs/%s/rules/%s/activate', $parentId, $id), $params, $opts, [
             'response_schema' => [
                 'kind' => 'object',
@@ -58,8 +65,14 @@ class RuleService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function all($id, $params = null, $opts = null)
-    {
+    public function all(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', $this->buildPath('/v2/money_management/reward_programs/%s/rules', $id), $params, $opts, [
             'response_schema' => [
                 'kind' => 'object',
@@ -103,8 +116,14 @@ class RuleService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function create($id, $params = null, $opts = null)
-    {
+    public function create(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/money_management/reward_programs/%s/rules', $id), $params, $opts, [
             'request_schema' => [
                 'kind' => 'object',
@@ -154,8 +173,15 @@ class RuleService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function deactivate($parentId, $id, $params = null, $opts = null)
-    {
+    public function deactivate(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/money_management/reward_programs/%s/rules/%s/deactivate', $parentId, $id), $params, $opts, [
             'response_schema' => [
                 'kind' => 'object',
@@ -188,8 +214,15 @@ class RuleService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($parentId, $id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v2/money_management/reward_programs/%s/rules/%s', $parentId, $id), $params, $opts, [
             'response_schema' => [
                 'kind' => 'object',
@@ -224,8 +257,15 @@ class RuleService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function update($parentId, $id, $params = null, $opts = null)
-    {
+    public function update(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/money_management/reward_programs/%s/rules/%s', $parentId, $id), $params, $opts, [
             'request_schema' => [
                 'kind' => 'object',

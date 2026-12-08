@@ -30,8 +30,13 @@ class V2MoneyManagementRewardProgramRewardEarnedEvent extends \Stripe\V2\Core\Ev
         return \Stripe\Util\Util::convertToStripeObject($object, $options, $apiMode);
     }
 
-    public static function constructFrom($values, $opts = null, $apiMode = 'v2')
-    {
+    public static function constructFrom(
+        $values,
+        #[\SensitiveParameter]
+        $opts = null,
+        $apiMode = 'v2'
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $evt = parent::constructFrom($values, $opts, $apiMode);
         if (null !== $evt->data) {
             $evt->data = \Stripe\EventData\V2MoneyManagementRewardProgramRewardEarnedEventData::constructFrom($evt->data, $opts, $apiMode);

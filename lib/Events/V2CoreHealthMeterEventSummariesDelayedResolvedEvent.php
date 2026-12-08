@@ -11,8 +11,13 @@ class V2CoreHealthMeterEventSummariesDelayedResolvedEvent extends \Stripe\V2\Cor
 {
     const LOOKUP_TYPE = 'v2.core.health.meter_event_summaries_delayed.resolved';
 
-    public static function constructFrom($values, $opts = null, $apiMode = 'v2')
-    {
+    public static function constructFrom(
+        $values,
+        #[\SensitiveParameter]
+        $opts = null,
+        $apiMode = 'v2'
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $evt = parent::constructFrom($values, $opts, $apiMode);
         if (null !== $evt->data) {
             $evt->data = \Stripe\EventData\V2CoreHealthMeterEventSummariesDelayedResolvedEventData::constructFrom($evt->data, $opts, $apiMode);

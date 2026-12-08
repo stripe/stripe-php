@@ -22,8 +22,14 @@ class GiftCardService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function activate($id, $params = null, $opts = null)
-    {
+    public function activate(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/gift_cards/%s/activate', $id), $params, $opts);
     }
 
@@ -38,8 +44,14 @@ class GiftCardService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function cashout($id, $params = null, $opts = null)
-    {
+    public function cashout(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/gift_cards/%s/cashout', $id), $params, $opts);
     }
 
@@ -54,8 +66,14 @@ class GiftCardService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function checkBalance($id, $params = null, $opts = null)
-    {
+    public function checkBalance(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/gift_cards/%s/check_balance', $id), $params, $opts);
     }
 
@@ -69,8 +87,13 @@ class GiftCardService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function create($params = null, $opts = null)
-    {
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v1/gift_cards', $params, $opts);
     }
 
@@ -85,8 +108,14 @@ class GiftCardService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function reload($id, $params = null, $opts = null)
-    {
+    public function reload(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/gift_cards/%s/reload', $id), $params, $opts);
     }
 
@@ -101,8 +130,14 @@ class GiftCardService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v1/gift_cards/%s', $id), $params, $opts);
     }
 
@@ -117,8 +152,14 @@ class GiftCardService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function voidOperation($id, $params = null, $opts = null)
-    {
+    public function voidOperation(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/gift_cards/%s/void_operation', $id), $params, $opts);
     }
 }

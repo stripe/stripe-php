@@ -26,7 +26,7 @@ namespace Stripe;
  * @property null|StripeObject $invoice_credit_balance The current multi-currency balances, if any, that's stored on the customer. If positive in a currency, the customer has a credit to apply to their next invoice denominated in that currency. If negative, the customer has an amount owed that's added to their next invoice denominated in that currency. These balances don't apply to unpaid invoices. They solely track amounts that Stripe hasn't successfully applied to any invoice. Stripe only applies a balance in a specific currency to an invoice after that invoice (which is in the same currency) finalizes.
  * @property null|string $invoice_prefix The prefix for the customer used to generate unique invoice numbers.
  * @property null|(object{custom_fields: null|(object{name: string, value: string}&StripeObject)[], default_payment_method: null|PaymentMethod|string, footer: null|string, rendering_options: null|(object{amount_tax_display: null|string, template: null|string}&StripeObject)}&StripeObject) $invoice_settings
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property null|((object{ad_conversion?: (object{consent_collected: bool, source_url: null|string, user_agent: null|string}&StripeObject), click_id: null|string, occurred_at: null|int, utm_adgroup: null|string, utm_content: null|string, utm_id: null|string, utm_medium: null|string, utm_source: null|string, utm_term: null|string}&StripeObject))[] $marketing_attributions Advertising attribution information for this customer.
  * @property null|StripeObject $metadata Set of <a href="https://docs.stripe.com/api/metadata">key-value pairs</a> that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
  * @property null|string $name The customer's full name or business name.
@@ -63,8 +63,12 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function create($params = null, $options = null)
-    {
+    public static function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $options = null
+    ) {
+        $options = Util\RequestOptions::protect($options);
         self::_validateParams($params);
         $url = static::classUrl();
 
@@ -86,8 +90,12 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function delete($params = null, $opts = null)
-    {
+    public function delete(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         self::_validateParams($params);
 
         $url = $this->instanceUrl();
@@ -108,8 +116,12 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function all($params = null, $opts = null)
-    {
+    public static function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = static::classUrl();
 
         return static::_requestPage($url, Collection::class, $params, $opts);
@@ -125,8 +137,12 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieve($id, $opts = null)
-    {
+    public static function retrieve(
+        $id,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $opts = Util\RequestOptions::parse($opts);
         $instance = new static($id, $opts);
         $instance->refresh();
@@ -157,8 +173,13 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function update($id, $params = null, $opts = null)
-    {
+    public static function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         self::_validateParams($params);
         $url = static::resourceUrl($id);
 
@@ -187,8 +208,12 @@ class Customer extends ApiResource
      *
      * @return Customer the updated customer
      */
-    public function deleteDiscount($params = null, $opts = null)
-    {
+    public function deleteDiscount(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/discount';
         list($response, $opts) = $this->_request('delete', $url, $params, $opts);
         $this->refreshFrom(['discount' => null], $opts, true);
@@ -205,8 +230,13 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function allPaymentMethods($id, $params = null, $opts = null)
-    {
+    public static function allPaymentMethods(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = static::resourceUrl($id) . '/payment_methods';
         list($response, $opts) = static::_staticRequest('get', $url, $params, $opts);
         $obj = Util\Util::convertToStripeObject($response->json, $opts);
@@ -224,8 +254,13 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function retrievePaymentMethod($payment_method, $params = null, $opts = null)
-    {
+    public function retrievePaymentMethod(
+        $payment_method,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/payment_methods/' . \urlencode(Util\Util::utf8($payment_method));
         list($response, $opts) = $this->_request('get', $url, $params, $opts);
         $obj = Util\Util::convertToStripeObject($response, $opts);
@@ -242,8 +277,12 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function search($params = null, $opts = null)
-    {
+    public static function search(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = '/v1/customers/search';
 
         return static::_requestPage($url, SearchResult::class, $params, $opts);
@@ -261,8 +300,15 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieveCashBalance($id, $cashBalanceId, $params = null, $opts = null)
-    {
+    public static function retrieveCashBalance(
+        $id,
+        $cashBalanceId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_retrieveNestedResource($id, static::PATH_CASH_BALANCE, $params, $opts);
     }
 
@@ -276,8 +322,15 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function updateCashBalance($id, $cashBalanceId, $params = null, $opts = null)
-    {
+    public static function updateCashBalance(
+        $id,
+        $cashBalanceId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_updateNestedResource($id, static::PATH_CASH_BALANCE, $params, $opts);
     }
     const PATH_BALANCE_TRANSACTIONS = '/balance_transactions';
@@ -291,8 +344,14 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function allBalanceTransactions($id, $params = null, $opts = null)
-    {
+    public static function allBalanceTransactions(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_allNestedResources($id, static::PATH_BALANCE_TRANSACTIONS, $params, $opts);
     }
 
@@ -305,8 +364,14 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function createBalanceTransaction($id, $params = null, $opts = null)
-    {
+    public static function createBalanceTransaction(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_createNestedResource($id, static::PATH_BALANCE_TRANSACTIONS, $params, $opts);
     }
 
@@ -320,8 +385,15 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieveBalanceTransaction($id, $balanceTransactionId, $params = null, $opts = null)
-    {
+    public static function retrieveBalanceTransaction(
+        $id,
+        $balanceTransactionId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_retrieveNestedResource($id, static::PATH_BALANCE_TRANSACTIONS, $balanceTransactionId, $params, $opts);
     }
 
@@ -335,8 +407,15 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function updateBalanceTransaction($id, $balanceTransactionId, $params = null, $opts = null)
-    {
+    public static function updateBalanceTransaction(
+        $id,
+        $balanceTransactionId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_updateNestedResource($id, static::PATH_BALANCE_TRANSACTIONS, $balanceTransactionId, $params, $opts);
     }
     const PATH_CASH_BALANCE_TRANSACTIONS = '/cash_balance_transactions';
@@ -350,8 +429,14 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function allCashBalanceTransactions($id, $params = null, $opts = null)
-    {
+    public static function allCashBalanceTransactions(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_allNestedResources($id, static::PATH_CASH_BALANCE_TRANSACTIONS, $params, $opts);
     }
 
@@ -365,8 +450,15 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieveCashBalanceTransaction($id, $cashBalanceTransactionId, $params = null, $opts = null)
-    {
+    public static function retrieveCashBalanceTransaction(
+        $id,
+        $cashBalanceTransactionId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_retrieveNestedResource($id, static::PATH_CASH_BALANCE_TRANSACTIONS, $cashBalanceTransactionId, $params, $opts);
     }
     const PATH_TAX_EXEMPTIONS = '/tax_exemptions';
@@ -380,8 +472,14 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function allTaxExemptions($id, $params = null, $opts = null)
-    {
+    public static function allTaxExemptions(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_allNestedResources($id, static::PATH_TAX_EXEMPTIONS, $params, $opts);
     }
 
@@ -394,8 +492,14 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function createTaxExemption($id, $params = null, $opts = null)
-    {
+    public static function createTaxExemption(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_createNestedResource($id, static::PATH_TAX_EXEMPTIONS, $params, $opts);
     }
 
@@ -409,8 +513,15 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function deleteTaxExemption($id, $taxExemptionId, $params = null, $opts = null)
-    {
+    public static function deleteTaxExemption(
+        $id,
+        $taxExemptionId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_deleteNestedResource($id, static::PATH_TAX_EXEMPTIONS, $taxExemptionId, $params, $opts);
     }
 
@@ -424,8 +535,15 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieveTaxExemption($id, $taxExemptionId, $params = null, $opts = null)
-    {
+    public static function retrieveTaxExemption(
+        $id,
+        $taxExemptionId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_retrieveNestedResource($id, static::PATH_TAX_EXEMPTIONS, $taxExemptionId, $params, $opts);
     }
     const PATH_SOURCES = '/sources';
@@ -439,8 +557,14 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function allSources($id, $params = null, $opts = null)
-    {
+    public static function allSources(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_allNestedResources($id, static::PATH_SOURCES, $params, $opts);
     }
 
@@ -453,8 +577,14 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function createSource($id, $params = null, $opts = null)
-    {
+    public static function createSource(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_createNestedResource($id, static::PATH_SOURCES, $params, $opts);
     }
 
@@ -468,8 +598,15 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function deleteSource($id, $sourceId, $params = null, $opts = null)
-    {
+    public static function deleteSource(
+        $id,
+        $sourceId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_deleteNestedResource($id, static::PATH_SOURCES, $sourceId, $params, $opts);
     }
 
@@ -483,8 +620,15 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieveSource($id, $sourceId, $params = null, $opts = null)
-    {
+    public static function retrieveSource(
+        $id,
+        $sourceId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_retrieveNestedResource($id, static::PATH_SOURCES, $sourceId, $params, $opts);
     }
 
@@ -498,8 +642,15 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function updateSource($id, $sourceId, $params = null, $opts = null)
-    {
+    public static function updateSource(
+        $id,
+        $sourceId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_updateNestedResource($id, static::PATH_SOURCES, $sourceId, $params, $opts);
     }
     const PATH_TAX_IDS = '/tax_ids';
@@ -513,8 +664,14 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function allTaxIds($id, $params = null, $opts = null)
-    {
+    public static function allTaxIds(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_allNestedResources($id, static::PATH_TAX_IDS, $params, $opts);
     }
 
@@ -527,8 +684,14 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function createTaxId($id, $params = null, $opts = null)
-    {
+    public static function createTaxId(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_createNestedResource($id, static::PATH_TAX_IDS, $params, $opts);
     }
 
@@ -542,8 +705,15 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function deleteTaxId($id, $taxIdId, $params = null, $opts = null)
-    {
+    public static function deleteTaxId(
+        $id,
+        $taxIdId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_deleteNestedResource($id, static::PATH_TAX_IDS, $taxIdId, $params, $opts);
     }
 
@@ -557,8 +727,15 @@ class Customer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieveTaxId($id, $taxIdId, $params = null, $opts = null)
-    {
+    public static function retrieveTaxId(
+        $id,
+        $taxIdId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_retrieveNestedResource($id, static::PATH_TAX_IDS, $taxIdId, $params, $opts);
     }
 }

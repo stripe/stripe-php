@@ -68,6 +68,7 @@ namespace Stripe;
  * @property Service\PayoutService $payouts
  * @property Service\PlanService $plans
  * @property Service\PriceService $prices
+ * @property Service\PricingExperimentService $pricingExperiments
  * @property Service\Privacy\PrivacyServiceFactory $privacy
  * @property Service\ProductCatalog\ProductCatalogServiceFactory $productCatalog
  * @property Service\ProductService $products

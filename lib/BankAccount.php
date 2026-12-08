@@ -47,8 +47,12 @@ class BankAccount extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function delete($params = null, $opts = null)
-    {
+    public function delete(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         self::_validateParams($params);
 
         $url = $this->instanceUrl();
@@ -100,8 +104,12 @@ class BankAccount extends ApiResource
      *
      * @throws Exception\BadMethodCallException
      */
-    public static function retrieve($_id, $_opts = null)
-    {
+    public static function retrieve(
+        $_id,
+        #[\SensitiveParameter]
+        $_opts = null
+    ) {
+        $_opts = Util\RequestOptions::protect($_opts);
         $msg = 'Bank accounts cannot be retrieved without a customer ID or '
                . 'an account ID. Retrieve a bank account using '
                . "`Customer::retrieveSource('customer_id', "
@@ -118,8 +126,13 @@ class BankAccount extends ApiResource
      *
      * @throws Exception\BadMethodCallException
      */
-    public static function update($_id, $_params = null, $_options = null)
-    {
+    public static function update(
+        $_id,
+        $_params = null,
+        #[\SensitiveParameter]
+        $_options = null
+    ) {
+        $_options = Util\RequestOptions::protect($_options);
         $msg = 'Bank accounts cannot be updated without a customer ID or an '
                . 'account ID. Update a bank account using '
                . "`Customer::updateSource('customer_id', 'bank_account_id', "
@@ -140,8 +153,11 @@ class BankAccount extends ApiResource
      *     future major version of the library. Use the static method `update`
      *     on the resource instead.
      */
-    public function save($opts = null)
-    {
+    public function save(
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $params = $this->serializeParameters();
         if (\count($params) > 0) {
             $url = $this->instanceUrl();
@@ -160,8 +176,12 @@ class BankAccount extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function verify($params = null, $opts = null)
-    {
+    public function verify(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/verify';
         list($response, $opts) = $this->_request('post', $url, $params, $opts);
         $this->refreshFrom($response, $opts);

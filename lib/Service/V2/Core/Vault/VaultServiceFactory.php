@@ -9,6 +9,7 @@ namespace Stripe\Service\V2\Core\Vault;
  *
  * @property GbBankAccountService $gbBankAccounts
  * @property NetworkTokenService $networkTokens
+ * @property OutboundRouteService $outboundRoutes
  * @property UsBankAccountService $usBankAccounts
  */
 class VaultServiceFactory extends \Stripe\Service\AbstractServiceFactory
@@ -19,6 +20,7 @@ class VaultServiceFactory extends \Stripe\Service\AbstractServiceFactory
     private static $classMap = [
         'gbBankAccounts' => GbBankAccountService::class,
         'networkTokens' => NetworkTokenService::class,
+        'outboundRoutes' => OutboundRouteService::class,
         'usBankAccounts' => UsBankAccountService::class,
     ];
 

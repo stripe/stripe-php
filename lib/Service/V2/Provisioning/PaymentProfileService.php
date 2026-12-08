@@ -21,8 +21,13 @@ class PaymentProfileService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($params = null, $opts = null)
-    {
+    public function retrieve(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', '/v2/provisioning/payment_profile', $params, $opts, [
             'response_schema' => [
                 'kind' => 'object',
@@ -64,8 +69,13 @@ class PaymentProfileService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function updateLimit($params = null, $opts = null)
-    {
+    public function updateLimit(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v2/provisioning/payment_profile/update_limit', $params, $opts, [
             'request_schema' => [
                 'kind' => 'object',

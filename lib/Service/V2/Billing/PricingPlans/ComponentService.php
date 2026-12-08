@@ -22,8 +22,14 @@ class ComponentService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function all($id, $params = null, $opts = null)
-    {
+    public function all(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', $this->buildPath('/v2/billing/pricing_plans/%s/components', $id), $params, $opts);
     }
 
@@ -38,8 +44,14 @@ class ComponentService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function create($id, $params = null, $opts = null)
-    {
+    public function create(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/billing/pricing_plans/%s/components', $id), $params, $opts);
     }
 
@@ -55,8 +67,15 @@ class ComponentService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function delete($parentId, $id, $params = null, $opts = null)
-    {
+    public function delete(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('delete', $this->buildPath('/v2/billing/pricing_plans/%s/components/%s', $parentId, $id), $params, $opts);
     }
 
@@ -72,8 +91,15 @@ class ComponentService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($parentId, $id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v2/billing/pricing_plans/%s/components/%s', $parentId, $id), $params, $opts);
     }
 
@@ -89,8 +115,15 @@ class ComponentService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function update($parentId, $id, $params = null, $opts = null)
-    {
+    public function update(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/billing/pricing_plans/%s/components/%s', $parentId, $id), $params, $opts);
     }
 }

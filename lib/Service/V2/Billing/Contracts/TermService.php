@@ -30,8 +30,14 @@ class TermService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function allContractTerms($id, $params = null, $opts = null)
-    {
+    public function allContractTerms(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', $this->buildPath('/v2/billing/contracts/%s/terms', $id), $params, $opts, [
             'response_schema' => [
                 'kind' => 'object',
@@ -131,8 +137,15 @@ class TermService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieveContractTerm($parentId, $id, $params = null, $opts = null)
-    {
+    public function retrieveContractTerm(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v2/billing/contracts/%s/terms/%s', $parentId, $id), $params, $opts, [
             'response_schema' => [
                 'kind' => 'object',

@@ -21,8 +21,13 @@ class InboundTransferMandateService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function all($params = null, $opts = null)
-    {
+    public function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', '/v2/money_management/inbound_transfer_mandates', $params, $opts);
     }
 
@@ -37,8 +42,14 @@ class InboundTransferMandateService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function cancel($id, $params = null, $opts = null)
-    {
+    public function cancel(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/money_management/inbound_transfer_mandates/%s/cancel', $id), $params, $opts);
     }
 
@@ -59,8 +70,13 @@ class InboundTransferMandateService extends \Stripe\Service\AbstractService
      * @throws \Stripe\Exception\AlreadyExistsException
      * @throws \Stripe\Exception\ServiceUnavailableException
      */
-    public function create($params = null, $opts = null)
-    {
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v2/money_management/inbound_transfer_mandates', $params, $opts);
     }
 
@@ -75,8 +91,14 @@ class InboundTransferMandateService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v2/money_management/inbound_transfer_mandates/%s', $id), $params, $opts);
     }
 }

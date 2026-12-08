@@ -22,8 +22,14 @@ class HistoryService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function all($id, $params = null, $opts = null)
-    {
+    public function all(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', $this->buildPath('/v2/core/health/alerts/%s/history', $id), $params, $opts, [
             'response_schema' => [
                 'kind' => 'object',

@@ -23,8 +23,13 @@ class NetworkTokenService extends \Stripe\Service\AbstractService
      * @throws \Stripe\Exception\BlockedByStripeException
      * @throws \Stripe\Exception\MerchantNotGatedException
      */
-    public function create($params = null, $opts = null)
-    {
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v2/core/vault/network_tokens', $params, $opts);
     }
 
@@ -40,8 +45,13 @@ class NetworkTokenService extends \Stripe\Service\AbstractService
      * @throws \Stripe\Exception\BlockedByStripeException
      * @throws \Stripe\Exception\MerchantNotGatedException
      */
-    public function createFromCredential($params = null, $opts = null)
-    {
+    public function createFromCredential(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v2/core/vault/network_tokens/create_from_credential', $params, $opts);
     }
 
@@ -60,8 +70,14 @@ class NetworkTokenService extends \Stripe\Service\AbstractService
      * @throws \Stripe\Exception\CannotProceedException
      * @throws \Stripe\Exception\MerchantNotGatedException
      */
-    public function generateCryptogram($id, $params = null, $opts = null)
-    {
+    public function generateCryptogram(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/core/vault/network_tokens/%s/generate_cryptogram', $id), $params, $opts);
     }
 
@@ -76,8 +92,14 @@ class NetworkTokenService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v2/core/vault/network_tokens/%s', $id), $params, $opts);
     }
 }

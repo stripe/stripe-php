@@ -11,8 +11,13 @@ class V2CoreHealthAuthorizationRateDropResolvedEvent extends \Stripe\V2\Core\Eve
 {
     const LOOKUP_TYPE = 'v2.core.health.authorization_rate_drop.resolved';
 
-    public static function constructFrom($values, $opts = null, $apiMode = 'v2')
-    {
+    public static function constructFrom(
+        $values,
+        #[\SensitiveParameter]
+        $opts = null,
+        $apiMode = 'v2'
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $evt = parent::constructFrom($values, $opts, $apiMode);
         if (null !== $evt->data) {
             $evt->data = \Stripe\EventData\V2CoreHealthAuthorizationRateDropResolvedEventData::constructFrom($evt->data, $opts, $apiMode);

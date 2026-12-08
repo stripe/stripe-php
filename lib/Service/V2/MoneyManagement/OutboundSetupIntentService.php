@@ -21,8 +21,13 @@ class OutboundSetupIntentService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function all($params = null, $opts = null)
-    {
+    public function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', '/v2/money_management/outbound_setup_intents', $params, $opts);
     }
 
@@ -37,8 +42,14 @@ class OutboundSetupIntentService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function cancel($id, $params = null, $opts = null)
-    {
+    public function cancel(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/money_management/outbound_setup_intents/%s/cancel', $id), $params, $opts);
     }
 
@@ -56,8 +67,13 @@ class OutboundSetupIntentService extends \Stripe\Service\AbstractService
      * @throws \Stripe\Exception\QuotaExceededException
      * @throws \Stripe\Exception\ControlledByAlternateResourceException
      */
-    public function create($params = null, $opts = null)
-    {
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v2/money_management/outbound_setup_intents', $params, $opts);
     }
 
@@ -72,8 +88,14 @@ class OutboundSetupIntentService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v2/money_management/outbound_setup_intents/%s', $id), $params, $opts);
     }
 
@@ -90,8 +112,14 @@ class OutboundSetupIntentService extends \Stripe\Service\AbstractService
      * @throws \Stripe\Exception\InvalidPayoutMethodException
      * @throws \Stripe\Exception\ControlledByAlternateResourceException
      */
-    public function update($id, $params = null, $opts = null)
-    {
+    public function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/money_management/outbound_setup_intents/%s', $id), $params, $opts);
     }
 }

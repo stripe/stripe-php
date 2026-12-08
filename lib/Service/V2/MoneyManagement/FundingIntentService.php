@@ -21,8 +21,13 @@ class FundingIntentService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function all($params = null, $opts = null)
-    {
+    public function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', '/v2/money_management/funding_intents', $params, $opts);
     }
 
@@ -37,8 +42,14 @@ class FundingIntentService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\CannotProceedException
      */
-    public function cancel($id, $params = null, $opts = null)
-    {
+    public function cancel(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/money_management/funding_intents/%s/cancel', $id), $params, $opts);
     }
 
@@ -53,8 +64,14 @@ class FundingIntentService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\CannotProceedException
      */
-    public function confirm($id, $params = null, $opts = null)
-    {
+    public function confirm(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/money_management/funding_intents/%s/confirm', $id), $params, $opts);
     }
 
@@ -70,8 +87,13 @@ class FundingIntentService extends \Stripe\Service\AbstractService
      * @throws \Stripe\Exception\FeatureNotEnabledException
      * @throws \Stripe\Exception\CapabilityNotEnabledException
      */
-    public function create($params = null, $opts = null)
-    {
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v2/money_management/funding_intents', $params, $opts);
     }
 
@@ -86,8 +108,14 @@ class FundingIntentService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v2/money_management/funding_intents/%s', $id), $params, $opts);
     }
 
@@ -102,8 +130,14 @@ class FundingIntentService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\CannotProceedException
      */
-    public function update($id, $params = null, $opts = null)
-    {
+    public function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/money_management/funding_intents/%s', $id), $params, $opts);
     }
 }

@@ -15,7 +15,7 @@ namespace Stripe;
  * @property (object{invoice_details: (object{invoice: string}&StripeObject), type: string}&StripeObject)[] $collects_on The list of objects this payment plan collects against.
  * @property int $created Time at which the object was created. Measured in seconds since the Unix epoch.
  * @property (object{amount_due: int, amount_forgiven: int, amount_paid: int, currency: string, description: string, due_date?: int, id?: string, paid_at?: int, status: string}&StripeObject)[] $installments The list of installments derived from the schedule. Each installment tracks an individual payment obligation.
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property null|StripeObject $metadata Set of <a href="https://docs.stripe.com/api/metadata">key-value pairs</a> that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
  * @property (object{amounts_due: (object{amounts: (object{description: string, due_date?: (object{absolute?: int, relative?: (object{count: int, interval: string}&StripeObject), type: string}&StripeObject), fixed_amount?: (object{amount: int, currency: string}&StripeObject), id?: string, percentage?: float, type: string}&StripeObject)[]}&StripeObject), type: string}&StripeObject) $schedule
  */
@@ -36,8 +36,12 @@ class PaymentPlan extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function create($params = null, $options = null)
-    {
+    public static function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $options = null
+    ) {
+        $options = Util\RequestOptions::protect($options);
         self::_validateParams($params);
         $url = static::classUrl();
 
@@ -58,8 +62,12 @@ class PaymentPlan extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function all($params = null, $opts = null)
-    {
+    public static function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = static::classUrl();
 
         return static::_requestPage($url, Collection::class, $params, $opts);
@@ -75,8 +83,12 @@ class PaymentPlan extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieve($id, $opts = null)
-    {
+    public static function retrieve(
+        $id,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $opts = Util\RequestOptions::parse($opts);
         $instance = new static($id, $opts);
         $instance->refresh();
@@ -96,8 +108,13 @@ class PaymentPlan extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function update($id, $params = null, $opts = null)
-    {
+    public static function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         self::_validateParams($params);
         $url = static::resourceUrl($id);
 

@@ -8840,6 +8840,102 @@ final class GeneratedExamplesTest extends TestCase
         self::assertInstanceOf(V2\Core\Account::class, $result);
     }
 
+    public function testV2CoreAccountPost6()
+    {
+        $this->stubRequest(
+            'post',
+            '/v2/core/accounts/id_123/update_tax_information_requirements',
+            [],
+            [],
+            false,
+            [
+                'object' => 'v2.core.account_tax_information_requirements_update_result',
+                'livemode' => [],
+                'success' => [],
+            ],
+            200,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+        $result = $this->v2Client->v2->core->accounts->updateTaxInformationRequirements(
+            'id_123',
+            []
+        );
+        self::assertInstanceOf(V2\Core\AccountTaxInformationRequirementsUpdateResult::class, $result);
+    }
+
+    public function testV2CoreAccountsMergePost()
+    {
+        $this->stubRequest(
+            'post',
+            '/v2/core/accounts/account_id_123/merges',
+            [
+                'source' => [
+                    'customer' => 'customer',
+                    'type' => 'customer',
+                ],
+            ],
+            [],
+            false,
+            [
+                'object' => 'v2.core.account_merge',
+                'account' => 'account',
+                'created' => '1970-01-12T21:42:34.472Z',
+                'id' => 'obj_123',
+                'livemode' => [],
+                'populate_null_target_fields_from_source' => [],
+                'source' => [
+                    'customer' => 'customer',
+                    'type' => 'customer',
+                ],
+                'status' => 'reverted',
+            ],
+            200,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+        $result = $this->v2Client->v2->core->accounts->merges->create(
+            'account_id_123',
+            [
+                'source' => [
+                    'customer' => 'customer',
+                    'type' => 'customer',
+                ],
+            ]
+        );
+        self::assertInstanceOf(V2\Core\AccountMerge::class, $result);
+    }
+
+    public function testV2CoreAccountsMergeGet()
+    {
+        $this->stubRequest(
+            'get',
+            '/v2/core/accounts/account_id_123/merges/id_123',
+            [],
+            [],
+            false,
+            [
+                'object' => 'v2.core.account_merge',
+                'account' => 'account',
+                'created' => '1970-01-12T21:42:34.472Z',
+                'id' => 'obj_123',
+                'livemode' => [],
+                'populate_null_target_fields_from_source' => [],
+                'source' => [
+                    'customer' => 'customer',
+                    'type' => 'customer',
+                ],
+                'status' => 'reverted',
+            ],
+            200,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+        $result = $this->v2Client->v2->core->accounts->merges->retrieve(
+            'account_id_123',
+            'id_123',
+            []
+        );
+        self::assertInstanceOf(V2\Core\AccountMerge::class, $result);
+    }
+
     public function testV2CoreAccountsPersonGet()
     {
         $this->stubRequest(
@@ -10812,6 +10908,155 @@ final class GeneratedExamplesTest extends TestCase
             []
         );
         self::assertInstanceOf(V2\Core\Vault\NetworkToken::class, $result);
+    }
+
+    public function testV2CoreVaultOutboundRouteGet()
+    {
+        $this->stubRequest(
+            'get',
+            '/v2/core/vault/outbound_routes',
+            [],
+            [],
+            false,
+            [
+                'data' => [
+                    '0' => [
+                        'object' => 'v2.core.vault.outbound_route',
+                        'content_type' => 'FORM_URLENCODED',
+                        'created' => '1970-01-12T21:42:34.472Z',
+                        'host' => 'host',
+                        'id' => 'obj_123',
+                        'livemode' => [],
+                        'name' => 'name',
+                        'operation' => ['type' => 'POST'],
+                        'proxy_url' => 'proxy_url',
+                    ],
+                ],
+                'next_page_url' => null,
+                'previous_page_url' => null,
+            ],
+            200,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+        $result = $this->v2Client->v2->core->vault->outboundRoutes->all([]);
+        self::assertInstanceOf(V2\Collection::class, $result);
+        self::assertInstanceOf(V2\Core\Vault\OutboundRoute::class, $result->data[0]);
+    }
+
+    public function testV2CoreVaultOutboundRoutePost()
+    {
+        $this->stubRequest(
+            'post',
+            '/v2/core/vault/outbound_routes',
+            [
+                'content_type' => 'FORM_URLENCODED',
+                'host' => 'host',
+                'name' => 'name',
+                'operation' => ['type' => 'POST'],
+            ],
+            [],
+            false,
+            [
+                'object' => 'v2.core.vault.outbound_route',
+                'content_type' => 'FORM_URLENCODED',
+                'created' => '1970-01-12T21:42:34.472Z',
+                'host' => 'host',
+                'id' => 'obj_123',
+                'livemode' => [],
+                'name' => 'name',
+                'operation' => ['type' => 'POST'],
+                'proxy_url' => 'proxy_url',
+            ],
+            200,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+        $result = $this->v2Client->v2->core->vault->outboundRoutes->create([
+            'content_type' => 'FORM_URLENCODED',
+            'host' => 'host',
+            'name' => 'name',
+            'operation' => ['type' => 'POST'],
+        ]);
+        self::assertInstanceOf(V2\Core\Vault\OutboundRoute::class, $result);
+    }
+
+    public function testV2CoreVaultOutboundRouteDelete()
+    {
+        $this->stubRequest(
+            'delete',
+            '/v2/core/vault/outbound_routes/id_123',
+            [],
+            [],
+            false,
+            [
+                'id' => 'abc_123',
+                'object' => 'some.object.tag',
+            ],
+            200,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+        $result = $this->v2Client->v2->core->vault->outboundRoutes->delete(
+            'id_123',
+            []
+        );
+        self::assertInstanceOf(V2\DeletedObject::class, $result);
+    }
+
+    public function testV2CoreVaultOutboundRouteGet2()
+    {
+        $this->stubRequest(
+            'get',
+            '/v2/core/vault/outbound_routes/id_123',
+            [],
+            [],
+            false,
+            [
+                'object' => 'v2.core.vault.outbound_route',
+                'content_type' => 'FORM_URLENCODED',
+                'created' => '1970-01-12T21:42:34.472Z',
+                'host' => 'host',
+                'id' => 'obj_123',
+                'livemode' => [],
+                'name' => 'name',
+                'operation' => ['type' => 'POST'],
+                'proxy_url' => 'proxy_url',
+            ],
+            200,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+        $result = $this->v2Client->v2->core->vault->outboundRoutes->retrieve(
+            'id_123',
+            []
+        );
+        self::assertInstanceOf(V2\Core\Vault\OutboundRoute::class, $result);
+    }
+
+    public function testV2CoreVaultOutboundRoutePost2()
+    {
+        $this->stubRequest(
+            'post',
+            '/v2/core/vault/outbound_routes/id_123',
+            [],
+            [],
+            false,
+            [
+                'object' => 'v2.core.vault.outbound_route',
+                'content_type' => 'FORM_URLENCODED',
+                'created' => '1970-01-12T21:42:34.472Z',
+                'host' => 'host',
+                'id' => 'obj_123',
+                'livemode' => [],
+                'name' => 'name',
+                'operation' => ['type' => 'POST'],
+                'proxy_url' => 'proxy_url',
+            ],
+            200,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+        $result = $this->v2Client->v2->core->vault->outboundRoutes->update(
+            'id_123',
+            []
+        );
+        self::assertInstanceOf(V2\Core\Vault\OutboundRoute::class, $result);
     }
 
     public function testV2CoreVaultUsBankAccountGet()
