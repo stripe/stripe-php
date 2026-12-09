@@ -114,7 +114,7 @@ runs:
       shell: pwsh
       run: composer install --prefer-dist --no-progress
 
-    - uses: stripe/openapi/actions/stripe-mock@master
+    - uses: stripe/openapi/actions/stripe-mock@zacchua/stripe-mock-windows-expand-archive
       with:
         openapi_version: ${{ steps.openapi.outputs.version }}
         spec_path: ${{ steps.openapi.outputs.spec_path }}
