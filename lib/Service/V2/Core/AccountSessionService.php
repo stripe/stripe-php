@@ -21,8 +21,13 @@ class AccountSessionService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\RateLimitException
      */
-    public function create($params = null, $opts = null)
-    {
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v2/core/account_sessions', $params, $opts);
     }
 }

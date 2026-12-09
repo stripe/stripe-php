@@ -22,8 +22,13 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function all($params = null, $opts = null)
-    {
+    public function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', '/v1/customers', $params, $opts);
     }
 
@@ -39,8 +44,14 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function allBalanceTransactions($parentId, $params = null, $opts = null)
-    {
+    public function allBalanceTransactions(
+        $parentId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', $this->buildPath('/v1/customers/%s/balance_transactions', $parentId), $params, $opts);
     }
 
@@ -56,8 +67,14 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function allCashBalanceTransactions($parentId, $params = null, $opts = null)
-    {
+    public function allCashBalanceTransactions(
+        $parentId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', $this->buildPath('/v1/customers/%s/cash_balance_transactions', $parentId), $params, $opts);
     }
 
@@ -72,8 +89,14 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function allPaymentMethods($id, $params = null, $opts = null)
-    {
+    public function allPaymentMethods(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', $this->buildPath('/v1/customers/%s/payment_methods', $id), $params, $opts);
     }
 
@@ -88,8 +111,14 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function allSources($parentId, $params = null, $opts = null)
-    {
+    public function allSources(
+        $parentId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', $this->buildPath('/v1/customers/%s/sources', $parentId), $params, $opts);
     }
 
@@ -104,8 +133,14 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function allTaxExemptions($parentId, $params = null, $opts = null)
-    {
+    public function allTaxExemptions(
+        $parentId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', $this->buildPath('/v1/customers/%s/tax_exemptions', $parentId), $params, $opts);
     }
 
@@ -120,8 +155,14 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function allTaxIds($parentId, $params = null, $opts = null)
-    {
+    public function allTaxIds(
+        $parentId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', $this->buildPath('/v1/customers/%s/tax_ids', $parentId), $params, $opts);
     }
 
@@ -135,8 +176,13 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function create($params = null, $opts = null)
-    {
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v1/customers', $params, $opts);
     }
 
@@ -152,8 +198,14 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function createBalanceTransaction($parentId, $params = null, $opts = null)
-    {
+    public function createBalanceTransaction(
+        $parentId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/customers/%s/balance_transactions', $parentId), $params, $opts);
     }
 
@@ -172,8 +224,14 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function createFundingInstructions($id, $params = null, $opts = null)
-    {
+    public function createFundingInstructions(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/customers/%s/funding_instructions', $id), $params, $opts);
     }
 
@@ -194,8 +252,14 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function createSource($parentId, $params = null, $opts = null)
-    {
+    public function createSource(
+        $parentId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/customers/%s/sources', $parentId), $params, $opts);
     }
 
@@ -210,8 +274,14 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function createTaxExemption($parentId, $params = null, $opts = null)
-    {
+    public function createTaxExemption(
+        $parentId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/customers/%s/tax_exemptions', $parentId), $params, $opts);
     }
 
@@ -226,8 +296,14 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function createTaxId($parentId, $params = null, $opts = null)
-    {
+    public function createTaxId(
+        $parentId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/customers/%s/tax_ids', $parentId), $params, $opts);
     }
 
@@ -243,8 +319,14 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function delete($id, $params = null, $opts = null)
-    {
+    public function delete(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('delete', $this->buildPath('/v1/customers/%s', $id), $params, $opts);
     }
 
@@ -259,8 +341,14 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function deleteDiscount($id, $params = null, $opts = null)
-    {
+    public function deleteDiscount(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('delete', $this->buildPath('/v1/customers/%s/discount', $id), $params, $opts);
     }
 
@@ -276,8 +364,15 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function deleteSource($parentId, $id, $params = null, $opts = null)
-    {
+    public function deleteSource(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('delete', $this->buildPath('/v1/customers/%s/sources/%s', $parentId, $id), $params, $opts);
     }
 
@@ -293,8 +388,15 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function deleteTaxExemption($parentId, $id, $params = null, $opts = null)
-    {
+    public function deleteTaxExemption(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('delete', $this->buildPath('/v1/customers/%s/tax_exemptions/%s', $parentId, $id), $params, $opts);
     }
 
@@ -310,8 +412,15 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function deleteTaxId($parentId, $id, $params = null, $opts = null)
-    {
+    public function deleteTaxId(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('delete', $this->buildPath('/v1/customers/%s/tax_ids/%s', $parentId, $id), $params, $opts);
     }
 
@@ -326,8 +435,14 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v1/customers/%s', $id), $params, $opts);
     }
 
@@ -344,8 +459,15 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieveBalanceTransaction($parentId, $id, $params = null, $opts = null)
-    {
+    public function retrieveBalanceTransaction(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v1/customers/%s/balance_transactions/%s', $parentId, $id), $params, $opts);
     }
 
@@ -360,8 +482,14 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieveCashBalance($parentId, $params = null, $opts = null)
-    {
+    public function retrieveCashBalance(
+        $parentId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v1/customers/%s/cash_balance', $parentId), $params, $opts);
     }
 
@@ -378,8 +506,15 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieveCashBalanceTransaction($parentId, $id, $params = null, $opts = null)
-    {
+    public function retrieveCashBalanceTransaction(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v1/customers/%s/cash_balance_transactions/%s', $parentId, $id), $params, $opts);
     }
 
@@ -395,8 +530,15 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrievePaymentMethod($parentId, $id, $params = null, $opts = null)
-    {
+    public function retrievePaymentMethod(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v1/customers/%s/payment_methods/%s', $parentId, $id), $params, $opts);
     }
 
@@ -412,8 +554,15 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieveSource($parentId, $id, $params = null, $opts = null)
-    {
+    public function retrieveSource(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v1/customers/%s/sources/%s', $parentId, $id), $params, $opts);
     }
 
@@ -429,8 +578,15 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieveTaxExemption($parentId, $id, $params = null, $opts = null)
-    {
+    public function retrieveTaxExemption(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v1/customers/%s/tax_exemptions/%s', $parentId, $id), $params, $opts);
     }
 
@@ -446,8 +602,15 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieveTaxId($parentId, $id, $params = null, $opts = null)
-    {
+    public function retrieveTaxId(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v1/customers/%s/tax_ids/%s', $parentId, $id), $params, $opts);
     }
 
@@ -466,8 +629,13 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function search($params = null, $opts = null)
-    {
+    public function search(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestSearchResult('get', '/v1/customers/search', $params, $opts);
     }
 
@@ -494,8 +662,14 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function update($id, $params = null, $opts = null)
-    {
+    public function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/customers/%s', $id), $params, $opts);
     }
 
@@ -512,8 +686,15 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function updateBalanceTransaction($parentId, $id, $params = null, $opts = null)
-    {
+    public function updateBalanceTransaction(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/customers/%s/balance_transactions/%s', $parentId, $id), $params, $opts);
     }
 
@@ -528,8 +709,14 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function updateCashBalance($parentId, $params = null, $opts = null)
-    {
+    public function updateCashBalance(
+        $parentId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/customers/%s/cash_balance', $parentId), $params, $opts);
     }
 
@@ -545,8 +732,15 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function updateSource($parentId, $id, $params = null, $opts = null)
-    {
+    public function updateSource(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/customers/%s/sources/%s', $parentId, $id), $params, $opts);
     }
 
@@ -562,8 +756,15 @@ class CustomerService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function verifySource($parentId, $id, $params = null, $opts = null)
-    {
+    public function verifySource(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/customers/%s/sources/%s/verify', $parentId, $id), $params, $opts);
     }
 
@@ -576,8 +777,13 @@ class CustomerService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchCashBalanceUpdate($customer, $params = null, $opts = null)
-    {
+    public function serializeBatchCashBalanceUpdate(
+        $customer,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -604,8 +810,12 @@ class CustomerService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchCreate($params = null, $opts = null)
-    {
+    public function serializeBatchCreate(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -633,8 +843,13 @@ class CustomerService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchCreateFundingInstructions($customer, $params = null, $opts = null)
-    {
+    public function serializeBatchCreateFundingInstructions(
+        $customer,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -663,8 +878,13 @@ class CustomerService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchCustomerBalanceTransactionCreate($customer, $params = null, $opts = null)
-    {
+    public function serializeBatchCustomerBalanceTransactionCreate(
+        $customer,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -694,8 +914,14 @@ class CustomerService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchCustomerBalanceTransactionUpdate($customer, $transaction, $params = null, $opts = null)
-    {
+    public function serializeBatchCustomerBalanceTransactionUpdate(
+        $customer,
+        $transaction,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -723,8 +949,13 @@ class CustomerService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchDelete($customer, $params = null, $opts = null)
-    {
+    public function serializeBatchDelete(
+        $customer,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -752,8 +983,13 @@ class CustomerService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchDeleteDiscount($customer, $params = null, $opts = null)
-    {
+    public function serializeBatchDeleteDiscount(
+        $customer,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -781,8 +1017,13 @@ class CustomerService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchPaymentSourceCreate($customer, $params = null, $opts = null)
-    {
+    public function serializeBatchPaymentSourceCreate(
+        $customer,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -811,8 +1052,14 @@ class CustomerService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchPaymentSourceDelete($customer, $id, $params = null, $opts = null)
-    {
+    public function serializeBatchPaymentSourceDelete(
+        $customer,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -841,8 +1088,14 @@ class CustomerService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchPaymentSourceUpdate($customer, $id, $params = null, $opts = null)
-    {
+    public function serializeBatchPaymentSourceUpdate(
+        $customer,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -871,8 +1124,14 @@ class CustomerService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchPaymentSourceVerify($customer, $id, $params = null, $opts = null)
-    {
+    public function serializeBatchPaymentSourceVerify(
+        $customer,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -899,8 +1158,12 @@ class CustomerService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchTaxIdCreate($params = null, $opts = null)
-    {
+    public function serializeBatchTaxIdCreate(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -927,8 +1190,13 @@ class CustomerService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchTaxIdCreateForCustomer($customer, $params = null, $opts = null)
-    {
+    public function serializeBatchTaxIdCreateForCustomer(
+        $customer,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -957,8 +1225,14 @@ class CustomerService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchTaxIdDelete($customer, $id, $params = null, $opts = null)
-    {
+    public function serializeBatchTaxIdDelete(
+        $customer,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -986,8 +1260,13 @@ class CustomerService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchUpdate($customer, $params = null, $opts = null)
-    {
+    public function serializeBatchUpdate(
+        $customer,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();

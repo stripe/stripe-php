@@ -33,8 +33,12 @@ class Customer extends \Stripe\ApiResource
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public static function retrieve($id, $opts = null)
-    {
+    public static function retrieve(
+        $id,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $instance = new static($id, $opts);
         $instance->refresh();
@@ -53,8 +57,14 @@ class Customer extends \Stripe\ApiResource
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public static function allCryptoConsumerWallets($id, $params = null, $opts = null)
-    {
+    public static function allCryptoConsumerWallets(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return self::_allNestedResources($id, static::PATH_CRYPTO_CONSUMER_WALLETS, $params, $opts);
     }
     const PATH_PAYMENT_TOKENS = '/payment_tokens';
@@ -68,8 +78,14 @@ class Customer extends \Stripe\ApiResource
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public static function allPaymentTokens($id, $params = null, $opts = null)
-    {
+    public static function allPaymentTokens(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return self::_allNestedResources($id, static::PATH_PAYMENT_TOKENS, $params, $opts);
     }
 }

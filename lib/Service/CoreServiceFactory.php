@@ -68,6 +68,7 @@ namespace Stripe\Service;
  * @property PayoutService $payouts
  * @property PlanService $plans
  * @property PriceService $prices
+ * @property PricingExperimentService $pricingExperiments
  * @property Privacy\PrivacyServiceFactory $privacy
  * @property ProductCatalog\ProductCatalogServiceFactory $productCatalog
  * @property ProductService $products
@@ -174,6 +175,7 @@ class CoreServiceFactory extends AbstractServiceFactory
         'payouts' => PayoutService::class,
         'plans' => PlanService::class,
         'prices' => PriceService::class,
+        'pricingExperiments' => PricingExperimentService::class,
         'privacy' => Privacy\PrivacyServiceFactory::class,
         'productCatalog' => ProductCatalog\ProductCatalogServiceFactory::class,
         'products' => ProductService::class,

@@ -18,7 +18,7 @@ namespace Stripe;
  * @property string $effective_date ISO 8601 date (YYYY-MM-DD) when the exemption becomes effective.
  * @property null|(object{state?: string}&StripeObject) $es
  * @property null|string $expiration_date ISO 8601 date (YYYY-MM-DD) when the exemption expires.
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property null|string $reason The reason the customer is exempt.
  * @property null|(object{other?: (object{reason_text?: string}&StripeObject)}&StripeObject) $reason_details Additional details about the exemption reason.
  * @property null|(object{state: string, tax_code_group?: string}&StripeObject) $us

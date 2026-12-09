@@ -21,8 +21,13 @@ class PaymentMethodRequestService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function create($params = null, $opts = null)
-    {
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v2/provisioning/payment_method_requests', $params, $opts, [
             'request_schema' => [
                 'kind' => 'object',

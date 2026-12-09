@@ -12,8 +12,8 @@ namespace Stripe\Service\TestHelpers\Issuing;
 class PersonalizationDesignService extends \Stripe\Service\AbstractService
 {
     /**
-     * Updates the <code>status</code> of the specified testmode personalization design
-     * object to <code>active</code>.
+     * Updates the <code>status</code> of the specified personalization design object
+     * in a sandbox to <code>active</code>.
      *
      * @param string $id
      * @param null|array{expand?: string[]} $params
@@ -23,14 +23,20 @@ class PersonalizationDesignService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function activate($id, $params = null, $opts = null)
-    {
+    public function activate(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/test_helpers/issuing/personalization_designs/%s/activate', $id), $params, $opts);
     }
 
     /**
-     * Updates the <code>status</code> of the specified testmode personalization design
-     * object to <code>inactive</code>.
+     * Updates the <code>status</code> of the specified personalization design object
+     * in a sandbox to <code>inactive</code>.
      *
      * @param string $id
      * @param null|array{expand?: string[]} $params
@@ -40,14 +46,20 @@ class PersonalizationDesignService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function deactivate($id, $params = null, $opts = null)
-    {
+    public function deactivate(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/test_helpers/issuing/personalization_designs/%s/deactivate', $id), $params, $opts);
     }
 
     /**
-     * Updates the <code>status</code> of the specified testmode personalization design
-     * object to <code>rejected</code>.
+     * Updates the <code>status</code> of the specified personalization design object
+     * in a sandbox to <code>rejected</code>.
      *
      * @param string $id
      * @param null|array{expand?: string[], rejection_reasons: array{card_logo?: string[], carrier_text?: string[]}} $params
@@ -57,8 +69,14 @@ class PersonalizationDesignService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function reject($id, $params = null, $opts = null)
-    {
+    public function reject(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/test_helpers/issuing/personalization_designs/%s/reject', $id), $params, $opts);
     }
 }

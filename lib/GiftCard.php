@@ -15,7 +15,7 @@ namespace Stripe;
  * @property string $fingerprint Uniquely identifies this particular gift card number. You can use this attribute to check whether two gift cards are the same.
  * @property null|GiftCardOperation|string $last_operation The last operation performed on this gift card.
  * @property null|string $last4 The last four digits of the gift card number.
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  */
 class GiftCard extends ApiResource
 {
@@ -33,8 +33,12 @@ class GiftCard extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function create($params = null, $options = null)
-    {
+    public static function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $options = null
+    ) {
+        $options = Util\RequestOptions::protect($options);
         self::_validateParams($params);
         $url = static::classUrl();
 
@@ -55,8 +59,12 @@ class GiftCard extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieve($id, $opts = null)
-    {
+    public static function retrieve(
+        $id,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $opts = Util\RequestOptions::parse($opts);
         $instance = new static($id, $opts);
         $instance->refresh();
@@ -72,8 +80,12 @@ class GiftCard extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function activate($params = null, $opts = null)
-    {
+    public function activate(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/activate';
         list($response, $opts) = $this->_request('post', $url, $params, $opts);
         $this->refreshFrom($response, $opts);
@@ -89,8 +101,12 @@ class GiftCard extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function cashout($params = null, $opts = null)
-    {
+    public function cashout(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/cashout';
         list($response, $opts) = $this->_request('post', $url, $params, $opts);
         $this->refreshFrom($response, $opts);
@@ -106,8 +122,12 @@ class GiftCard extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function checkBalance($params = null, $opts = null)
-    {
+    public function checkBalance(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/check_balance';
         list($response, $opts) = $this->_request('post', $url, $params, $opts);
         $this->refreshFrom($response, $opts);
@@ -123,8 +143,12 @@ class GiftCard extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function reload($params = null, $opts = null)
-    {
+    public function reload(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/reload';
         list($response, $opts) = $this->_request('post', $url, $params, $opts);
         $this->refreshFrom($response, $opts);
@@ -140,8 +164,12 @@ class GiftCard extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function voidOperation($params = null, $opts = null)
-    {
+    public function voidOperation(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/void_operation';
         list($response, $opts) = $this->_request('post', $url, $params, $opts);
         $this->refreshFrom($response, $opts);

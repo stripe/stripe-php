@@ -21,8 +21,13 @@ class OperationService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function resolveAddress($params = null, $opts = null)
-    {
+    public function resolveAddress(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v2/tax/operations/resolve_address', $params, $opts);
     }
 }

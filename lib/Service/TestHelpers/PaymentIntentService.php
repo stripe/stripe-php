@@ -12,7 +12,7 @@ namespace Stripe\Service\TestHelpers;
 class PaymentIntentService extends \Stripe\Service\AbstractService
 {
     /**
-     * Simulate an incoming crypto deposit for a testmode PaymentIntent with
+     * Simulate an incoming crypto deposit in a sandbox for a PaymentIntent with
      * <code>payment_method_options[crypto][mode]=deposit</code>. The
      * <code>transaction_hash</code> parameter determines whether the simulated deposit
      * succeeds or fails. Learn more about <a
@@ -27,8 +27,14 @@ class PaymentIntentService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function simulateCryptoDeposit($id, $params = null, $opts = null)
-    {
+    public function simulateCryptoDeposit(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/test_helpers/payment_intents/%s/simulate_crypto_deposit', $id), $params, $opts);
     }
 }

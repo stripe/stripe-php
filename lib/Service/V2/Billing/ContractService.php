@@ -28,8 +28,14 @@ class ContractService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\RateLimitException
      */
-    public function activate($id, $params = null, $opts = null)
-    {
+    public function activate(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/billing/contracts/%s/activate', $id), $params, $opts, [
             'response_schema' => [
                 'kind' => 'object',
@@ -196,8 +202,13 @@ class ContractService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function all($params = null, $opts = null)
-    {
+    public function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', '/v2/billing/contracts', $params, $opts, [
             'response_schema' => [
                 'kind' => 'object',
@@ -373,8 +384,14 @@ class ContractService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\RateLimitException
      */
-    public function cancel($id, $params = null, $opts = null)
-    {
+    public function cancel(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/billing/contracts/%s/cancel', $id), $params, $opts, [
             'response_schema' => [
                 'kind' => 'object',
@@ -541,8 +558,13 @@ class ContractService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\AlreadyExistsException
      */
-    public function create($params = null, $opts = null)
-    {
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v2/billing/contracts', $params, $opts, [
             'request_schema' => [
                 'kind' => 'object',
@@ -793,8 +815,14 @@ class ContractService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\RateLimitException
      */
-    public function delete($id, $params = null, $opts = null)
-    {
+    public function delete(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('delete', $this->buildPath('/v2/billing/contracts/%s', $id), $params, $opts);
     }
 
@@ -809,8 +837,14 @@ class ContractService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v2/billing/contracts/%s', $id), $params, $opts, [
             'response_schema' => [
                 'kind' => 'object',
@@ -980,8 +1014,14 @@ class ContractService extends \Stripe\Service\AbstractService
      * @throws \Stripe\Exception\AlreadyExistsException
      * @throws \Stripe\Exception\CannotProceedException
      */
-    public function update($id, $params = null, $opts = null)
-    {
+    public function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/billing/contracts/%s', $id), $params, $opts, [
             'request_schema' => [
                 'kind' => 'object',

@@ -24,8 +24,14 @@ class WalletExportService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ServiceUnavailableException
      */
-    public function exportCredentials($id, $params = null, $opts = null)
-    {
+    public function exportCredentials(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/money_management/financial_accounts/%s/wallet_export/export_credentials', $id), $params, $opts);
     }
 
@@ -41,8 +47,14 @@ class WalletExportService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v2/money_management/financial_accounts/%s/wallet_export', $id), $params, $opts);
     }
 }

@@ -28,6 +28,63 @@ final class ApiResourceTest extends TestCase
 {
     use TestHelper;
 
+    /**
+     * @dataProvider provideLegacyTraceHidesPerCallApiKeyCases
+     *
+     * @param bool $arrayOptions
+     */
+    public function testLegacyTraceHidesPerCallApiKey($arrayOptions)
+    {
+        $secret = 'sk_test_legacy_trace_secret';
+        $opts = $arrayOptions ? ['api_key' => $secret] : $secret;
+
+        $this->assertLegacyTraceHidesApiKey(FooResource::class, 'retrieve', $secret, static function () use ($opts) {
+            FooResource::retrieve(null, $opts);
+        });
+
+        $collection = Collection::emptyCollection();
+        $this->assertLegacyTraceHidesApiKey(Collection::class, 'all', $secret, static function () use ($collection, $opts) {
+            $collection->all('invalid params', $opts);
+        });
+    }
+
+    public static function provideLegacyTraceHidesPerCallApiKeyCases(): iterable
+    {
+        return [[false], [true]];
+    }
+
+    public function testReattachFailureHidesApiKeyFromTrace()
+    {
+        $secret = 'sk_test_reattach_trace_secret';
+        $this->assertLegacyTraceHidesApiKey(StripeObject::class, 'reattachApiKey', $secret, static function () use ($secret) {
+            (new StripeObject())->reattachApiKey($secret);
+        });
+    }
+
+    private function assertLegacyTraceHidesApiKey($class, $method, $secret, callable $call)
+    {
+        $ignoreArgs = \ini_set('zend.exception_ignore_args', '0');
+
+        try {
+            $call();
+            self::fail('Expected legacy request validation to fail');
+        } catch (Exception\InvalidArgumentException|Exception\UnexpectedValueException $e) {
+            foreach ($e->getTrace() as $frame) {
+                if ($class === ($frame['class'] ?? null) && $method === $frame['function']) {
+                    self::assertArrayHasKey('args', $frame);
+                    self::assertStringNotContainsString($secret, \print_r($frame['args'], true));
+
+                    return;
+                }
+            }
+            self::fail("Expected {$class}::{$method} in the trace");
+        } finally {
+            if (false !== $ignoreArgs) {
+                \ini_set('zend.exception_ignore_args', $ignoreArgs);
+            }
+        }
+    }
+
     public function testRestoredResourceRequiresAuthentication()
     {
         Stripe::setApiKey(null);
@@ -225,6 +282,24 @@ final class ApiResourceTest extends TestCase
         ]);
 
         $customer->save(['api_key' => 'per_call_test_secret']);
+    }
+
+    public function testRefreshUsesResourceOptionsAfterKeyNamedOptsIsRemoved()
+    {
+        Stripe::setApiKey(null);
+        $opts = ['api_key' => 'resource_test_secret', 'stripe_account' => 'acct_real'];
+        $customer = Customer::constructFrom([
+            'id' => 'test_customer',
+            'object' => 'customer',
+            '_opts' => ['apiKey' => 'other_test_secret', 'headers' => []],
+        ], $opts);
+        $customer->refreshFrom(['id' => 'test_customer', 'object' => 'customer'], $opts);
+        $this->stubRequest('GET', '/v1/customers/test_customer', [], [
+            'Authorization: Bearer resource_test_secret',
+            'Stripe-Account: acct_real',
+        ], false, ['id' => 'test_customer', 'object' => 'customer']);
+
+        $customer->refresh();
     }
 
     /**

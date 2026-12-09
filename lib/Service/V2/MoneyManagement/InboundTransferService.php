@@ -21,8 +21,13 @@ class InboundTransferService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function all($params = null, $opts = null)
-    {
+    public function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', '/v2/money_management/inbound_transfers', $params, $opts);
     }
 
@@ -31,15 +36,20 @@ class InboundTransferService extends \Stripe\Service\AbstractService
      * account. Per-transfer and rolling weekly limits vary by account and payment
      * rail. See [transfer limits](/treasury/add-funds#transfer-limits).
      *
-     * @param null|array{amount: \Stripe\StripeObject, description?: string, from: array{currency?: string, payment_method: string}, network_details?: array{ach: array{addenda?: string}}, statement_descriptor?: string, to: array{currency: string, financial_account: string}} $params
+     * @param null|array{amount: \Stripe\StripeObject, description?: string, from: array{currency?: string, payment_method: string}, metadata?: array<string, string>, network_details?: array{ach: array{addenda?: string}}, statement_descriptor?: string, to: array{currency: string, financial_account: string}} $params
      * @param null|RequestOptionsArray|\Stripe\Util\RequestOptions $opts
      *
      * @return \Stripe\V2\MoneyManagement\InboundTransfer
      *
      * @throws \Stripe\Exception\BlockedByStripeException
      */
-    public function create($params = null, $opts = null)
-    {
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v2/money_management/inbound_transfers', $params, $opts);
     }
 
@@ -54,8 +64,14 @@ class InboundTransferService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v2/money_management/inbound_transfers/%s', $id), $params, $opts);
     }
 }

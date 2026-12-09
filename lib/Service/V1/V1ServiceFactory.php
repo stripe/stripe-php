@@ -68,6 +68,7 @@ namespace Stripe\Service\V1;
  * @property \Stripe\Service\PayoutService $payouts
  * @property \Stripe\Service\PlanService $plans
  * @property \Stripe\Service\PriceService $prices
+ * @property \Stripe\Service\PricingExperimentService $pricingExperiments
  * @property \Stripe\Service\Privacy\PrivacyServiceFactory $privacy
  * @property \Stripe\Service\ProductCatalog\ProductCatalogServiceFactory $productCatalog
  * @property \Stripe\Service\ProductService $products
@@ -169,6 +170,7 @@ class V1ServiceFactory extends \Stripe\Service\AbstractServiceFactory
         'payouts' => \Stripe\Service\PayoutService::class,
         'plans' => \Stripe\Service\PlanService::class,
         'prices' => \Stripe\Service\PriceService::class,
+        'pricingExperiments' => \Stripe\Service\PricingExperimentService::class,
         'privacy' => \Stripe\Service\Privacy\PrivacyServiceFactory::class,
         'productCatalog' => \Stripe\Service\ProductCatalog\ProductCatalogServiceFactory::class,
         'products' => \Stripe\Service\ProductService::class,

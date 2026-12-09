@@ -22,8 +22,14 @@ class ActionService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function all($id, $params = null, $opts = null)
-    {
+    public function all(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', $this->buildPath('/v2/billing/intents/%s/actions', $id), $params, $opts, [
             'response_schema' => [
                 'kind' => 'object',
@@ -71,8 +77,15 @@ class ActionService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($parentId, $id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v2/billing/intents/%s/actions/%s', $parentId, $id), $params, $opts, [
             'response_schema' => [
                 'kind' => 'object',

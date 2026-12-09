@@ -21,8 +21,13 @@ class ResourceService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function create($params = null, $opts = null)
-    {
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v2/provisioning/resources', $params, $opts);
     }
 
@@ -36,8 +41,13 @@ class ResourceService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function link($params = null, $opts = null)
-    {
+    public function link(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v2/provisioning/resources/link', $params, $opts);
     }
 
@@ -52,8 +62,14 @@ class ResourceService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function remove($id, $params = null, $opts = null)
-    {
+    public function remove(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/provisioning/resources/%s/remove', $id), $params, $opts);
     }
 
@@ -68,8 +84,14 @@ class ResourceService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v2/provisioning/resources/%s', $id), $params, $opts);
     }
 
@@ -88,8 +110,14 @@ class ResourceService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function revealAccessConfiguration($id, $params = null, $opts = null)
-    {
+    public function revealAccessConfiguration(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/provisioning/resources/%s/reveal_access_configuration', $id), $params, $opts);
     }
 
@@ -104,8 +132,14 @@ class ResourceService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function rotateCredentials($id, $params = null, $opts = null)
-    {
+    public function rotateCredentials(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/provisioning/resources/%s/rotate_credentials', $id), $params, $opts);
     }
 
@@ -120,8 +154,14 @@ class ResourceService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function submitInformation($id, $params = null, $opts = null)
-    {
+    public function submitInformation(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/provisioning/resources/%s/submit_information', $id), $params, $opts);
     }
 
@@ -136,8 +176,14 @@ class ResourceService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function unlink($id, $params = null, $opts = null)
-    {
+    public function unlink(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/provisioning/resources/%s/unlink', $id), $params, $opts);
     }
 
@@ -152,8 +198,14 @@ class ResourceService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function update($id, $params = null, $opts = null)
-    {
+    public function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/provisioning/resources/%s', $id), $params, $opts);
     }
 }

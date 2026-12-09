@@ -11,8 +11,13 @@ class V2CoreHealthIssuingAuthorizationRequestErrorsFiringEvent extends \Stripe\V
 {
     const LOOKUP_TYPE = 'v2.core.health.issuing_authorization_request_errors.firing';
 
-    public static function constructFrom($values, $opts = null, $apiMode = 'v2')
-    {
+    public static function constructFrom(
+        $values,
+        #[\SensitiveParameter]
+        $opts = null,
+        $apiMode = 'v2'
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $evt = parent::constructFrom($values, $opts, $apiMode);
         if (null !== $evt->data) {
             $evt->data = \Stripe\EventData\V2CoreHealthIssuingAuthorizationRequestErrorsFiringEventData::constructFrom($evt->data, $opts, $apiMode);

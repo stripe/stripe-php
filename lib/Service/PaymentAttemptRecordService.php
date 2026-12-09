@@ -21,8 +21,13 @@ class PaymentAttemptRecordService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function all($params = null, $opts = null)
-    {
+    public function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', '/v1/payment_attempt_records', $params, $opts);
     }
 
@@ -37,8 +42,14 @@ class PaymentAttemptRecordService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function reportAuthenticated($id, $params = null, $opts = null)
-    {
+    public function reportAuthenticated(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/payment_attempt_records/%s/report_authenticated', $id), $params, $opts);
     }
 
@@ -53,8 +64,14 @@ class PaymentAttemptRecordService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function reportAuthorized($id, $params = null, $opts = null)
-    {
+    public function reportAuthorized(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/payment_attempt_records/%s/report_authorized', $id), $params, $opts);
     }
 
@@ -69,8 +86,14 @@ class PaymentAttemptRecordService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function reportCanceled($id, $params = null, $opts = null)
-    {
+    public function reportCanceled(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/payment_attempt_records/%s/report_canceled', $id), $params, $opts);
     }
 
@@ -86,8 +109,14 @@ class PaymentAttemptRecordService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function reportEarlyFraudWarning($id, $params = null, $opts = null)
-    {
+    public function reportEarlyFraudWarning(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/payment_attempt_records/%s/report_early_fraud_warning', $id), $params, $opts);
     }
 
@@ -102,8 +131,14 @@ class PaymentAttemptRecordService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function reportFailed($id, $params = null, $opts = null)
-    {
+    public function reportFailed(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/payment_attempt_records/%s/report_failed', $id), $params, $opts);
     }
 
@@ -118,8 +153,14 @@ class PaymentAttemptRecordService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function reportGuaranteed($id, $params = null, $opts = null)
-    {
+    public function reportGuaranteed(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/payment_attempt_records/%s/report_guaranteed', $id), $params, $opts);
     }
 
@@ -134,8 +175,14 @@ class PaymentAttemptRecordService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function reportInformational($id, $params = null, $opts = null)
-    {
+    public function reportInformational(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/payment_attempt_records/%s/report_informational', $id), $params, $opts);
     }
 
@@ -150,8 +197,14 @@ class PaymentAttemptRecordService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function reportRefund($id, $params = null, $opts = null)
-    {
+    public function reportRefund(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/payment_attempt_records/%s/report_refund', $id), $params, $opts);
     }
 
@@ -166,8 +219,14 @@ class PaymentAttemptRecordService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v1/payment_attempt_records/%s', $id), $params, $opts);
     }
 }

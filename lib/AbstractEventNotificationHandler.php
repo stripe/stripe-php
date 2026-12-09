@@ -21,8 +21,6 @@ abstract class AbstractEventNotificationHandler
     protected $hasHandledEvents = false;
     /** @var callable(V2\Core\EventNotification, StripeClient, UnhandledNotificationDetails): void */
     protected $fallbackCallback;
-    /** @var array<string, mixed> everything we need to duplicate a client */
-    protected $clientConfig;
     /** @var null|callable(V2\Core\EventNotification, StripeClient): bool */
     protected $preHandleCallback = null;
 
@@ -34,20 +32,28 @@ abstract class AbstractEventNotificationHandler
     {
         $this->client = $client;
         $this->fallbackCallback = $fallbackCallback;
+    }
 
-        // Extract configuration from the client for creating new instances
-        $this->clientConfig = [
-            'api_key' => $client->getApiKey(),
-            'client_id' => $client->getClientId(),
-            'stripe_account' => $client->getStripeAccount(),
-            'stripe_version' => $client->getStripeVersion(),
-            'api_base' => $client->getApiBase(),
-            'connect_base' => $client->getConnectBase(),
-            'files_base' => $client->getFilesBase(),
-            'meter_events_base' => $client->getMeterEventsBase(),
-            'max_network_retries' => $client->getMaxNetworkRetries(),
-            'app_info' => $client->getAppInfo(),
+    public function __debugInfo(): array
+    {
+        return [
+            'registeredEventTypes' => $this->getRegisteredHandlers(),
+            'client' => $this->client,
         ];
+    }
+
+    public function __serialize(): array
+    {
+        throw new \LogicException('Event notification handlers cannot be serialized or unserialized. Build a new handler at runtime.');
+    }
+
+    public function __unserialize(
+        #[\SensitiveParameter]
+        array $data
+    ): void {
+        $data = [];
+
+        throw new \LogicException('Event notification handlers cannot be serialized or unserialized. Build a new handler at runtime.');
     }
 
     /**
@@ -97,11 +103,7 @@ abstract class AbstractEventNotificationHandler
      */
     protected function createClientWithContext($context)
     {
-        $config = $this->clientConfig;
-        $config['stripe_account'] = null;
-        $config['stripe_context'] = $context;
-
-        return new StripeClient($config);
+        return $this->client->withStripeContext($context);
     }
 
     /**
@@ -4829,6 +4831,84 @@ abstract class AbstractEventNotificationHandler
     }
 
     /**
+     * Registers a handler for the "v2.core.account_merge.created" event.
+     *
+     * @param callable(Events\V2CoreAccountMergeCreatedEventNotification, StripeClient): void $handler Handles v2.core.account_merge.created events
+     *
+     * @throws Exception\InvalidArgumentException if this event type is already registered
+     * @throws Exception\BadMethodCallException if the `.handle()` method has already been called on this handler.
+     */
+    public function onV2CoreAccountMergeCreated($handler)
+    {
+        $this->register('v2.core.account_merge.created', $handler);
+    }
+
+    /**
+     * Registers a handler for the "v2.core.account_merge.failed" event.
+     *
+     * @param callable(Events\V2CoreAccountMergeFailedEventNotification, StripeClient): void $handler Handles v2.core.account_merge.failed events
+     *
+     * @throws Exception\InvalidArgumentException if this event type is already registered
+     * @throws Exception\BadMethodCallException if the `.handle()` method has already been called on this handler.
+     */
+    public function onV2CoreAccountMergeFailed($handler)
+    {
+        $this->register('v2.core.account_merge.failed', $handler);
+    }
+
+    /**
+     * Registers a handler for the "v2.core.account_merge.pending" event.
+     *
+     * @param callable(Events\V2CoreAccountMergePendingEventNotification, StripeClient): void $handler Handles v2.core.account_merge.pending events
+     *
+     * @throws Exception\InvalidArgumentException if this event type is already registered
+     * @throws Exception\BadMethodCallException if the `.handle()` method has already been called on this handler.
+     */
+    public function onV2CoreAccountMergePending($handler)
+    {
+        $this->register('v2.core.account_merge.pending', $handler);
+    }
+
+    /**
+     * Registers a handler for the "v2.core.account_merge.reverted" event.
+     *
+     * @param callable(Events\V2CoreAccountMergeRevertedEventNotification, StripeClient): void $handler Handles v2.core.account_merge.reverted events
+     *
+     * @throws Exception\InvalidArgumentException if this event type is already registered
+     * @throws Exception\BadMethodCallException if the `.handle()` method has already been called on this handler.
+     */
+    public function onV2CoreAccountMergeReverted($handler)
+    {
+        $this->register('v2.core.account_merge.reverted', $handler);
+    }
+
+    /**
+     * Registers a handler for the "v2.core.account_merge.succeeded" event.
+     *
+     * @param callable(Events\V2CoreAccountMergeSucceededEventNotification, StripeClient): void $handler Handles v2.core.account_merge.succeeded events
+     *
+     * @throws Exception\InvalidArgumentException if this event type is already registered
+     * @throws Exception\BadMethodCallException if the `.handle()` method has already been called on this handler.
+     */
+    public function onV2CoreAccountMergeSucceeded($handler)
+    {
+        $this->register('v2.core.account_merge.succeeded', $handler);
+    }
+
+    /**
+     * Registers a handler for the "v2.core.account_merge.updated" event.
+     *
+     * @param callable(Events\V2CoreAccountMergeUpdatedEventNotification, StripeClient): void $handler Handles v2.core.account_merge.updated events
+     *
+     * @throws Exception\InvalidArgumentException if this event type is already registered
+     * @throws Exception\BadMethodCallException if the `.handle()` method has already been called on this handler.
+     */
+    public function onV2CoreAccountMergeUpdated($handler)
+    {
+        $this->register('v2.core.account_merge.updated', $handler);
+    }
+
+    /**
      * Registers a handler for the "v2.core.account_person.created" event.
      *
      * @param callable(Events\V2CoreAccountPersonCreatedEventNotification, StripeClient): void $handler Handles v2.core.account_person.created events
@@ -5681,6 +5761,45 @@ abstract class AbstractEventNotificationHandler
     public function onV2CoreVaultNetworkTokenSuspended($handler)
     {
         $this->register('v2.core.vault.network_token.suspended', $handler);
+    }
+
+    /**
+     * Registers a handler for the "v2.core.vault.outbound_route.created" event.
+     *
+     * @param callable(Events\V2CoreVaultOutboundRouteCreatedEventNotification, StripeClient): void $handler Handles v2.core.vault.outbound_route.created events
+     *
+     * @throws Exception\InvalidArgumentException if this event type is already registered
+     * @throws Exception\BadMethodCallException if the `.handle()` method has already been called on this handler.
+     */
+    public function onV2CoreVaultOutboundRouteCreated($handler)
+    {
+        $this->register('v2.core.vault.outbound_route.created', $handler);
+    }
+
+    /**
+     * Registers a handler for the "v2.core.vault.outbound_route.deleted" event.
+     *
+     * @param callable(Events\V2CoreVaultOutboundRouteDeletedEventNotification, StripeClient): void $handler Handles v2.core.vault.outbound_route.deleted events
+     *
+     * @throws Exception\InvalidArgumentException if this event type is already registered
+     * @throws Exception\BadMethodCallException if the `.handle()` method has already been called on this handler.
+     */
+    public function onV2CoreVaultOutboundRouteDeleted($handler)
+    {
+        $this->register('v2.core.vault.outbound_route.deleted', $handler);
+    }
+
+    /**
+     * Registers a handler for the "v2.core.vault.outbound_route.updated" event.
+     *
+     * @param callable(Events\V2CoreVaultOutboundRouteUpdatedEventNotification, StripeClient): void $handler Handles v2.core.vault.outbound_route.updated events
+     *
+     * @throws Exception\InvalidArgumentException if this event type is already registered
+     * @throws Exception\BadMethodCallException if the `.handle()` method has already been called on this handler.
+     */
+    public function onV2CoreVaultOutboundRouteUpdated($handler)
+    {
+        $this->register('v2.core.vault.outbound_route.updated', $handler);
     }
 
     /**
