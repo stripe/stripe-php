@@ -38,8 +38,12 @@ class CashBalance extends ApiResource
      *
      * @throws Exception\BadMethodCallException
      */
-    public static function retrieve($_id, $_opts = null)
-    {
+    public static function retrieve(
+        $_id,
+        #[\SensitiveParameter]
+        $_opts = null
+    ) {
+        $_opts = Util\RequestOptions::protect($_opts);
         $msg = 'Customer Cash Balance cannot be retrieved without a '
                . 'customer ID. Retrieve a Customer Cash Balance using '
                . "`Customer::retrieveCashBalance('customer_id')`.";
@@ -54,8 +58,13 @@ class CashBalance extends ApiResource
      *
      * @throws Exception\BadMethodCallException
      */
-    public static function update($_id, $_params = null, $_options = null)
-    {
+    public static function update(
+        $_id,
+        $_params = null,
+        #[\SensitiveParameter]
+        $_options = null
+    ) {
+        $_options = Util\RequestOptions::protect($_options);
         $msg = 'Customer Cash Balance cannot be updated without a '
         . 'customer ID. Retrieve a Customer Cash Balance using '
         . "`Customer::updateCashBalance('customer_id')`.";

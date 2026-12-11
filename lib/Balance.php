@@ -38,8 +38,11 @@ class Balance extends SingletonApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieve($opts = null)
-    {
+    public static function retrieve(
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $opts = Util\RequestOptions::parse($opts);
         $instance = new static(null, $opts);
         $instance->refresh();

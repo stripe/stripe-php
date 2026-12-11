@@ -57,8 +57,12 @@ class ApplicationFeeRefund extends ApiResource
      *
      * @return ApplicationFeeRefund the saved refund
      */
-    public function save($opts = null)
-    {
+    public function save(
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return $this->_save($opts);
     }
 }
