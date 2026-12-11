@@ -55,8 +55,13 @@ class InvoiceLineItem extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function update($id, $params = null, $opts = null)
-    {
+    public static function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         self::_validateParams($params);
         $url = static::resourceUrl($id);
 

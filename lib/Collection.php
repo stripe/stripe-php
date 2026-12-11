@@ -76,8 +76,12 @@ class Collection extends StripeObject implements \Countable, \IteratorAggregate
      *
      * @throws Exception\ApiErrorException
      */
-    public function all($params = null, $opts = null)
-    {
+    public function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         self::_validateParams($params);
         list($url, $params) = $this->extractPathAndUpdateParams($params);
 
@@ -101,8 +105,12 @@ class Collection extends StripeObject implements \Countable, \IteratorAggregate
      *
      * @throws Exception\ApiErrorException
      */
-    public function create($params = null, $opts = null)
-    {
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         self::_validateParams($params);
         list($url, $params) = $this->extractPathAndUpdateParams($params);
 
@@ -120,8 +128,13 @@ class Collection extends StripeObject implements \Countable, \IteratorAggregate
      *
      * @throws Exception\ApiErrorException
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         self::_validateParams($params);
         list($url, $params) = $this->extractPathAndUpdateParams($params);
 
@@ -207,8 +220,12 @@ class Collection extends StripeObject implements \Countable, \IteratorAggregate
      *
      * @return Collection
      */
-    public static function emptyCollection($opts = null)
-    {
+    public static function emptyCollection(
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return Collection::constructFrom(['data' => []], $opts);
     }
 
@@ -235,8 +252,12 @@ class Collection extends StripeObject implements \Countable, \IteratorAggregate
      *
      * @throws Exception\ApiErrorException
      */
-    public function nextPage($params = null, $opts = null)
-    {
+    public function nextPage(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         if (!$this->has_more) {
             return static::emptyCollection($opts);
         }
@@ -265,8 +286,12 @@ class Collection extends StripeObject implements \Countable, \IteratorAggregate
      *
      * @throws Exception\ApiErrorException
      */
-    public function previousPage($params = null, $opts = null)
-    {
+    public function previousPage(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         if (!$this->has_more) {
             return static::emptyCollection($opts);
         }

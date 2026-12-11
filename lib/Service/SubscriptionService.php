@@ -22,8 +22,13 @@ class SubscriptionService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function all($params = null, $opts = null)
-    {
+    public function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', '/v1/subscriptions', $params, $opts);
     }
 
@@ -57,8 +62,14 @@ class SubscriptionService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function cancel($id, $params = null, $opts = null)
-    {
+    public function cancel(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('delete', $this->buildPath('/v1/subscriptions/%s', $id), $params, $opts);
     }
 
@@ -84,8 +95,13 @@ class SubscriptionService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function create($params = null, $opts = null)
-    {
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v1/subscriptions', $params, $opts);
     }
 
@@ -100,8 +116,14 @@ class SubscriptionService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function deleteDiscount($id, $params = null, $opts = null)
-    {
+    public function deleteDiscount(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('delete', $this->buildPath('/v1/subscriptions/%s/discount', $id), $params, $opts);
     }
 
@@ -116,8 +138,14 @@ class SubscriptionService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function migrate($id, $params = null, $opts = null)
-    {
+    public function migrate(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/subscriptions/%s/migrate', $id), $params, $opts);
     }
 
@@ -135,8 +163,14 @@ class SubscriptionService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function pause($id, $params = null, $opts = null)
-    {
+    public function pause(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/subscriptions/%s/pause', $id), $params, $opts);
     }
 
@@ -162,8 +196,14 @@ class SubscriptionService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function resume($id, $params = null, $opts = null)
-    {
+    public function resume(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/subscriptions/%s/resume', $id), $params, $opts);
     }
 
@@ -178,8 +218,14 @@ class SubscriptionService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v1/subscriptions/%s', $id), $params, $opts);
     }
 
@@ -198,8 +244,13 @@ class SubscriptionService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function search($params = null, $opts = null)
-    {
+    public function search(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestSearchResult('get', '/v1/subscriptions/search', $params, $opts);
     }
 
@@ -265,8 +316,14 @@ class SubscriptionService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function update($id, $params = null, $opts = null)
-    {
+    public function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/subscriptions/%s', $id), $params, $opts);
     }
 
@@ -279,8 +336,13 @@ class SubscriptionService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchCancel($subscription_exposed_id, $params = null, $opts = null)
-    {
+    public function serializeBatchCancel(
+        $subscription_exposed_id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -308,8 +370,13 @@ class SubscriptionService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchMigrate($subscription, $params = null, $opts = null)
-    {
+    public function serializeBatchMigrate(
+        $subscription,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -337,8 +404,13 @@ class SubscriptionService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchUpdate($subscription_exposed_id, $params = null, $opts = null)
-    {
+    public function serializeBatchUpdate(
+        $subscription_exposed_id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();

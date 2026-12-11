@@ -80,8 +80,12 @@ class Quote extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function create($params = null, $options = null)
-    {
+    public static function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $options = null
+    ) {
+        $options = Util\RequestOptions::protect($options);
         self::_validateParams($params);
         $url = static::classUrl();
 
@@ -102,8 +106,12 @@ class Quote extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function all($params = null, $opts = null)
-    {
+    public static function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = static::classUrl();
 
         return static::_requestPage($url, Collection::class, $params, $opts);
@@ -119,8 +127,12 @@ class Quote extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieve($id, $opts = null)
-    {
+    public static function retrieve(
+        $id,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $opts = Util\RequestOptions::parse($opts);
         $instance = new static($id, $opts);
         $instance->refresh();
@@ -139,8 +151,13 @@ class Quote extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function update($id, $params = null, $opts = null)
-    {
+    public static function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         self::_validateParams($params);
         $url = static::resourceUrl($id);
 
@@ -159,8 +176,12 @@ class Quote extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function accept($params = null, $opts = null)
-    {
+    public function accept(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/accept';
         list($response, $opts) = $this->_request('post', $url, $params, $opts);
         $this->refreshFrom($response, $opts);
@@ -176,8 +197,12 @@ class Quote extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function cancel($params = null, $opts = null)
-    {
+    public function cancel(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/cancel';
         list($response, $opts) = $this->_request('post', $url, $params, $opts);
         $this->refreshFrom($response, $opts);
@@ -193,8 +218,12 @@ class Quote extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function finalizeQuote($params = null, $opts = null)
-    {
+    public function finalizeQuote(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/finalize';
         list($response, $opts) = $this->_request('post', $url, $params, $opts);
         $this->refreshFrom($response, $opts);
@@ -211,8 +240,13 @@ class Quote extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function allComputedUpfrontLineItems($id, $params = null, $opts = null)
-    {
+    public static function allComputedUpfrontLineItems(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = static::resourceUrl($id) . '/computed_upfront_line_items';
         list($response, $opts) = static::_staticRequest('get', $url, $params, $opts);
         $obj = Util\Util::convertToStripeObject($response->json, $opts);
@@ -230,8 +264,13 @@ class Quote extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function allLineItems($id, $params = null, $opts = null)
-    {
+    public static function allLineItems(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = static::resourceUrl($id) . '/line_items';
         list($response, $opts) = static::_staticRequest('get', $url, $params, $opts);
         $obj = Util\Util::convertToStripeObject($response->json, $opts);
@@ -249,8 +288,13 @@ class Quote extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function allLines($id, $params = null, $opts = null)
-    {
+    public static function allLines(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = static::resourceUrl($id) . '/lines';
         list($response, $opts) = static::_staticRequest('get', $url, $params, $opts);
         $obj = Util\Util::convertToStripeObject($response->json, $opts);
@@ -269,9 +313,15 @@ class Quote extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function allPreviewInvoiceLines($id, $preview_invoice, $params = null, $opts = null)
-    {
-        $url = static::resourceUrl($id) . '/preview_invoices/' . $preview_invoice . '/lines';
+    public static function allPreviewInvoiceLines(
+        $id,
+        $preview_invoice,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+        $url = static::resourceUrl($id) . '/preview_invoices/' . \urlencode(Util\Util::utf8($preview_invoice)) . '/lines';
         list($response, $opts) = static::_staticRequest('get', $url, $params, $opts);
         $obj = Util\Util::convertToStripeObject($response->json, $opts);
         $obj->setLastResponse($response);
@@ -287,8 +337,12 @@ class Quote extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function markDraft($params = null, $opts = null)
-    {
+    public function markDraft(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/mark_draft';
         list($response, $opts) = $this->_request('post', $url, $params, $opts);
         $this->refreshFrom($response, $opts);
@@ -304,8 +358,12 @@ class Quote extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function markStale($params = null, $opts = null)
-    {
+    public function markStale(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/mark_stale';
         list($response, $opts) = $this->_request('post', $url, $params, $opts);
         $this->refreshFrom($response, $opts);
@@ -322,8 +380,13 @@ class Quote extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function pdf($readBodyChunkCallable, $params = null, $opts = null)
-    {
+    public function pdf(
+        $readBodyChunkCallable,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $opts = Util\RequestOptions::parse($opts);
         if (!isset($opts->apiBase)) {
             $opts->apiBase = Stripe::$apiUploadBase;
@@ -340,8 +403,12 @@ class Quote extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function reestimate($params = null, $opts = null)
-    {
+    public function reestimate(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/reestimate';
         list($response, $opts) = $this->_request('post', $url, $params, $opts);
         $this->refreshFrom($response, $opts);
@@ -360,8 +427,14 @@ class Quote extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function allPreviewInvoices($id, $params = null, $opts = null)
-    {
+    public static function allPreviewInvoices(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_allNestedResources($id, static::PATH_PREVIEW_INVOICES, $params, $opts);
     }
     const PATH_PREVIEW_SUBSCRIPTION_SCHEDULES = '/preview_subscription_schedules';
@@ -375,8 +448,14 @@ class Quote extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function allPreviewSubscriptionSchedules($id, $params = null, $opts = null)
-    {
+    public static function allPreviewSubscriptionSchedules(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_allNestedResources($id, static::PATH_PREVIEW_SUBSCRIPTION_SCHEDULES, $params, $opts);
     }
 }

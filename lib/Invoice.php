@@ -166,8 +166,12 @@ class Invoice extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function create($params = null, $options = null)
-    {
+    public static function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $options = null
+    ) {
+        $options = Util\RequestOptions::protect($options);
         self::_validateParams($params);
         $url = static::classUrl();
 
@@ -191,8 +195,12 @@ class Invoice extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function delete($params = null, $opts = null)
-    {
+    public function delete(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         self::_validateParams($params);
 
         $url = $this->instanceUrl();
@@ -214,8 +222,12 @@ class Invoice extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function all($params = null, $opts = null)
-    {
+    public static function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = static::classUrl();
 
         return static::_requestPage($url, Collection::class, $params, $opts);
@@ -231,8 +243,12 @@ class Invoice extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieve($id, $opts = null)
-    {
+    public static function retrieve(
+        $id,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $opts = Util\RequestOptions::parse($opts);
         $instance = new static($id, $opts);
         $instance->refresh();
@@ -260,8 +276,13 @@ class Invoice extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function update($id, $params = null, $opts = null)
-    {
+    public static function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         self::_validateParams($params);
         $url = static::resourceUrl($id);
 
@@ -283,8 +304,12 @@ class Invoice extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function addLines($params = null, $opts = null)
-    {
+    public function addLines(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/add_lines';
         list($response, $opts) = $this->_request('post', $url, $params, $opts);
         $this->refreshFrom($response, $opts);
@@ -300,8 +325,12 @@ class Invoice extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function attachPayment($params = null, $opts = null)
-    {
+    public function attachPayment(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/attach_payment';
         list($response, $opts) = $this->_request('post', $url, $params, $opts);
         $this->refreshFrom($response, $opts);
@@ -317,8 +346,12 @@ class Invoice extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function createPreview($params = null, $opts = null)
-    {
+    public static function createPreview(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = static::classUrl() . '/create_preview';
         list($response, $opts) = static::_staticRequest('post', $url, $params, $opts);
         $obj = Util\Util::convertToStripeObject($response->json, $opts);
@@ -335,8 +368,12 @@ class Invoice extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function detachPayment($params = null, $opts = null)
-    {
+    public function detachPayment(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/detach_payment';
         list($response, $opts) = $this->_request('post', $url, $params, $opts);
         $this->refreshFrom($response, $opts);
@@ -352,8 +389,12 @@ class Invoice extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function finalizeInvoice($params = null, $opts = null)
-    {
+    public function finalizeInvoice(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/finalize';
         list($response, $opts) = $this->_request('post', $url, $params, $opts);
         $this->refreshFrom($response, $opts);
@@ -369,8 +410,12 @@ class Invoice extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function markUncollectible($params = null, $opts = null)
-    {
+    public function markUncollectible(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/mark_uncollectible';
         list($response, $opts) = $this->_request('post', $url, $params, $opts);
         $this->refreshFrom($response, $opts);
@@ -386,8 +431,12 @@ class Invoice extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function pay($params = null, $opts = null)
-    {
+    public function pay(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/pay';
         list($response, $opts) = $this->_request('post', $url, $params, $opts);
         $this->refreshFrom($response, $opts);
@@ -403,8 +452,12 @@ class Invoice extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function removeLines($params = null, $opts = null)
-    {
+    public function removeLines(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/remove_lines';
         list($response, $opts) = $this->_request('post', $url, $params, $opts);
         $this->refreshFrom($response, $opts);
@@ -420,8 +473,12 @@ class Invoice extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function sendInvoice($params = null, $opts = null)
-    {
+    public function sendInvoice(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/send';
         list($response, $opts) = $this->_request('post', $url, $params, $opts);
         $this->refreshFrom($response, $opts);
@@ -437,8 +494,12 @@ class Invoice extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function updateLines($params = null, $opts = null)
-    {
+    public function updateLines(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/update_lines';
         list($response, $opts) = $this->_request('post', $url, $params, $opts);
         $this->refreshFrom($response, $opts);
@@ -454,8 +515,12 @@ class Invoice extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function voidInvoice($params = null, $opts = null)
-    {
+    public function voidInvoice(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/void';
         list($response, $opts) = $this->_request('post', $url, $params, $opts);
         $this->refreshFrom($response, $opts);
@@ -471,8 +536,12 @@ class Invoice extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function search($params = null, $opts = null)
-    {
+    public static function search(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = '/v1/invoices/search';
 
         return static::_requestPage($url, SearchResult::class, $params, $opts);
@@ -489,8 +558,14 @@ class Invoice extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function allLines($id, $params = null, $opts = null)
-    {
+    public static function allLines(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_allNestedResources($id, static::PATH_LINES, $params, $opts);
     }
 }

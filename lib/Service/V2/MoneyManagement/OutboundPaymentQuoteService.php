@@ -22,8 +22,13 @@ class OutboundPaymentQuoteService extends \Stripe\Service\AbstractService
      * @throws \Stripe\Exception\CapabilityNotEnabledException
      * @throws \Stripe\Exception\FeatureNotEnabledException
      */
-    public function create($params = null, $opts = null)
-    {
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v2/money_management/outbound_payment_quotes', $params, $opts);
     }
 
@@ -39,8 +44,14 @@ class OutboundPaymentQuoteService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v2/money_management/outbound_payment_quotes/%s', $id), $params, $opts);
     }
 }

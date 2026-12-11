@@ -21,8 +21,13 @@ class UsBankAccountService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function all($params = null, $opts = null)
-    {
+    public function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', '/v2/core/vault/us_bank_accounts', $params, $opts);
     }
 
@@ -40,8 +45,14 @@ class UsBankAccountService extends \Stripe\Service\AbstractService
      * @throws \Stripe\Exception\CannotProceedException
      * @throws \Stripe\Exception\ControlledByAlternateResourceException
      */
-    public function archive($id, $params = null, $opts = null)
-    {
+    public function archive(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/core/vault/us_bank_accounts/%s/archive', $id), $params, $opts);
     }
 
@@ -61,8 +72,14 @@ class UsBankAccountService extends \Stripe\Service\AbstractService
      * @throws \Stripe\Exception\VerificationNotInitiatedException
      * @throws \Stripe\Exception\VerificationExpiredException
      */
-    public function confirmMicrodeposits($id, $params = null, $opts = null)
-    {
+    public function confirmMicrodeposits(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/core/vault/us_bank_accounts/%s/confirm_microdeposits', $id), $params, $opts);
     }
 
@@ -79,8 +96,13 @@ class UsBankAccountService extends \Stripe\Service\AbstractService
      * @throws \Stripe\Exception\QuotaExceededException
      * @throws \Stripe\Exception\CannotProceedException
      */
-    public function create($params = null, $opts = null)
-    {
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v2/core/vault/us_bank_accounts', $params, $opts);
     }
 
@@ -95,8 +117,14 @@ class UsBankAccountService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v2/core/vault/us_bank_accounts/%s', $id), $params, $opts);
     }
 
@@ -114,8 +142,14 @@ class UsBankAccountService extends \Stripe\Service\AbstractService
      * @throws \Stripe\Exception\ControlledByAlternateResourceException
      * @throws \Stripe\Exception\CannotProceedException
      */
-    public function sendMicrodeposits($id, $params = null, $opts = null)
-    {
+    public function sendMicrodeposits(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/core/vault/us_bank_accounts/%s/send_microdeposits', $id), $params, $opts);
     }
 
@@ -130,8 +164,14 @@ class UsBankAccountService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ControlledByAlternateResourceException
      */
-    public function unarchive($id, $params = null, $opts = null)
-    {
+    public function unarchive(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/core/vault/us_bank_accounts/%s/unarchive', $id), $params, $opts);
     }
 
@@ -150,8 +190,14 @@ class UsBankAccountService extends \Stripe\Service\AbstractService
      * @throws \Stripe\Exception\QuotaExceededException
      * @throws \Stripe\Exception\CannotProceedException
      */
-    public function update($id, $params = null, $opts = null)
-    {
+    public function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/core/vault/us_bank_accounts/%s', $id), $params, $opts);
     }
 }
