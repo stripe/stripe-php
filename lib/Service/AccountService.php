@@ -22,8 +22,13 @@ class AccountService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function all($params = null, $opts = null)
-    {
+    public function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', '/v1/accounts', $params, $opts);
     }
 
@@ -40,8 +45,14 @@ class AccountService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function allCapabilities($parentId, $params = null, $opts = null)
-    {
+    public function allCapabilities(
+        $parentId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', $this->buildPath('/v1/accounts/%s/capabilities', $parentId), $params, $opts);
     }
 
@@ -56,8 +67,14 @@ class AccountService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function allExternalAccounts($parentId, $params = null, $opts = null)
-    {
+    public function allExternalAccounts(
+        $parentId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', $this->buildPath('/v1/accounts/%s/external_accounts', $parentId), $params, $opts);
     }
 
@@ -74,8 +91,14 @@ class AccountService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function allPersons($parentId, $params = null, $opts = null)
-    {
+    public function allPersons(
+        $parentId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', $this->buildPath('/v1/accounts/%s/persons', $parentId), $params, $opts);
     }
 
@@ -91,15 +114,20 @@ class AccountService extends AbstractService
      * the prefilled information during account onboarding. You can prefill any
      * information on the account.
      *
-     * @param null|array{account_token?: string, business_profile?: array{annual_revenue?: array{amount: int, currency: string, fiscal_year_end: string}, estimated_worker_count?: int, mcc?: string, minority_owned_business_designation?: string[], monthly_estimated_revenue?: array{amount: int, currency: string}, name?: string, product_description?: string, specified_commercial_transactions_act_url?: null|string, support_address?: array{city?: string, country?: string, line1?: string, line2?: string, postal_code?: string, state?: string}, support_email?: string, support_phone?: string, support_url?: null|string, url?: string}, business_type?: string, capabilities?: array{acss_debit_payments?: array{requested?: bool}, affirm_payments?: array{requested?: bool}, afterpay_clearpay_payments?: array{requested?: bool}, alma_payments?: array{requested?: bool}, amazon_pay_payments?: array{requested?: bool}, app_distribution?: array{requested?: bool}, au_becs_debit_payments?: array{requested?: bool}, automatic_indirect_tax?: array{requested?: bool}, bacs_debit_payments?: array{requested?: bool}, bancontact_payments?: array{requested?: bool}, bank_transfer_payments?: array{requested?: bool}, billie_payments?: array{requested?: bool}, bizum_payments?: array{requested?: bool}, blik_payments?: array{requested?: bool}, blik_recurring_payments?: array{requested?: bool}, boleto_payments?: array{requested?: bool}, card_issuing?: array{requested?: bool}, card_payments?: array{requested?: bool}, cartes_bancaires_payments?: array{requested?: bool}, cashapp_payments?: array{requested?: bool}, crypto_payments?: array{requested?: bool}, eps_payments?: array{requested?: bool}, fpx_payments?: array{requested?: bool}, gb_bank_transfer_payments?: array{requested?: bool}, giropay_payments?: array{requested?: bool}, gopay_payments?: array{requested?: bool}, grabpay_payments?: array{requested?: bool}, id_bank_transfer_payments?: array{requested?: bool}, id_bank_transfer_payments_bca?: array{requested?: bool}, ideal_payments?: array{requested?: bool}, india_international_payments?: array{requested?: bool}, jcb_payments?: array{requested?: bool}, jp_bank_transfer_payments?: array{requested?: bool}, kakao_pay_payments?: array{requested?: bool}, klarna_payments?: array{requested?: bool}, konbini_payments?: array{requested?: bool}, kr_card_payments?: array{requested?: bool}, legacy_payments?: array{requested?: bool}, link_payments?: array{requested?: bool}, mb_way_payments?: array{requested?: bool}, mobilepay_payments?: array{requested?: bool}, multibanco_payments?: array{requested?: bool}, mx_bank_transfer_payments?: array{requested?: bool}, naver_pay_payments?: array{requested?: bool}, nz_bank_account_becs_debit_payments?: array{requested?: bool}, oxxo_payments?: array{requested?: bool}, p24_payments?: array{requested?: bool}, pay_by_bank_payments?: array{requested?: bool}, payco_payments?: array{requested?: bool}, paynow_payments?: array{requested?: bool}, paypal_payments?: array{requested?: bool}, paypay_payments?: array{requested?: bool}, payto_payments?: array{requested?: bool}, pix_payments?: array{requested?: bool}, promptpay_payments?: array{requested?: bool}, qris_payments?: array{requested?: bool}, rechnung_payments?: array{requested?: bool}, revolut_pay_payments?: array{requested?: bool}, samsung_pay_payments?: array{requested?: bool}, satispay_payments?: array{requested?: bool}, scalapay_payments?: array{requested?: bool}, sepa_bank_transfer_payments?: array{requested?: bool}, sepa_debit_payments?: array{requested?: bool}, sequra_payments?: array{requested?: bool}, shopeepay_payments?: array{requested?: bool}, sofort_payments?: array{requested?: bool}, stripe_balance_payments?: array{requested?: bool}, sunbit_payments?: array{requested?: bool}, swish_payments?: array{requested?: bool}, tax_reporting_us_1099_k?: array{requested?: bool}, tax_reporting_us_1099_misc?: array{requested?: bool}, transfers?: array{requested?: bool}, treasury?: array{requested?: bool}, treasury_evolve?: array{requested?: bool}, treasury_fifth_third?: array{requested?: bool}, treasury_goldman_sachs?: array{requested?: bool}, twint_payments?: array{requested?: bool}, upi_payments?: array{requested?: bool}, us_bank_account_ach_payments?: array{requested?: bool}, us_bank_transfer_payments?: array{requested?: bool}, wero_payments?: array{requested?: bool}, zip_payments?: array{requested?: bool}}, company?: array{address?: array{city?: string, country?: string, line1?: string, line2?: string, postal_code?: string, state?: string}, address_kana?: array{city?: string, country?: string, line1?: string, line2?: string, postal_code?: string, state?: string, town?: string}, address_kanji?: array{city?: string, country?: string, line1?: string, line2?: string, postal_code?: string, state?: string, town?: string}, administrative_address?: array{city?: string, country?: string, line1?: string, line2?: string, postal_code?: string, state?: string}, directors_provided?: bool, directorship_declaration?: array{date?: int, ip?: string, user_agent?: string}, executives_provided?: bool, export_license_id?: string, export_purpose_code?: string, name?: string, name_kana?: string, name_kanji?: string, owners_provided?: bool, ownership_declaration?: array{date?: int, ip?: string, user_agent?: string}, ownership_exemption_reason?: null|string, phone?: string, physical_address?: array{city?: string, country?: string, line1?: string, line2?: string, postal_code?: string, state?: string}, principal_place_of_business?: array{city?: string, country?: string, line1?: string, line2?: string, postal_code?: string, state?: string}, registration_date?: null|array{day: int, month: int, year: int}, registration_number?: string, representative_declaration?: array{date?: int, ip?: string, user_agent?: string}, structure?: null|string, tax_id?: string, tax_id_registrar?: string, vat_id?: string, verification?: array{document?: array{back?: string, front?: string}}}, controller?: array{application?: array{loss_liable: bool, onboarding_owner?: bool, pricing_controls?: bool}, dashboard?: array{type?: string}, fees?: array{payer?: string}, losses?: array{payments?: string}, requirement_collection?: string, stripe_dashboard?: array{type?: string}}, country?: string, default_currency?: string, documents?: array{bank_account_ownership_verification?: array{files?: string[]}, company_license?: array{files?: string[]}, company_memorandum_of_association?: array{files?: string[]}, company_ministerial_decree?: array{files?: string[]}, company_registration_verification?: array{files?: string[]}, company_tax_id_verification?: array{files?: string[]}, proof_of_address?: array{files?: string[]}, proof_of_business_presence?: array{files?: string[]}, proof_of_ultimate_beneficial_ownership?: array{files?: string[], signer?: array{person?: string}}}, email?: string, expand?: string[], external_account?: array{object: string, account_holder_name?: string, account_holder_type?: string, account_number: string, country: string, currency?: string, routing_number?: string}|array{object: string, address_city?: string, address_country?: string, address_line1?: string, address_line2?: string, address_state?: string, address_zip?: string, currency?: string, cvc?: string, default_for_currency?: bool, exp_month: int, exp_year: int, metadata?: array<string, string>, name?: string, number: string}|array{object: string, currency?: string, token: string}|string, groups?: array{payments_pricing?: null|string}, individual?: array{address?: array{city?: string, country?: string, line1?: string, line2?: string, postal_code?: string, state?: string}, address_kana?: array{city?: string, country?: string, line1?: string, line2?: string, postal_code?: string, state?: string, town?: string}, address_kanji?: array{city?: string, country?: string, line1?: string, line2?: string, postal_code?: string, state?: string, town?: string}, dob?: null|array{day: int, month: int, year: int}, email?: string, first_name?: string, first_name_kana?: string, first_name_kanji?: string, full_name_aliases?: null|string[], gender?: string, id_number?: string, id_number_secondary?: string, last_name?: string, last_name_kana?: string, last_name_kanji?: string, maiden_name?: string, metadata?: null|array<string, string>, phone?: string, political_exposure?: string, registered_address?: array{city?: string, country?: string, line1?: string, line2?: string, postal_code?: string, state?: string}, relationship?: array{director?: bool, executive?: bool, owner?: bool, percent_ownership?: null|float, title?: string}, ssn_last_4?: string, verification?: array{additional_document?: array{back?: string, front?: string}, document?: array{back?: string, front?: string}}}, metadata?: null|array<string, string>, risk_controls?: array{charges?: array{pause_requested?: bool}, payouts?: array{pause_requested?: bool}}, settings?: array{bacs_debit_payments?: array{display_name?: string}, bank_bca_onboarding?: array{account_holder_name?: string, business_account_number?: string}, branding?: array{icon?: string, logo?: string, primary_color?: string, secondary_color?: string}, capital?: array{payout_destination?: array<string, string>, payout_destination_selector?: array<string, string[]>}, card_issuing?: array{tos_acceptance?: array{date?: int, ip?: string, user_agent?: null|string}}, card_payments?: array{decline_on?: array{avs_failure?: bool, cvc_failure?: bool}, statement_descriptor_prefix?: string, statement_descriptor_prefix_kana?: null|string, statement_descriptor_prefix_kanji?: null|string}, invoices?: array{hosted_payment_method_save?: string}, payments?: array{email_customers_on_successful_payment?: bool, statement_descriptor?: string, statement_descriptor_kana?: string, statement_descriptor_kanji?: string}, payouts?: array{debit_negative_balances?: bool, schedule?: array{delay_days?: int|string, interval?: string, monthly_anchor?: int, monthly_payout_days?: int[], weekly_anchor?: string, weekly_payout_days?: string[]}, statement_descriptor?: string}, paypay_payments?: array{additional_files?: string[], goods_type?: string, site?: array{accessible?: array{}, in_development?: array{password: string, username?: string}, restricted?: array{payment_flow_file?: string}, type?: string}}, sepa_debit_payments?: array{creditor_id?: string}, smart_disputes?: array{auto_respond?: array{preference?: string}}, tax_forms?: array{consented_to_paperless_delivery?: bool}, treasury?: array{tos_acceptance?: array{date?: int, ip?: string, user_agent?: null|string}}}, tos_acceptance?: array{date?: int, ip?: string, service_agreement?: string, user_agent?: string}, type?: string} $params
+     * @param null|array{account_token?: string, business_profile?: array{annual_revenue?: array{amount: int, currency: string, fiscal_year_end: string}, estimated_worker_count?: int, mcc?: string, minority_owned_business_designation?: string[], monthly_estimated_revenue?: array{amount: int, currency: string}, name?: string, product_description?: string, specified_commercial_transactions_act_url?: null|string, support_address?: array{city?: string, country?: string, line1?: string, line2?: string, postal_code?: string, state?: string}, support_email?: string, support_phone?: string, support_url?: null|string, url?: string}, business_type?: string, capabilities?: array{acss_debit_payments?: array{requested?: bool}, affirm_payments?: array{requested?: bool}, afterpay_clearpay_payments?: array{requested?: bool}, alma_payments?: array{requested?: bool}, amazon_pay_payments?: array{requested?: bool}, app_distribution?: array{requested?: bool}, au_becs_debit_payments?: array{requested?: bool}, automatic_indirect_tax?: array{requested?: bool}, bacs_debit_payments?: array{requested?: bool}, bancontact_payments?: array{requested?: bool}, bank_transfer_payments?: array{requested?: bool}, billie_payments?: array{requested?: bool}, bizum_payments?: array{requested?: bool}, blik_payments?: array{requested?: bool}, blik_recurring_payments?: array{requested?: bool}, boleto_payments?: array{requested?: bool}, card_issuing?: array{requested?: bool}, card_payments?: array{requested?: bool}, cartes_bancaires_payments?: array{requested?: bool}, cashapp_payments?: array{requested?: bool}, crypto_payments?: array{requested?: bool}, eps_payments?: array{requested?: bool}, fpx_payments?: array{requested?: bool}, gb_bank_transfer_payments?: array{requested?: bool}, giropay_payments?: array{requested?: bool}, gopay_payments?: array{requested?: bool}, grabpay_payments?: array{requested?: bool}, id_bank_transfer_payments?: array{requested?: bool}, id_bank_transfer_payments_bca?: array{requested?: bool}, ideal_payments?: array{requested?: bool}, india_international_payments?: array{requested?: bool}, jcb_payments?: array{requested?: bool}, jp_bank_transfer_payments?: array{requested?: bool}, kakao_pay_payments?: array{requested?: bool}, klarna_payments?: array{requested?: bool}, konbini_payments?: array{requested?: bool}, kr_card_payments?: array{requested?: bool}, legacy_payments?: array{requested?: bool}, link_payments?: array{requested?: bool}, mb_way_payments?: array{requested?: bool}, mobilepay_payments?: array{requested?: bool}, multibanco_payments?: array{requested?: bool}, mx_bank_transfer_payments?: array{requested?: bool}, naver_pay_payments?: array{requested?: bool}, nz_bank_account_becs_debit_payments?: array{requested?: bool}, oxxo_payments?: array{requested?: bool}, p24_payments?: array{requested?: bool}, pay_by_bank_payments?: array{requested?: bool}, payco_payments?: array{requested?: bool}, paynow_payments?: array{requested?: bool}, paypal_payments?: array{requested?: bool}, paypay_payments?: array{requested?: bool}, payto_payments?: array{requested?: bool}, pix_payments?: array{requested?: bool}, promptpay_payments?: array{requested?: bool}, qris_payments?: array{requested?: bool}, rechnung_payments?: array{requested?: bool}, revolut_pay_payments?: array{requested?: bool}, samsung_pay_payments?: array{requested?: bool}, satispay_payments?: array{requested?: bool}, scalapay_payments?: array{requested?: bool}, sepa_bank_transfer_payments?: array{requested?: bool}, sepa_debit_payments?: array{requested?: bool}, sequra_payments?: array{requested?: bool}, shopeepay_payments?: array{requested?: bool}, sofort_payments?: array{requested?: bool}, stripe_balance_payments?: array{requested?: bool}, sunbit_payments?: array{requested?: bool}, swish_payments?: array{requested?: bool}, tax_reporting_us_1099_k?: array{requested?: bool}, tax_reporting_us_1099_misc?: array{requested?: bool}, transfers?: array{requested?: bool}, treasury?: array{requested?: bool}, treasury_evolve?: array{requested?: bool}, treasury_fifth_third?: array{requested?: bool}, treasury_goldman_sachs?: array{requested?: bool}, twint_payments?: array{requested?: bool}, upi_payments?: array{requested?: bool}, us_bank_account_ach_payments?: array{requested?: bool}, us_bank_transfer_payments?: array{requested?: bool}, wero_payments?: array{requested?: bool}, zip_payments?: array{requested?: bool}}, company?: array{address?: array{city?: string, country?: string, line1?: string, line2?: string, postal_code?: string, state?: string}, address_kana?: array{city?: string, country?: string, line1?: string, line2?: string, postal_code?: string, state?: string, town?: string}, address_kanji?: array{city?: string, country?: string, line1?: string, line2?: string, postal_code?: string, state?: string, town?: string}, administrative_address?: array{city?: string, country?: string, line1?: string, line2?: string, postal_code?: string, state?: string}, directors_provided?: bool, directorship_declaration?: array{date?: int, ip?: string, user_agent?: string}, executives_provided?: bool, export_license_id?: string, export_purpose_code?: string, name?: string, name_kana?: string, name_kanji?: string, owners_provided?: bool, ownership_declaration?: array{date?: int, ip?: string, user_agent?: string}, ownership_exemption_reason?: null|string, phone?: string, physical_address?: array{city?: string, country?: string, line1?: string, line2?: string, postal_code?: string, state?: string}, principal_place_of_business?: array{city?: string, country?: string, line1?: string, line2?: string, postal_code?: string, state?: string}, registration_date?: null|array{day: int, month: int, year: int}, registration_number?: string, representative_declaration?: array{date?: int, ip?: string, user_agent?: string}, structure?: null|string, tax_id?: string, tax_id_registrar?: string, vat_id?: string, verification?: array{document?: array{back?: string, front?: string}}}, controller?: array{application?: array{loss_liable: bool, onboarding_owner?: bool, pricing_controls?: bool}, dashboard?: array{type?: string}, fees?: array{payer?: string}, losses?: array{payments?: string}, requirement_collection?: string, stripe_dashboard?: array{type?: string}}, country?: string, default_currency?: string, documents?: array{bank_account_ownership_verification?: array{files?: string[]}, company_license?: array{files?: string[]}, company_memorandum_of_association?: array{files?: string[]}, company_ministerial_decree?: array{files?: string[]}, company_registration_verification?: array{files?: string[]}, company_tax_id_verification?: array{files?: string[]}, proof_of_address?: array{files?: string[]}, proof_of_business_presence?: array{files?: string[]}, proof_of_registration?: array{files?: string[], signer?: array{person?: string}}, proof_of_ultimate_beneficial_ownership?: array{files?: string[], signer?: array{person?: string}}}, email?: string, expand?: string[], external_account?: array{object: string, account_holder_name?: string, account_holder_type?: string, account_number: string, country: string, currency?: string, routing_number?: string}|array{object: string, address_city?: string, address_country?: string, address_line1?: string, address_line2?: string, address_state?: string, address_zip?: string, currency?: string, cvc?: string, default_for_currency?: bool, exp_month: int, exp_year: int, metadata?: array<string, string>, name?: string, number: string}|array{object: string, currency?: string, token: string}|string, groups?: array{payments_pricing?: null|string}, individual?: array{address?: array{city?: string, country?: string, line1?: string, line2?: string, postal_code?: string, state?: string}, address_kana?: array{city?: string, country?: string, line1?: string, line2?: string, postal_code?: string, state?: string, town?: string}, address_kanji?: array{city?: string, country?: string, line1?: string, line2?: string, postal_code?: string, state?: string, town?: string}, dob?: null|array{day: int, month: int, year: int}, email?: string, first_name?: string, first_name_kana?: string, first_name_kanji?: string, full_name_aliases?: null|string[], gender?: string, id_number?: string, id_number_secondary?: string, last_name?: string, last_name_kana?: string, last_name_kanji?: string, maiden_name?: string, metadata?: null|array<string, string>, phone?: string, political_exposure?: string, registered_address?: array{city?: string, country?: string, line1?: string, line2?: string, postal_code?: string, state?: string}, relationship?: array{director?: bool, executive?: bool, owner?: bool, percent_ownership?: null|float, title?: string}, ssn_last_4?: string, verification?: array{additional_document?: array{back?: string, front?: string}, document?: array{back?: string, front?: string}}}, metadata?: null|array<string, string>, risk_controls?: array{charges?: array{pause_requested?: bool}, payouts?: array{pause_requested?: bool}}, settings?: array{bacs_debit_payments?: array{display_name?: string}, bank_bca_onboarding?: array{account_holder_name?: string, business_account_number?: string}, branding?: array{icon?: string, logo?: string, primary_color?: string, secondary_color?: string}, capital?: array{payout_destination?: array<string, string>, payout_destination_selector?: array<string, string[]>}, card_issuing?: array{tos_acceptance?: array{date?: int, ip?: string, user_agent?: null|string}}, card_payments?: array{decline_on?: array{avs_failure?: bool, cvc_failure?: bool}, statement_descriptor_prefix?: string, statement_descriptor_prefix_kana?: null|string, statement_descriptor_prefix_kanji?: null|string}, invoices?: array{hosted_payment_method_save?: string}, payments?: array{email_customers_on_successful_payment?: bool, statement_descriptor?: string, statement_descriptor_kana?: string, statement_descriptor_kanji?: string}, payouts?: array{debit_negative_balances?: bool, schedule?: array{delay_days?: int|string, interval?: string, monthly_anchor?: int, monthly_payout_days?: int[], weekly_anchor?: string, weekly_payout_days?: string[]}, statement_descriptor?: string}, paypay_payments?: array{additional_files?: string[], goods_type?: string, site?: array{accessible?: array{}, in_development?: array{password: string, username?: string}, restricted?: array{payment_flow_file?: string}, type?: string}}, sepa_debit_payments?: array{creditor_id?: string}, smart_disputes?: array{auto_respond?: array{preference?: string}}, tax_forms?: array{consented_to_paperless_delivery?: bool}, treasury?: array{tos_acceptance?: array{date?: int, ip?: string, user_agent?: null|string}}}, tos_acceptance?: array{date?: int, ip?: string, service_agreement?: string, user_agent?: string}, type?: string} $params
      * @param null|RequestOptionsArray|\Stripe\Util\RequestOptions $opts
      *
      * @return \Stripe\Account
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function create($params = null, $opts = null)
-    {
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v1/accounts', $params, $opts);
     }
 
@@ -114,8 +142,14 @@ class AccountService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function createExternalAccount($parentId, $params = null, $opts = null)
-    {
+    public function createExternalAccount(
+        $parentId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/accounts/%s/external_accounts', $parentId), $params, $opts);
     }
 
@@ -134,8 +168,14 @@ class AccountService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function createLoginLink($parentId, $params = null, $opts = null)
-    {
+    public function createLoginLink(
+        $parentId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/accounts/%s/login_links', $parentId), $params, $opts);
     }
 
@@ -150,15 +190,21 @@ class AccountService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function createPerson($parentId, $params = null, $opts = null)
-    {
+    public function createPerson(
+        $parentId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/accounts/%s/persons', $parentId), $params, $opts);
     }
 
     /**
      * With <a href="/connect">Connect</a>, you can delete accounts you manage.
      *
-     * Test-mode accounts can be deleted at any time.
+     * Sandbox accounts can be deleted at any time.
      *
      * Live-mode accounts that have access to the standard dashboard and Stripe is
      * responsible for negative account balances cannot be deleted, which includes
@@ -177,8 +223,14 @@ class AccountService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function delete($id, $params = null, $opts = null)
-    {
+    public function delete(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('delete', $this->buildPath('/v1/accounts/%s', $id), $params, $opts);
     }
 
@@ -194,8 +246,15 @@ class AccountService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function deleteExternalAccount($parentId, $id, $params = null, $opts = null)
-    {
+    public function deleteExternalAccount(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('delete', $this->buildPath('/v1/accounts/%s/external_accounts/%s', $parentId, $id), $params, $opts);
     }
 
@@ -215,8 +274,15 @@ class AccountService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function deletePerson($parentId, $id, $params = null, $opts = null)
-    {
+    public function deletePerson(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('delete', $this->buildPath('/v1/accounts/%s/persons/%s', $parentId, $id), $params, $opts);
     }
 
@@ -235,8 +301,14 @@ class AccountService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function reject($id, $params = null, $opts = null)
-    {
+    public function reject(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/accounts/%s/reject', $id), $params, $opts);
     }
 
@@ -252,8 +324,15 @@ class AccountService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieveCapability($parentId, $id, $params = null, $opts = null)
-    {
+    public function retrieveCapability(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v1/accounts/%s/capabilities/%s', $parentId, $id), $params, $opts);
     }
 
@@ -269,8 +348,15 @@ class AccountService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieveExternalAccount($parentId, $id, $params = null, $opts = null)
-    {
+    public function retrieveExternalAccount(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v1/accounts/%s/external_accounts/%s', $parentId, $id), $params, $opts);
     }
 
@@ -286,8 +372,15 @@ class AccountService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrievePerson($parentId, $id, $params = null, $opts = null)
-    {
+    public function retrievePerson(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v1/accounts/%s/persons/%s', $parentId, $id), $params, $opts);
     }
 
@@ -310,8 +403,14 @@ class AccountService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function unreject($id, $params = null, $opts = null)
-    {
+    public function unreject(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/accounts/%s/unreject', $id), $params, $opts);
     }
 
@@ -344,8 +443,14 @@ class AccountService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function update($id, $params = null, $opts = null)
-    {
+    public function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/accounts/%s', $id), $params, $opts);
     }
 
@@ -362,8 +467,15 @@ class AccountService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function updateCapability($parentId, $id, $params = null, $opts = null)
-    {
+    public function updateCapability(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/accounts/%s/capabilities/%s', $parentId, $id), $params, $opts);
     }
 
@@ -389,8 +501,15 @@ class AccountService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function updateExternalAccount($parentId, $id, $params = null, $opts = null)
-    {
+    public function updateExternalAccount(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/accounts/%s/external_accounts/%s', $parentId, $id), $params, $opts);
     }
 
@@ -406,8 +525,15 @@ class AccountService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function updatePerson($parentId, $id, $params = null, $opts = null)
-    {
+    public function updatePerson(
+        $parentId,
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/accounts/%s/persons/%s', $parentId, $id), $params, $opts);
     }
 
@@ -420,8 +546,13 @@ class AccountService extends AbstractService
      *
      * @return string
      */
-    public function serializeBatchUpdate($account, $params = null, $opts = null)
-    {
+    public function serializeBatchUpdate(
+        $account,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $itemId = (new \Stripe\Util\RandomGenerator())->uuid();
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $stripeVersion = isset($opts->headers['Stripe-Version']) ? $opts->headers['Stripe-Version'] : \Stripe\Stripe::getApiVersion();
@@ -451,8 +582,13 @@ class AccountService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id = null, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $id = null,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         if (null === $id) {
             return $this->request('get', '/v1/account', $params, $opts);
         }

@@ -21,8 +21,13 @@ class PaymentLinkService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function all($params = null, $opts = null)
-    {
+    public function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', '/v1/payment_links', $params, $opts);
     }
 
@@ -40,8 +45,14 @@ class PaymentLinkService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function allLineItems($id, $params = null, $opts = null)
-    {
+    public function allLineItems(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', $this->buildPath('/v1/payment_links/%s/line_items', $id), $params, $opts);
     }
 
@@ -55,8 +66,13 @@ class PaymentLinkService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function create($params = null, $opts = null)
-    {
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v1/payment_links', $params, $opts);
     }
 
@@ -71,8 +87,14 @@ class PaymentLinkService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v1/payment_links/%s', $id), $params, $opts);
     }
 
@@ -87,8 +109,14 @@ class PaymentLinkService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function update($id, $params = null, $opts = null)
-    {
+    public function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/payment_links/%s', $id), $params, $opts);
     }
 }

@@ -12,7 +12,7 @@ namespace Stripe\Service\SharedPayment;
 class IssuedTokenService extends \Stripe\Service\AbstractService
 {
     /**
-     * Creates a new SharedPaymentIssuedToken object.
+     * Creates a SharedPaymentIssuedToken.
      *
      * @param null|array{expand?: string[], payment_method: string, return_url?: string, seller_details: array{external_id?: string, network_business_profile?: string}, setup_future_usage?: string, shared_metadata?: array<string, string>, usage_limits: array{currency: string, expires_at?: int, max_amount: int}, use_stripe_sdk?: bool} $params
      * @param null|RequestOptionsArray|\Stripe\Util\RequestOptions $opts
@@ -21,8 +21,13 @@ class IssuedTokenService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function create($params = null, $opts = null)
-    {
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v1/shared_payment/issued_tokens', $params, $opts);
     }
 
@@ -37,8 +42,14 @@ class IssuedTokenService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v1/shared_payment/issued_tokens/%s', $id), $params, $opts);
     }
 
@@ -53,8 +64,14 @@ class IssuedTokenService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function revoke($id, $params = null, $opts = null)
-    {
+    public function revoke(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/shared_payment/issued_tokens/%s/revoke', $id), $params, $opts);
     }
 }

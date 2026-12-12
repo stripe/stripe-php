@@ -13,6 +13,7 @@ namespace Stripe\V2\MoneyManagement;
  * @property string $country Open Enum. The country where the LegalEntity associated with the FinancialAccount is based, represented as a two-letter country code.
  * @property string $created Time at which the object was created. Represented as an RFC 3339 timestamp in UTC with millisecond precision, for example <code>2022-09-18T13:22:18.123Z</code>.
  * @property null|string $display_name A descriptive name for the FinancialAccount, up to 50 characters long. This name appears in the Stripe Dashboard and embedded components.
+ * @property null|(object{received_debits?: (object{ach?: (object{enabled: bool, mandate_behavior: string, transaction_limit?: \Stripe\StripeObject}&\Stripe\StripeObject)}&\Stripe\StripeObject)}&\Stripe\StripeObject) $flow_settings Settings that control behavior for money movement flows.
  * @property bool $livemode Has the value <code>true</code> if the object exists in live mode or the value <code>false</code> if the object exists in test mode.
  * @property null|\Stripe\StripeObject $metadata Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
  * @property null|(object{type: string}&\Stripe\StripeObject) $other If the FinancialAccount's <code>type</code> is <code>other</code>, this hash identifies its actual type. Upgrade your API version to see that type in <code>type</code>.

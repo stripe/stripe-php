@@ -5,8 +5,8 @@
 namespace Stripe\V2\Data;
 
 /**
- * The <code>QueryRun</code> resource represents an execution of ad-hoc SQL against a dataset. Once
- * created, Stripe processes the query. When the query has finished running, the object
+ * The <code>QueryRun</code> resource represents an execution of ad-hoc SQL. Once created, Stripe
+ * processes the query. When the query has finished running, the object
  * provides a reference to the results. A <code>QueryRun</code> and its results are retained for 90 days
  * after the run completes. After that, Stripe deletes them and retrieving the <code>QueryRun</code>
  * returns a <code>404</code> error.
@@ -14,7 +14,6 @@ namespace Stripe\V2\Data;
  * @property string $id The unique identifier of the <code>QueryRun</code>.
  * @property string $object String representing the object's type. Objects of the same type share the same value of the object field.
  * @property string $created Time at which the <code>QueryRun</code> was created.
- * @property string $dataset The dataset that was queried.
  * @property string $format The file format of the result. Only applicable when the result is a file.
  * @property bool $livemode Whether the <code>QueryRun</code> was executed in live mode.
  * @property (object{sql?: string}&\Stripe\StripeObject) $query The query that was submitted for execution.
@@ -23,6 +22,7 @@ namespace Stripe\V2\Data;
  * @property null|(object{compression?: string}&\Stripe\StripeObject) $result_options Settings applied to the generated result file.
  * @property string $status The current status of the <code>QueryRun</code>.
  * @property null|(object{canceled_at?: string, code?: string, message?: string, query_errors: (object{message: string, type: string}&\Stripe\StripeObject)[]}&\Stripe\StripeObject) $status_details Additional details about the current state of the <code>QueryRun</code>.
+ * @property (object{canceled_at?: string, failed_at?: string, succeeded_at?: string}&\Stripe\StripeObject) $status_transitions Timestamps of when the <code>QueryRun</code> entered each terminal status.
  */
 class QueryRun extends \Stripe\ApiResource
 {
@@ -44,8 +44,6 @@ class QueryRun extends \Stripe\ApiResource
             ],
         ];
     }
-
-    const DATASET_ANALYTICAL = 'analytical';
 
     const FORMAT_CSV = 'csv';
 

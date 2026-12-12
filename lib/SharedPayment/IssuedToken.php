@@ -5,14 +5,18 @@
 namespace Stripe\SharedPayment;
 
 /**
- * A SharedPaymentIssuedToken is a limited-use reference to a PaymentMethod that can be created with a secret key. When shared with another Stripe account (Seller), it enables that account to either process a payment on Stripe against a PaymentMethod that your Stripe account owns, or to forward a usable credential created against the originalPaymentMethod to then process the payment off-Stripe.
+ * A SharedPaymentIssuedToken is a limited-use reference to a PaymentMethod that you create on your server. Sharing it with another Stripe account (the seller) lets that account process a payment on Stripe with your account's PaymentMethod, or forward a usable credential to process the payment off-Stripe.
+ *
+ * {% if $features.spt_issuer_scoped_creation_lifecycle %}
+ * With Vault for agents you can also create a token that you resolve yourself. To do this, omit <code>seller_details</code> or supply your account's own network business profile.
+ * {% /if %}
  *
  * @property string $id Unique identifier for the object.
  * @property string $object String representing the object's type. Objects of the same type share the same value.
  * @property int $created Time at which the object was created. Measured in seconds since the Unix epoch.
  * @property null|int $deactivated_at Time at which this SharedPaymentIssuedToken was deactivated.
  * @property null|string $deactivated_reason The reason why the SharedPaymentIssuedToken has been deactivated.
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property null|(object{redirect_to_url: null|(object{return_url: string, url: string}&\Stripe\StripeObject), type: string, use_stripe_sdk: null|(object{value: string}&\Stripe\StripeObject)}&\Stripe\StripeObject) $next_action If present, describes the action required to make this <code>SharedPaymentIssuedToken</code> usable for payments. Present when the token is in <code>requires_action</code> state.
  * @property string $payment_method ID of an existing PaymentMethod.
  * @property null|string $return_url If the customer does not exit their browser while authenticating, they will be redirected to this specified URL after completion.
@@ -39,7 +43,7 @@ class IssuedToken extends \Stripe\ApiResource
     const STATUS_REQUIRES_ACTION = 'requires_action';
 
     /**
-     * Creates a new SharedPaymentIssuedToken object.
+     * Creates a SharedPaymentIssuedToken.
      *
      * @param null|array{expand?: string[], payment_method: string, return_url?: string, seller_details: array{external_id?: string, network_business_profile?: string}, setup_future_usage?: string, shared_metadata?: array<string, string>, usage_limits: array{currency: string, expires_at?: int, max_amount: int}, use_stripe_sdk?: bool} $params
      * @param null|array|string $options
@@ -48,8 +52,12 @@ class IssuedToken extends \Stripe\ApiResource
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public static function create($params = null, $options = null)
-    {
+    public static function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $options = null
+    ) {
+        $options = \Stripe\Util\RequestOptions::protect($options);
         self::_validateParams($params);
         $url = static::classUrl();
 
@@ -70,8 +78,12 @@ class IssuedToken extends \Stripe\ApiResource
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public static function retrieve($id, $opts = null)
-    {
+    public static function retrieve(
+        $id,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $instance = new static($id, $opts);
         $instance->refresh();
@@ -87,8 +99,12 @@ class IssuedToken extends \Stripe\ApiResource
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function revoke($params = null, $opts = null)
-    {
+    public function revoke(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/revoke';
         list($response, $opts) = $this->_request('post', $url, $params, $opts);
         $this->refreshFrom($response, $opts);

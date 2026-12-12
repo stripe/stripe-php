@@ -12,18 +12,78 @@ namespace Stripe\Service\V2\Data;
 class QueryRunService extends \Stripe\Service\AbstractService
 {
     /**
-     * Submits a SQL query for execution against a dataset and returns a `QueryRun`
-     * object to track progress and retrieve results.
+     * Returns a list of `QueryRun` objects created through the API, most recent first.
+     * Listed `QueryRun` objects don't include `result`. Retrieve a `QueryRun` to
+     * access its result.
      *
-     * @param null|array{dataset: string, format: string, parameters?: array, query: array{sql?: string}, result_options?: array{compression?: string}} $params
+     * @param null|array{created?: array{gt?: string, gte?: string, lt?: string, lte?: string}, limit?: int, statuses?: string[]} $params
+     * @param null|RequestOptionsArray|\Stripe\Util\RequestOptions $opts
+     *
+     * @return \Stripe\V2\Collection<\Stripe\V2\Data\QueryRun>
+     *
+     * @throws \Stripe\Exception\ApiErrorException if the request fails
+     */
+    public function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->requestCollection('get', '/v2/data/query_runs', $params, $opts, [
+            'response_schema' => [
+                'kind' => 'object',
+                'fields' => [
+                    'data' => [
+                        'kind' => 'array',
+                        'element' => [
+                            'kind' => 'object',
+                            'fields' => [
+                                'result' => [
+                                    'kind' => 'object',
+                                    'fields' => [
+                                        'col_count' => [
+                                            'kind' => 'int64_string',
+                                        ],
+                                        'file' => [
+                                            'kind' => 'object',
+                                            'fields' => [
+                                                'size' => [
+                                                    'kind' => 'int64_string',
+                                                ],
+                                            ],
+                                        ],
+                                        'row_count' => [
+                                            'kind' => 'int64_string',
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ]);
+    }
+
+    /**
+     * Submits a SQL query for execution and returns a `QueryRun` object to track
+     * progress and retrieve results.
+     *
+     * @param null|array{format: string, parameters?: array, query: array{sql?: string}, result_options?: array{compression?: string}} $params
      * @param null|RequestOptionsArray|\Stripe\Util\RequestOptions $opts
      *
      * @return \Stripe\V2\Data\QueryRun
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function create($params = null, $opts = null)
-    {
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v2/data/query_runs', $params, $opts, [
             'response_schema' => [
                 'kind' => 'object',
@@ -58,8 +118,14 @@ class QueryRunService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v2/data/query_runs/%s', $id), $params, $opts, [
             'response_schema' => [
                 'kind' => 'object',

@@ -23,9 +23,38 @@ class FinancialAddressService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\FeatureNotEnabledException
      */
-    public function credit($id, $params = null, $opts = null)
-    {
+    public function credit(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/money_management/test_helpers/financial_addresses/%s/credit', $id), $params, $opts);
+    }
+
+    /**
+     * Simulate debiting a FinancialAddress in a Sandbox environment. This can be used
+     * to remove virtual funds and decrease your balance for testing.
+     *
+     * @param string $id
+     * @param null|array{amount: \Stripe\StripeObject, network: string, network_details?: array{ach?: array{originator_company_id: string}}, statement_descriptor?: string} $params
+     * @param null|RequestOptionsArray|\Stripe\Util\RequestOptions $opts
+     *
+     * @return \Stripe\V2\MoneyManagement\FinancialAddressDebitSimulation
+     *
+     * @throws \Stripe\Exception\ApiErrorException if the request fails
+     */
+    public function debit(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
+        return $this->request('post', $this->buildPath('/v2/money_management/test_helpers/financial_addresses/%s/debit', $id), $params, $opts);
     }
 
     /**
@@ -39,8 +68,14 @@ class FinancialAddressService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\FeatureNotEnabledException
      */
-    public function generateMicrodeposits($id, $params = null, $opts = null)
-    {
+    public function generateMicrodeposits(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/money_management/test_helpers/financial_addresses/%s/generate_microdeposits', $id), $params, $opts);
     }
 }
