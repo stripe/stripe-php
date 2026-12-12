@@ -16,7 +16,7 @@ namespace Stripe\ProductCatalog;
  * @property bool $active Whether the trial offer is active. Set to false to archive the trial offer.
  * @property (object{relative?: (object{iterations: int}&\Stripe\StripeObject), type: string}&\Stripe\StripeObject) $duration
  * @property (object{transition?: (object{price: string|\Stripe\Price}&\Stripe\StripeObject), type: string}&\Stripe\StripeObject) $end_behavior
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property null|string $nickname A brief description of the trial offer, hidden from customers.
  * @property string|\Stripe\Price $price The price during the trial offer.
  */
