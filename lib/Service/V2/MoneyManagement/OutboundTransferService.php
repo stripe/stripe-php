@@ -78,7 +78,7 @@ class OutboundTransferService extends \Stripe\Service\AbstractService
 
     /**
      * Retrieves the details of an existing OutboundTransfer by passing the unique
-     * OutboundTransfer ID from either the OutboundPayment create or list response.
+     * OutboundTransfer ID from either the OutboundTransfer create or list response.
      *
      * @param string $id
      * @param null|array $params

@@ -5,7 +5,11 @@
 namespace Stripe\SharedPayment;
 
 /**
- * A SharedPaymentIssuedToken is a limited-use reference to a PaymentMethod that can be created with a secret key. When shared with another Stripe account (Seller), it enables that account to either process a payment on Stripe against a PaymentMethod that your Stripe account owns, or to forward a usable credential created against the originalPaymentMethod to then process the payment off-Stripe.
+ * A SharedPaymentIssuedToken is a limited-use reference to a PaymentMethod that you create on your server. Sharing it with another Stripe account (the seller) lets that account process a payment on Stripe with your account's PaymentMethod, or forward a usable credential to process the payment off-Stripe.
+ *
+ * {% if $features.spt_issuer_scoped_creation_lifecycle %}
+ * With Vault for agents you can also create a token that you resolve yourself. To do this, omit <code>seller_details</code> or supply your account's own network business profile.
+ * {% /if %}
  *
  * @property string $id Unique identifier for the object.
  * @property string $object String representing the object's type. Objects of the same type share the same value.
@@ -40,7 +44,7 @@ class IssuedToken extends \Stripe\ApiResource
     const STATUS_REQUIRES_ACTION = 'requires_action';
 
     /**
-     * Creates a new SharedPaymentIssuedToken object.
+     * Creates a SharedPaymentIssuedToken.
      *
      * @param null|array{expand?: string[], issuing_card?: string, payment_method?: string, referral_fee_details?: array{customer?: string, customer_account?: string, referral_fee_percent: float}, return_url?: string, seller_details?: array{external_id?: string, network_business_profile?: string}, setup_future_usage?: string, shared_metadata?: array<string, string>, usage_limits: array{currency: string, expires_at?: int, max_amount: int, recurring?: array{interval: string, interval_count?: int}, recurring_interval?: string}, use_stripe_sdk?: bool} $params
      * @param null|array|string $options

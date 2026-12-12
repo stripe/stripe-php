@@ -5287,7 +5287,11 @@ final class GeneratedExamplesTest extends TestCase
         $this->stubRequest(
             'post',
             '/v2/billing/contracts',
-            ['contract_number' => 'contract_number', 'currency' => 'usd'],
+            [
+                'contract_number' => 'contract_number',
+                'currency' => 'usd',
+                'customer' => 'customer',
+            ],
             [],
             false,
             [
@@ -5308,6 +5312,7 @@ final class GeneratedExamplesTest extends TestCase
         $result = $this->v2Client->v2->billing->contracts->create([
             'contract_number' => 'contract_number',
             'currency' => 'usd',
+            'customer' => 'customer',
         ]);
         self::assertInstanceOf(V2\Billing\Contract::class, $result);
     }
@@ -5661,7 +5666,6 @@ final class GeneratedExamplesTest extends TestCase
                         'grouping_behavior' => ['type' => 'by_cadence'],
                         'id' => 'obj_123',
                         'livemode' => [],
-                        'next_billing_date' => '1970-01-15T21:07:23.454Z',
                         'status' => 'active',
                         'status_transitions' => [],
                     ],
@@ -5692,7 +5696,6 @@ final class GeneratedExamplesTest extends TestCase
                 'grouping_behavior' => ['type' => 'by_cadence'],
                 'id' => 'obj_123',
                 'livemode' => [],
-                'next_billing_date' => '1970-01-15T21:07:23.454Z',
                 'status' => 'active',
                 'status_transitions' => [],
             ],
@@ -5720,7 +5723,6 @@ final class GeneratedExamplesTest extends TestCase
                 'grouping_behavior' => ['type' => 'by_cadence'],
                 'id' => 'obj_123',
                 'livemode' => [],
-                'next_billing_date' => '1970-01-15T21:07:23.454Z',
                 'status' => 'active',
                 'status_transitions' => [],
             ],
@@ -5746,7 +5748,6 @@ final class GeneratedExamplesTest extends TestCase
                 'grouping_behavior' => ['type' => 'by_cadence'],
                 'id' => 'obj_123',
                 'livemode' => [],
-                'next_billing_date' => '1970-01-15T21:07:23.454Z',
                 'status' => 'active',
                 'status_transitions' => [],
             ],
@@ -5772,7 +5773,6 @@ final class GeneratedExamplesTest extends TestCase
                 'grouping_behavior' => ['type' => 'by_cadence'],
                 'id' => 'obj_123',
                 'livemode' => [],
-                'next_billing_date' => '1970-01-15T21:07:23.454Z',
                 'status' => 'active',
                 'status_transitions' => [],
             ],
@@ -6055,8 +6055,7 @@ final class GeneratedExamplesTest extends TestCase
                                 'pricing_plan' => 'pricing_plan',
                                 'pricing_plan_version' => 'pricing_plan_version',
                             ],
-                            'type' => 'pricing_plan_subscription_details',
-                            'v1_subscription_details' => [
+                            'subscription_details' => [
                                 'description' => 'description',
                                 'items' => [
                                     [
@@ -6067,6 +6066,7 @@ final class GeneratedExamplesTest extends TestCase
                                 ],
                                 'metadata' => ['key' => 'metadata'],
                             ],
+                            'type' => 'pricing_plan_subscription_details',
                         ],
                         'type' => 'apply',
                     ],
@@ -6238,8 +6238,7 @@ final class GeneratedExamplesTest extends TestCase
                             'pricing_plan' => 'pricing_plan',
                             'pricing_plan_version' => 'pricing_plan_version',
                         ],
-                        'type' => 'pricing_plan_subscription_details',
-                        'v1_subscription_details' => [
+                        'subscription_details' => [
                             'description' => 'description',
                             'items' => [
                                 [
@@ -6250,6 +6249,7 @@ final class GeneratedExamplesTest extends TestCase
                             ],
                             'metadata' => ['key' => 'metadata'],
                         ],
+                        'type' => 'pricing_plan_subscription_details',
                     ],
                     'type' => 'apply',
                 ],
@@ -11934,6 +11934,296 @@ final class GeneratedExamplesTest extends TestCase
         self::assertInstanceOf(V2\Data\Schema::class, $result);
     }
 
+    public function testV2ExtendExtensionGet()
+    {
+        $this->stubRequest(
+            'get',
+            '/v2/extend/extensions',
+            [],
+            [],
+            false,
+            [
+                'data' => [
+                    '0' => [
+                        'object' => 'v2.extend.extension',
+                        'created' => '1970-01-12T21:42:34.472Z',
+                        'id' => 'obj_123',
+                        'in_use' => [],
+                        'interface_id' => 'interface_id',
+                        'livemode' => [],
+                        'name' => 'name',
+                    ],
+                ],
+                'next_page_url' => null,
+                'previous_page_url' => null,
+            ],
+            200,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+        $result = $this->v2Client->v2->extend->extensions->all([]);
+        self::assertInstanceOf(V2\Collection::class, $result);
+        self::assertInstanceOf(V2\Extend\Extension::class, $result->data[0]);
+    }
+
+    public function testV2ExtendExtensionGet2()
+    {
+        $this->stubRequest(
+            'get',
+            '/v2/extend/extensions/extension_id_123',
+            [],
+            [],
+            false,
+            [
+                'object' => 'v2.extend.extension',
+                'created' => '1970-01-12T21:42:34.472Z',
+                'id' => 'obj_123',
+                'in_use' => [],
+                'interface_id' => 'interface_id',
+                'livemode' => [],
+                'name' => 'name',
+            ],
+            200,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+        $result = $this->v2Client->v2->extend->extensions->retrieve(
+            'extension_id_123',
+            []
+        );
+        self::assertInstanceOf(V2\Extend\Extension::class, $result);
+    }
+
+    public function testV2ExtendExtensionsVersionGet()
+    {
+        $this->stubRequest(
+            'get',
+            '/v2/extend/extensions/extension_id_123/versions',
+            [],
+            [],
+            false,
+            [
+                'data' => [
+                    '0' => [
+                        'object' => 'v2.extend.extension_version',
+                        'created' => '1970-01-12T21:42:34.472Z',
+                        'extension' => 'extension',
+                        'id' => 'obj_123',
+                        'in_use' => [],
+                        'livemode' => [],
+                        'parent_details' => [
+                            'id' => 'obj_123',
+                            'interface_id' => 'interface_id',
+                            'name' => 'name',
+                        ],
+                        'schemas' => [
+                            'configuration' => [
+                                'json_schema' => [
+                                    'int_key' => [],
+                                    'string_key' => 'value',
+                                    'boolean_key' => [],
+                                    'object_key' => [
+                                        'object_int_key' => [],
+                                        'object_string_key' => 'value',
+                                        'object_boolean_key' => [],
+                                    ],
+                                    'array_key' => [
+                                        '0' => [],
+                                        '1' => [],
+                                        '2' => [],
+                                    ],
+                                ],
+                                'type' => 'json_schema',
+                            ],
+                            'input' => [
+                                'json_schema' => [
+                                    'int_key' => [],
+                                    'string_key' => 'value',
+                                    'boolean_key' => [],
+                                    'object_key' => [
+                                        'object_int_key' => [],
+                                        'object_string_key' => 'value',
+                                        'object_boolean_key' => [],
+                                    ],
+                                    'array_key' => [
+                                        '0' => [],
+                                        '1' => [],
+                                        '2' => [],
+                                    ],
+                                ],
+                                'type' => 'json_schema',
+                            ],
+                            'output' => [
+                                'json_schema' => [
+                                    'int_key' => [],
+                                    'string_key' => 'value',
+                                    'boolean_key' => [],
+                                    'object_key' => [
+                                        'object_int_key' => [],
+                                        'object_string_key' => 'value',
+                                        'object_boolean_key' => [],
+                                    ],
+                                    'array_key' => [
+                                        '0' => [],
+                                        '1' => [],
+                                        '2' => [],
+                                    ],
+                                ],
+                                'type' => 'json_schema',
+                            ],
+                        ],
+                        'status' => 'archived',
+                        'version' => 'version',
+                    ],
+                ],
+                'next_page_url' => null,
+                'previous_page_url' => null,
+            ],
+            200,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+        $result = $this->v2Client->v2->extend->extensions->versions->all(
+            'extension_id_123',
+            []
+        );
+        self::assertInstanceOf(V2\Collection::class, $result);
+        self::assertInstanceOf(V2\Extend\ExtensionVersion::class, $result->data[0]);
+    }
+
+    public function testV2ExtendExtensionsVersionGet2()
+    {
+        $this->stubRequest(
+            'get',
+            '/v2/extend/extensions/extension_id_123/versions/extension_version_id_123',
+            [],
+            [],
+            false,
+            [
+                'object' => 'v2.extend.extension_version',
+                'created' => '1970-01-12T21:42:34.472Z',
+                'extension' => 'extension',
+                'id' => 'obj_123',
+                'in_use' => [],
+                'livemode' => [],
+                'parent_details' => [
+                    'id' => 'obj_123',
+                    'interface_id' => 'interface_id',
+                    'name' => 'name',
+                ],
+                'schemas' => [
+                    'configuration' => [
+                        'json_schema' => [
+                            'int_key' => [],
+                            'string_key' => 'value',
+                            'boolean_key' => [],
+                            'object_key' => [
+                                'object_int_key' => [],
+                                'object_string_key' => 'value',
+                                'object_boolean_key' => [],
+                            ],
+                            'array_key' => [
+                                '0' => [],
+                                '1' => [],
+                                '2' => [],
+                            ],
+                        ],
+                        'type' => 'json_schema',
+                    ],
+                    'input' => [
+                        'json_schema' => [
+                            'int_key' => [],
+                            'string_key' => 'value',
+                            'boolean_key' => [],
+                            'object_key' => [
+                                'object_int_key' => [],
+                                'object_string_key' => 'value',
+                                'object_boolean_key' => [],
+                            ],
+                            'array_key' => [
+                                '0' => [],
+                                '1' => [],
+                                '2' => [],
+                            ],
+                        ],
+                        'type' => 'json_schema',
+                    ],
+                    'output' => [
+                        'json_schema' => [
+                            'int_key' => [],
+                            'string_key' => 'value',
+                            'boolean_key' => [],
+                            'object_key' => [
+                                'object_int_key' => [],
+                                'object_string_key' => 'value',
+                                'object_boolean_key' => [],
+                            ],
+                            'array_key' => [
+                                '0' => [],
+                                '1' => [],
+                                '2' => [],
+                            ],
+                        ],
+                        'type' => 'json_schema',
+                    ],
+                ],
+                'status' => 'archived',
+                'version' => 'version',
+            ],
+            200,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+        $result = $this->v2Client->v2->extend->extensions->versions->retrieve(
+            'extension_id_123',
+            'extension_version_id_123',
+            []
+        );
+        self::assertInstanceOf(V2\Extend\ExtensionVersion::class, $result);
+    }
+
+    public function testV2ExtendExtensionsVersionPost()
+    {
+        $this->stubRequest(
+            'post',
+            '/v2/extend/extensions/extension_id_123/versions/extension_version_id_123/invoke',
+            [],
+            [],
+            false,
+            [
+                'object' => 'v2.extend.extension_run',
+                'account' => 'account',
+                'completed_at' => '1970-01-05T17:45:46.073Z',
+                'created' => '1970-01-12T21:42:34.472Z',
+                'extension_version' => 'extension_version',
+                'id' => 'obj_123',
+                'input' => [
+                    'int_key' => [],
+                    'string_key' => 'value',
+                    'boolean_key' => [],
+                    'object_key' => [
+                        'object_int_key' => [],
+                        'object_string_key' => 'value',
+                        'object_boolean_key' => [],
+                    ],
+                    'array_key' => [
+                        '0' => [],
+                        '1' => [],
+                        '2' => [],
+                    ],
+                ],
+                'livemode' => [],
+                'started_at' => '1970-01-19T03:34:50.959Z',
+                'status' => 'failed',
+                'status_details' => [],
+            ],
+            200,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+        $result = $this->v2Client->v2->extend->extensions->versions->invoke(
+            'extension_id_123',
+            'extension_version_id_123',
+            []
+        );
+        self::assertInstanceOf(V2\Extend\ExtensionRun::class, $result);
+    }
+
     public function testV2ExtendObjectDefinitionGet()
     {
         $this->stubRequest(
@@ -12525,8 +12815,9 @@ final class GeneratedExamplesTest extends TestCase
                 'data' => [
                     '0' => [
                         'object' => 'v2.money_management.currency_conversion',
+                        'balance_type' => 'payments',
+                        'base_rate' => 'base_rate',
                         'created' => '1970-01-12T21:42:34.472Z',
-                        'exchange_rate' => 'exchange_rate',
                         'from' => [
                             'amount' => [
                                 'currency' => 'USD',
@@ -12579,8 +12870,9 @@ final class GeneratedExamplesTest extends TestCase
             false,
             [
                 'object' => 'v2.money_management.currency_conversion',
+                'balance_type' => 'payments',
+                'base_rate' => 'base_rate',
                 'created' => '1970-01-12T21:42:34.472Z',
-                'exchange_rate' => 'exchange_rate',
                 'from' => [
                     'amount' => [
                         'currency' => 'USD',
@@ -12628,8 +12920,9 @@ final class GeneratedExamplesTest extends TestCase
             false,
             [
                 'object' => 'v2.money_management.currency_conversion',
+                'balance_type' => 'payments',
+                'base_rate' => 'base_rate',
                 'created' => '1970-01-12T21:42:34.472Z',
-                'exchange_rate' => 'exchange_rate',
                 'from' => [
                     'amount' => [
                         'currency' => 'USD',
@@ -14654,6 +14947,54 @@ final class GeneratedExamplesTest extends TestCase
         self::assertInstanceOf(V2\MoneyManagement\OutboundSetupIntent::class, $result);
     }
 
+    public function testV2MoneyManagementOutboundSetupIntentPost2()
+    {
+        $this->stubRequest(
+            'post',
+            '/v2/money_management/outbound_setup_intents/create_from_financial_connections',
+            [],
+            [],
+            false,
+            [
+                'object' => 'v2.money_management.outbound_setup_intent',
+                'created' => '1970-01-12T21:42:34.472Z',
+                'id' => 'obj_123',
+                'livemode' => [],
+                'status' => 'requires_payout_method',
+                'usage_intent' => 'payment',
+            ],
+            200,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+        $result = $this->v2Client->v2->moneyManagement->outboundSetupIntents->createFromFinancialConnections([]);
+        self::assertInstanceOf(V2\MoneyManagement\OutboundSetupIntent::class, $result);
+    }
+
+    public function testV2MoneyManagementOutboundSetupIntentPost3()
+    {
+        $this->stubRequest(
+            'post',
+            '/v2/money_management/outbound_setup_intents/create_from_token',
+            ['token' => 'token'],
+            [],
+            false,
+            [
+                'object' => 'v2.money_management.outbound_setup_intent',
+                'created' => '1970-01-12T21:42:34.472Z',
+                'id' => 'obj_123',
+                'livemode' => [],
+                'status' => 'requires_payout_method',
+                'usage_intent' => 'payment',
+            ],
+            200,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+        $result = $this->v2Client->v2->moneyManagement->outboundSetupIntents->createFromToken([
+            'token' => 'token',
+        ]);
+        self::assertInstanceOf(V2\MoneyManagement\OutboundSetupIntent::class, $result);
+    }
+
     public function testV2MoneyManagementOutboundSetupIntentGet2()
     {
         $this->stubRequest(
@@ -14680,7 +15021,7 @@ final class GeneratedExamplesTest extends TestCase
         self::assertInstanceOf(V2\MoneyManagement\OutboundSetupIntent::class, $result);
     }
 
-    public function testV2MoneyManagementOutboundSetupIntentPost2()
+    public function testV2MoneyManagementOutboundSetupIntentPost4()
     {
         $this->stubRequest(
             'post',
@@ -14706,7 +15047,7 @@ final class GeneratedExamplesTest extends TestCase
         self::assertInstanceOf(V2\MoneyManagement\OutboundSetupIntent::class, $result);
     }
 
-    public function testV2MoneyManagementOutboundSetupIntentPost3()
+    public function testV2MoneyManagementOutboundSetupIntentPost5()
     {
         $this->stubRequest(
             'post',
@@ -17134,21 +17475,20 @@ final class GeneratedExamplesTest extends TestCase
                 'data' => [
                     '0' => [
                         'object' => 'v2.payments.off_session_payment',
-                        'amount_requested' => [
+                        'amount_total' => [
                             'currency' => 'USD',
                             'value' => [],
                         ],
-                        'cadence' => 'unscheduled',
                         'created' => '1970-01-12T21:42:34.472Z',
-                        'customer' => 'customer',
+                        'currency' => 'usd',
                         'id' => 'obj_123',
                         'livemode' => [],
                         'metadata' => ['key' => 'metadata'],
                         'payment_method' => 'payment_method',
                         'payments_orchestration' => ['enabled' => []],
-                        'retry_details' => [
+                        'retries' => [
                             'attempts' => [],
-                            'retry_strategy' => 'scheduled',
+                            'enabled' => [],
                         ],
                         'status' => 'paused',
                     ],
@@ -17170,32 +17510,29 @@ final class GeneratedExamplesTest extends TestCase
             'post',
             '/v2/payments/off_session_payments',
             [
-                'amount' => [
-                    'currency' => 'USD',
-                    'value' => 96,
+                'retries' => [
+                    'enabled' => true,
+                    'retry_policy' => 'retry_policy',
                 ],
-                'cadence' => 'unscheduled',
-                'customer' => 'customer',
             ],
             [],
             false,
             [
                 'object' => 'v2.payments.off_session_payment',
-                'amount_requested' => [
+                'amount_total' => [
                     'currency' => 'USD',
                     'value' => [],
                 ],
-                'cadence' => 'unscheduled',
                 'created' => '1970-01-12T21:42:34.472Z',
-                'customer' => 'customer',
+                'currency' => 'usd',
                 'id' => 'obj_123',
                 'livemode' => [],
                 'metadata' => ['key' => 'metadata'],
                 'payment_method' => 'payment_method',
                 'payments_orchestration' => ['enabled' => []],
-                'retry_details' => [
+                'retries' => [
                     'attempts' => [],
-                    'retry_strategy' => 'scheduled',
+                    'enabled' => [],
                 ],
                 'status' => 'paused',
             ],
@@ -17203,12 +17540,10 @@ final class GeneratedExamplesTest extends TestCase
             BaseStripeClient::DEFAULT_API_BASE
         );
         $result = $this->v2Client->v2->payments->offSessionPayments->create([
-            'amount' => [
-                'currency' => 'USD',
-                'value' => 96,
+            'retries' => [
+                'enabled' => true,
+                'retry_policy' => 'retry_policy',
             ],
-            'cadence' => 'unscheduled',
-            'customer' => 'customer',
         ]);
         self::assertInstanceOf(V2\Payments\OffSessionPayment::class, $result);
     }
@@ -17223,21 +17558,20 @@ final class GeneratedExamplesTest extends TestCase
             false,
             [
                 'object' => 'v2.payments.off_session_payment',
-                'amount_requested' => [
+                'amount_total' => [
                     'currency' => 'USD',
                     'value' => [],
                 ],
-                'cadence' => 'unscheduled',
                 'created' => '1970-01-12T21:42:34.472Z',
-                'customer' => 'customer',
+                'currency' => 'usd',
                 'id' => 'obj_123',
                 'livemode' => [],
                 'metadata' => ['key' => 'metadata'],
                 'payment_method' => 'payment_method',
                 'payments_orchestration' => ['enabled' => []],
-                'retry_details' => [
+                'retries' => [
                     'attempts' => [],
-                    'retry_strategy' => 'scheduled',
+                    'enabled' => [],
                 ],
                 'status' => 'paused',
             ],
@@ -17255,27 +17589,63 @@ final class GeneratedExamplesTest extends TestCase
     {
         $this->stubRequest(
             'post',
+            '/v2/payments/off_session_payments/id_123',
+            [],
+            [],
+            false,
+            [
+                'object' => 'v2.payments.off_session_payment',
+                'amount_total' => [
+                    'currency' => 'USD',
+                    'value' => [],
+                ],
+                'created' => '1970-01-12T21:42:34.472Z',
+                'currency' => 'usd',
+                'id' => 'obj_123',
+                'livemode' => [],
+                'metadata' => ['key' => 'metadata'],
+                'payment_method' => 'payment_method',
+                'payments_orchestration' => ['enabled' => []],
+                'retries' => [
+                    'attempts' => [],
+                    'enabled' => [],
+                ],
+                'status' => 'paused',
+            ],
+            200,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+        $result = $this->v2Client->v2->payments->offSessionPayments->update(
+            'id_123',
+            []
+        );
+        self::assertInstanceOf(V2\Payments\OffSessionPayment::class, $result);
+    }
+
+    public function testV2PaymentsOffSessionPaymentPost3()
+    {
+        $this->stubRequest(
+            'post',
             '/v2/payments/off_session_payments/id_123/cancel',
             [],
             [],
             false,
             [
                 'object' => 'v2.payments.off_session_payment',
-                'amount_requested' => [
+                'amount_total' => [
                     'currency' => 'USD',
                     'value' => [],
                 ],
-                'cadence' => 'unscheduled',
                 'created' => '1970-01-12T21:42:34.472Z',
-                'customer' => 'customer',
+                'currency' => 'usd',
                 'id' => 'obj_123',
                 'livemode' => [],
                 'metadata' => ['key' => 'metadata'],
                 'payment_method' => 'payment_method',
                 'payments_orchestration' => ['enabled' => []],
-                'retry_details' => [
+                'retries' => [
                     'attempts' => [],
-                    'retry_strategy' => 'scheduled',
+                    'enabled' => [],
                 ],
                 'status' => 'paused',
             ],
@@ -17289,7 +17659,7 @@ final class GeneratedExamplesTest extends TestCase
         self::assertInstanceOf(V2\Payments\OffSessionPayment::class, $result);
     }
 
-    public function testV2PaymentsOffSessionPaymentPost3()
+    public function testV2PaymentsOffSessionPaymentPost4()
     {
         $this->stubRequest(
             'post',
@@ -17299,21 +17669,20 @@ final class GeneratedExamplesTest extends TestCase
             false,
             [
                 'object' => 'v2.payments.off_session_payment',
-                'amount_requested' => [
+                'amount_total' => [
                     'currency' => 'USD',
                     'value' => [],
                 ],
-                'cadence' => 'unscheduled',
                 'created' => '1970-01-12T21:42:34.472Z',
-                'customer' => 'customer',
+                'currency' => 'usd',
                 'id' => 'obj_123',
                 'livemode' => [],
                 'metadata' => ['key' => 'metadata'],
                 'payment_method' => 'payment_method',
                 'payments_orchestration' => ['enabled' => []],
-                'retry_details' => [
+                'retries' => [
                     'attempts' => [],
-                    'retry_strategy' => 'scheduled',
+                    'enabled' => [],
                 ],
                 'status' => 'paused',
             ],
@@ -17327,7 +17696,7 @@ final class GeneratedExamplesTest extends TestCase
         self::assertInstanceOf(V2\Payments\OffSessionPayment::class, $result);
     }
 
-    public function testV2PaymentsOffSessionPaymentPost4()
+    public function testV2PaymentsOffSessionPaymentPost5()
     {
         $this->stubRequest(
             'post',
@@ -17337,21 +17706,20 @@ final class GeneratedExamplesTest extends TestCase
             false,
             [
                 'object' => 'v2.payments.off_session_payment',
-                'amount_requested' => [
+                'amount_total' => [
                     'currency' => 'USD',
                     'value' => [],
                 ],
-                'cadence' => 'unscheduled',
                 'created' => '1970-01-12T21:42:34.472Z',
-                'customer' => 'customer',
+                'currency' => 'usd',
                 'id' => 'obj_123',
                 'livemode' => [],
                 'metadata' => ['key' => 'metadata'],
                 'payment_method' => 'payment_method',
                 'payments_orchestration' => ['enabled' => []],
-                'retry_details' => [
+                'retries' => [
                     'attempts' => [],
-                    'retry_strategy' => 'scheduled',
+                    'enabled' => [],
                 ],
                 'status' => 'paused',
             ],
@@ -18894,7 +19262,13 @@ final class GeneratedExamplesTest extends TestCase
         $this->stubRequest(
             'get',
             '/v2/signals/account_signals',
-            ['type' => ['account_takeover']],
+            [
+                'account_details' => [
+                    'account' => 'account',
+                    'customer' => 'customer',
+                ],
+                'type' => ['account_takeover'],
+            ],
             [],
             false,
             [
@@ -18914,6 +19288,10 @@ final class GeneratedExamplesTest extends TestCase
             BaseStripeClient::DEFAULT_API_BASE
         );
         $result = $this->v2Client->v2->signals->accountSignals->all([
+            'account_details' => [
+                'account' => 'account',
+                'customer' => 'customer',
+            ],
             'type' => ['account_takeover'],
         ]);
         self::assertInstanceOf(V2\Collection::class, $result);
@@ -19670,7 +20048,11 @@ final class GeneratedExamplesTest extends TestCase
         $this->stubRequest(
             'post',
             '/v2/billing/contracts',
-            ['contract_number' => 'contract_number', 'currency' => 'usd'],
+            [
+                'contract_number' => 'contract_number',
+                'currency' => 'usd',
+                'customer' => 'customer',
+            ],
             [],
             false,
             [
@@ -19687,6 +20069,7 @@ final class GeneratedExamplesTest extends TestCase
             $this->v2Client->v2->billing->contracts->create([
                 'contract_number' => 'contract_number',
                 'currency' => 'usd',
+                'customer' => 'customer',
             ]);
         } catch (Exception\AlreadyExistsException $e) {
         }
@@ -19721,7 +20104,7 @@ final class GeneratedExamplesTest extends TestCase
     public function testCannotProceedError()
     {
         $this->stubRequest(
-            'post',
+            'delete',
             '/v2/billing/contracts/id_123',
             [],
             [],
@@ -19737,7 +20120,7 @@ final class GeneratedExamplesTest extends TestCase
         );
 
         try {
-            $this->v2Client->v2->billing->contracts->update('id_123', []);
+            $this->v2Client->v2->billing->contracts->delete('id_123', []);
         } catch (Exception\CannotProceedException $e) {
         }
     }
@@ -19814,8 +20197,8 @@ final class GeneratedExamplesTest extends TestCase
     {
         $this->stubRequest(
             'post',
-            '/v2/money_management/currency_conversions',
-            ['from' => [], 'to' => []],
+            '/v2/money_management/financial_accounts',
+            ['type' => 'credit'],
             [],
             false,
             [
@@ -19829,9 +20212,8 @@ final class GeneratedExamplesTest extends TestCase
         );
 
         try {
-            $this->v2Client->v2->moneyManagement->currencyConversions->create([
-                'from' => [],
-                'to' => [],
+            $this->v2Client->v2->moneyManagement->financialAccounts->create([
+                'type' => 'credit',
             ]);
         } catch (Exception\FeatureNotEnabledException $e) {
         }
@@ -20220,13 +20602,8 @@ final class GeneratedExamplesTest extends TestCase
     {
         $this->stubRequest(
             'post',
-            '/v2/money_management/financial_accounts/id_123/wallet_export/export_credentials',
-            [
-                'encryption' => [
-                    'recipient_public_key' => 'recipient_public_key',
-                    'type' => 'hpke',
-                ],
-            ],
+            '/v2/core/vault/network_tokens',
+            ['type' => 'card'],
             [],
             false,
             [
@@ -20240,15 +20617,9 @@ final class GeneratedExamplesTest extends TestCase
         );
 
         try {
-            $this->v2Client->v2->moneyManagement->financialAccounts->walletExport->exportCredentials(
-                'id_123',
-                [
-                    'encryption' => [
-                        'recipient_public_key' => 'recipient_public_key',
-                        'type' => 'hpke',
-                    ],
-                ]
-            );
+            $this->v2Client->v2->core->vault->networkTokens->create([
+                'type' => 'card',
+            ]);
         } catch (Exception\ServiceUnavailableException $e) {
         }
     }

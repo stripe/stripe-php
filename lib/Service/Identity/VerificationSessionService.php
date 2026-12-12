@@ -94,9 +94,9 @@ class VerificationSessionService extends \Stripe\Service\AbstractService
      * including VerificationReports, Events, request logs, etc.
      *
      * A VerificationSession object can be redacted when it is in
-     * <code>requires_input</code> or <code>verified</code> <a
+     * <code>requires_input</code>, <code>verified</code> or <code>canceled</code> <a
      * href="/docs/identity/how-sessions-work">status</a>. Redacting a
-     * VerificationSession in <code>requires_action</code> state will automatically
+     * VerificationSession in <code>requires_input</code> state will automatically
      * cancel it.
      *
      * The redaction process may take up to four days. When the redaction process is in

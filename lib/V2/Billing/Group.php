@@ -18,7 +18,7 @@ namespace Stripe\V2\Billing;
  * @property bool $livemode Whether the billing group exists in live mode.
  * @property null|string $lookup_key An internal key you can use to find a particular billing group. Maximum length of 200 characters.
  * @property null|\Stripe\StripeObject $metadata Set of key-value pairs that you can attach to an object for storing additional structured information.
- * @property string $next_billing_date The date when the billing group will next create a consolidated invoice.
+ * @property null|string $next_billing_date The date when the billing group will next create a consolidated invoice.
  * @property string $status The current status of the billing group.
  * @property (object{activated_at?: string, canceled_at?: string}&\Stripe\StripeObject) $status_transitions Timestamps for the billing group's status transitions.
  * @property null|string $test_clock The ID of the TestClock object associated with the billing group.

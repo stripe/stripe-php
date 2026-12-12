@@ -84,7 +84,7 @@ class Location extends \Stripe\ApiResource
     /**
      * Returns a list of <code>Location</code> objects.
      *
-     * @param null|array{ending_before?: string, expand?: string[], limit?: int, starting_after?: string} $params
+     * @param null|array{device_deploy_group?: string, ending_before?: string, expand?: string[], limit?: int, starting_after?: string} $params
      * @param null|array|string $opts
      *
      * @return \Stripe\Collection<Location> of ApiResources

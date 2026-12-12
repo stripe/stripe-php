@@ -5,6 +5,8 @@
 namespace Stripe;
 
 /**
+ * A line item of a given PaymentIntent.
+ *
  * @property string $id Unique identifier for the object.
  * @property string $object String representing the object's type. Objects of the same type share the same value.
  * @property null|int $discount_amount <p>The discount applied on this line item represented in the <a href="https://docs.stripe.com/currencies#zero-decimal">smallest currency unit</a>. An integer greater than 0.</p><p>This field is mutually exclusive with the <code>amount_details[discount_amount]</code> field.</p>

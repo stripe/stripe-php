@@ -311,9 +311,14 @@ class Event extends ApiResource
     const TAX_RATE_CREATED = 'tax_rate.created';
     const TAX_RATE_UPDATED = 'tax_rate.updated';
     const TAX_SETTINGS_UPDATED = 'tax.settings.updated';
+    const TERMINAL_DEVICE_ASSET_VERSION_APP_REVIEW_APPROVED = 'terminal.device_asset_version.app_review_approved';
+    const TERMINAL_DEVICE_ASSET_VERSION_APP_REVIEW_REJECTED = 'terminal.device_asset_version.app_review_rejected';
     const TERMINAL_READER_ACTION_FAILED = 'terminal.reader.action_failed';
     const TERMINAL_READER_ACTION_SUCCEEDED = 'terminal.reader.action_succeeded';
     const TERMINAL_READER_ACTION_UPDATED = 'terminal.reader.action_updated';
+    const TERMINAL_READER_DEPLOYMENT_DEFERRED = 'terminal.reader.deployment_deferred';
+    const TERMINAL_READER_DEPLOYMENT_FAILED = 'terminal.reader.deployment_failed';
+    const TERMINAL_READER_DEPLOYMENT_SUCCEEDED = 'terminal.reader.deployment_succeeded';
     const TEST_HELPERS_TEST_CLOCK_ADVANCING = 'test_helpers.test_clock.advancing';
     const TEST_HELPERS_TEST_CLOCK_CREATED = 'test_helpers.test_clock.created';
     const TEST_HELPERS_TEST_CLOCK_DELETED = 'test_helpers.test_clock.deleted';
