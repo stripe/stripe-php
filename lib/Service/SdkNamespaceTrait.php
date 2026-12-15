@@ -21,14 +21,4 @@ trait SdkNamespaceTrait
     {
         $this->sdkNamespace = $sdkNamespace;
     }
-
-    /**
-     * @internal
-     *
-     * @return null|string
-     */
-    public function getSdkNamespace()
-    {
-        return $this->sdkNamespace;
-    }
 }

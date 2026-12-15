@@ -18,19 +18,7 @@ class Collection extends \Stripe\StripeObject implements \Countable, \IteratorAg
     const OBJECT_NAME = 'list';
 
     use \Stripe\ApiOperations\Request;
-
-    /** @var string[] */
-    protected $sdkUsage = [];
-
-    /**
-     * @internal usage labels to send with requests for further pages
-     *
-     * @param string[] $sdkUsage
-     */
-    public function setSdkUsage($sdkUsage)
-    {
-        $this->sdkUsage = $sdkUsage;
-    }
+    use \Stripe\ApiOperations\SdkUsage;
 
     /**
      * @return string the base URL for the given class

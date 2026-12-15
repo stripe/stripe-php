@@ -19,6 +19,7 @@ class SearchResult extends \Stripe\StripeObject implements \Countable, \Iterator
     const OBJECT_NAME = 'v2.search_result';
 
     use \Stripe\ApiOperations\Request;
+    use \Stripe\ApiOperations\SdkUsage;
 
     /**
      * @return string the base URL for the given class
@@ -29,19 +30,6 @@ class SearchResult extends \Stripe\StripeObject implements \Countable, \Iterator
     }
 
     private $filters = [];
-
-    /** @var string[] */
-    protected $sdkUsage = [];
-
-    /**
-     * @internal usage labels to send with requests for further pages
-     *
-     * @param string[] $sdkUsage
-     */
-    public function setSdkUsage($sdkUsage)
-    {
-        $this->sdkUsage = $sdkUsage;
-    }
 
     public function setFilters($filters)
     {

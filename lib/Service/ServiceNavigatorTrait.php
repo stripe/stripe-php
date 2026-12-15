@@ -33,7 +33,7 @@ trait ServiceNavigatorTrait
             return $this->sdkNamespace;
         }
         if ('v1' === $name) {
-            return 'explicit_v1';
+            return 'v1';
         }
         if ('v2' === $name) {
             return 'v2';

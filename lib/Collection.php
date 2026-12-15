@@ -19,22 +19,10 @@ class Collection extends StripeObject implements \Countable, \IteratorAggregate
     const OBJECT_NAME = 'list';
 
     use ApiOperations\Request;
+    use ApiOperations\SdkUsage;
 
     /** @var array */
     protected $filters = [];
-
-    /** @var string[] */
-    protected $sdkUsage = [];
-
-    /**
-     * @internal usage labels to send with requests for further pages
-     *
-     * @param string[] $sdkUsage
-     */
-    public function setSdkUsage($sdkUsage)
-    {
-        $this->sdkUsage = $sdkUsage;
-    }
 
     /**
      * @return string the base URL for the given class

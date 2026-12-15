@@ -166,7 +166,7 @@ final class StripeTelemetryTest extends TestCase
         self::assertArrayHasKey('X-Stripe-Client-Telemetry', $requestheaders);
         $data = \json_decode($requestheaders['X-Stripe-Client-Telemetry'], true);
         self::assertSame('req_123', $data['last_request_metrics']['request_id']);
-        self::assertSame(['stripe_client', 'sdk_namespace:explicit_v1'], $data['last_request_metrics']['usage']);
+        self::assertSame(['stripe_client', 'sdk_namespace:v1'], $data['last_request_metrics']['usage']);
         self::assertNotNull($data['last_request_metrics']['request_duration_ms']);
 
         ApiRequestor::setHttpClient(null);
@@ -398,7 +398,7 @@ final class StripeTelemetryTest extends TestCase
         }
 
         self::assertSame(['stripe_client', 'sdk_namespace:root'], $usage['req_1']);
-        self::assertSame(['stripe_client', 'sdk_namespace:explicit_v1'], $usage['req_2']);
+        self::assertSame(['stripe_client', 'sdk_namespace:v1'], $usage['req_2']);
         self::assertSame(['stripe_client', 'sdk_namespace:root'], $usage['req_3']);
         self::assertSame([], $usage['req_4']);
         self::assertSame(['raw_request', 'sdk_namespace:not_applicable'], $usage['req_5']);
@@ -412,7 +412,7 @@ final class StripeTelemetryTest extends TestCase
         self::assertSame($stripe->v1->customers, $stripe->v1->customers);
         self::assertNotSame($stripe->customers, $stripe->v1->customers);
         self::assertSame('root', $stripe->customers->getSdkNamespace());
-        self::assertSame('explicit_v1', $stripe->v1->customers->getSdkNamespace());
+        self::assertSame('v1', $stripe->v1->customers->getSdkNamespace());
         self::assertSame('v2', $stripe->v2->core->accounts->getSdkNamespace());
         self::assertSame('not_applicable', $stripe->oauth->getSdkNamespace());
     }
@@ -434,7 +434,7 @@ final class StripeTelemetryTest extends TestCase
 
         foreach ([1, 2] as $i) {
             self::assertSame(
-                ['stripe_client', 'sdk_namespace:explicit_v1'],
+                ['stripe_client', 'sdk_namespace:v1'],
                 $this->telemetryFromRequest($client, $i)['usage']
             );
         }
