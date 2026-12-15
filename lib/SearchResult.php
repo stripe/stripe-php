@@ -106,6 +106,7 @@ class SearchResult extends StripeObject implements \Countable, \IteratorAggregat
             );
         }
         $obj->setFilters($params);
+        $obj->setSdkUsage($this->sdkUsage);
 
         return $obj;
     }

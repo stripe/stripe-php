@@ -436,6 +436,30 @@ final class StripeTelemetryTest extends TestCase
         }
     }
 
+    public function testPaginationKeepsNamespaceBeyondSecondPage()
+    {
+        $page = static function ($id, $hasMore) {
+            return '{"object":"list","data":[{"id":"' . $id . '","object":"customer"}],"has_more":' . $hasMore . ',"url":"/v1/customers"}';
+        };
+        $client = $this->useFakeClient([
+            [$page('cus_1', 'true'), 200, ['request-id' => 'req_1']],
+            [$page('cus_2', 'true'), 200, ['request-id' => 'req_2']],
+            [$page('cus_3', 'false'), 200, ['request-id' => 'req_3']],
+            [self::FAKE_VALID_RESPONSE, 200, ['request-id' => 'req_4']],
+        ]);
+        $stripe = new StripeClient('sk_test_123');
+
+        \iterator_to_array($stripe->v1->customers->all()->autoPagingIterator(), false);
+        Charge::all();
+
+        foreach ([1, 2, 3] as $i) {
+            self::assertSame(
+                ['stripe_client', 'sdk_namespace:v1'],
+                $this->telemetryFromRequest($client, $i)['usage']
+            );
+        }
+    }
+
     public function testTelemetryReportsStreamingOutcome()
     {
         $client = $this->useFakeClient([

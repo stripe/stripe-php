@@ -94,6 +94,7 @@ class Collection extends StripeObject implements \Countable, \IteratorAggregate
             );
         }
         $obj->setFilters($params);
+        $obj->setSdkUsage($this->sdkUsage);
 
         return $obj;
     }
