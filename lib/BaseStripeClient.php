@@ -43,6 +43,9 @@ class BaseStripeClient implements StripeClientInterface, StripeStreamingClientIn
     /** @var RequestOptions */
     private $defaultOpts;
 
+    /** @var null|string */
+    private $sdkNamespace;
+
     /**
      * Initializes a new instance of the {@link BaseStripeClient} class.
      *
@@ -301,6 +304,29 @@ class BaseStripeClient implements StripeClientInterface, StripeStreamingClientIn
     }
 
     /**
+     * Returns a copy of this client that tags its requests with the given
+     * namespace (root, v1 or v2).
+     *
+     * @internal
+     *
+     * @param string $sdkNamespace
+     *
+     * @return static
+     */
+    public function withSdkNamespace($sdkNamespace)
+    {
+        $scoped = clone $this;
+        $scoped->sdkNamespace = $sdkNamespace;
+
+        return $scoped;
+    }
+
+    private function clientUsage()
+    {
+        return ['stripe_client', 'sdk_namespace:' . ($this->sdkNamespace ?: 'unknown')];
+    }
+
+    /**
      * Sends a request to Stripe's API.
      *
      * @param 'delete'|'get'|'post' $method the HTTP method
@@ -328,7 +354,7 @@ class BaseStripeClient implements StripeClientInterface, StripeStreamingClientIn
         $baseUrl = $opts->apiBase ?: $this->getApiBase();
         $opts->apiBase = $baseUrl;
         $requestor = new ApiRequestor($this->apiKeyForRequest($opts), $baseUrl, $this->getAppInfo());
-        list($response, $opts->apiKey) = $requestor->request($method, $path, $params, $opts->headers, $apiMode, ['stripe_client'], $opts->maxNetworkRetries);
+        list($response, $opts->apiKey) = $requestor->request($method, $path, $params, $opts->headers, $apiMode, $this->clientUsage(), $opts->maxNetworkRetries);
         $opts->discardNonPersistentHeaders();
         $obj = Util::convertToStripeObject($response->json, $opts, $apiMode, Util::isV2DeleteRequest($method, $apiMode));
         if (\is_array($obj)) {
@@ -422,7 +448,7 @@ class BaseStripeClient implements StripeClientInterface, StripeStreamingClientIn
         $baseUrl = $opts->apiBase ?: $this->getApiBase();
         $requestor = new ApiRequestor($this->apiKeyForRequest($opts), $baseUrl, $this->getAppInfo());
         $apiMode = Util::getApiMode($path);
-        list($response, $opts->apiKey) = $requestor->requestStream($method, $path, $readBodyChunkCallable, $params, $opts->headers, $apiMode, ['stripe_client'], $opts->maxNetworkRetries);
+        list($response, $opts->apiKey) = $requestor->requestStream($method, $path, $readBodyChunkCallable, $params, $opts->headers, $apiMode, $this->clientUsage(), $opts->maxNetworkRetries);
     }
 
     /**
@@ -463,6 +489,8 @@ class BaseStripeClient implements StripeClientInterface, StripeStreamingClientIn
                 throw new Exception\UnexpectedValueException($msg);
             }
         }
+
+        $obj->setSdkUsage($this->clientUsage());
 
         return $obj;
     }
@@ -514,6 +542,7 @@ class BaseStripeClient implements StripeClientInterface, StripeStreamingClientIn
             }
             $obj->setFilters($filters);
         }
+        $obj->setSdkUsage($this->clientUsage());
 
         return $obj;
     }

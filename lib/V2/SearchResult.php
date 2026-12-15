@@ -30,6 +30,19 @@ class SearchResult extends \Stripe\StripeObject implements \Countable, \Iterator
 
     private $filters = [];
 
+    /** @var string[] */
+    protected $sdkUsage = [];
+
+    /**
+     * @internal usage labels to send with requests for further pages
+     *
+     * @param string[] $sdkUsage
+     */
+    public function setSdkUsage($sdkUsage)
+    {
+        $this->sdkUsage = $sdkUsage;
+    }
+
     public function setFilters($filters)
     {
         $this->filters = $filters;
@@ -67,7 +80,7 @@ class SearchResult extends \Stripe\StripeObject implements \Countable, \Iterator
                 $next_page_url,
                 $params,
                 null,
-                [],
+                $this->sdkUsage,
                 'v2'
             );
             $obj = \Stripe\Util\Util::convertToStripeObject($response, $opts, 'v2');

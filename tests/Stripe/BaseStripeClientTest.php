@@ -507,7 +507,7 @@ final class BaseStripeClientTest extends TestCase
         ]);
         $client->rawRequest('post', '/v1/xyz', [], []);
         // Can't use ->getStaticPropertyValue because this has a bug until PHP 7.4.9: https://bugs.php.net/bug.php?id=69804
-        self::assertSame(['raw_request'], $this->apiRequestorReflector->getStaticProperties()['requestTelemetry']->usage);
+        self::assertSame(['raw_request', 'sdk_namespace:not_applicable'], $this->apiRequestorReflector->getStaticProperties()['requestTelemetry']->usage);
     }
 
     public function testJsonRawRequestPost()

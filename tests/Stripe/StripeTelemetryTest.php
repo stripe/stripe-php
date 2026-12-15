@@ -166,7 +166,7 @@ final class StripeTelemetryTest extends TestCase
         self::assertArrayHasKey('X-Stripe-Client-Telemetry', $requestheaders);
         $data = \json_decode($requestheaders['X-Stripe-Client-Telemetry'], true);
         self::assertSame('req_123', $data['last_request_metrics']['request_id']);
-        self::assertSame(['stripe_client'], $data['last_request_metrics']['usage']);
+        self::assertSame(['stripe_client', 'sdk_namespace:explicit_v1'], $data['last_request_metrics']['usage']);
         self::assertNotNull($data['last_request_metrics']['request_duration_ms']);
 
         ApiRequestor::setHttpClient(null);
@@ -213,7 +213,7 @@ final class StripeTelemetryTest extends TestCase
         self::assertArrayHasKey('X-Stripe-Client-Telemetry', $requestheaders);
         $data = \json_decode($requestheaders['X-Stripe-Client-Telemetry'], true);
         self::assertSame('req_123', $data['last_request_metrics']['request_id']);
-        self::assertSame(['stripe_client'], $data['last_request_metrics']['usage']);
+        self::assertSame(['stripe_client', 'sdk_namespace:root'], $data['last_request_metrics']['usage']);
         self::assertNotNull($data['last_request_metrics']['request_duration_ms']);
 
         ApiRequestor::setHttpClient(null);
@@ -232,7 +232,7 @@ final class StripeTelemetryTest extends TestCase
 
         $metrics = $this->telemetryFromRequest($client, 1);
         self::assertSame(
-            ['request_id', 'http_status', 'request_start_ms', 'retry_count', 'request_duration_ms', 'request_metric_id'],
+            ['request_id', 'http_status', 'request_start_ms', 'retry_count', 'request_duration_ms', 'request_metric_id', 'usage'],
             \array_keys($metrics)
         );
         self::assertSame('req_123', $metrics['request_id']);
@@ -372,6 +372,72 @@ final class StripeTelemetryTest extends TestCase
         Charge::all();
 
         self::assertArrayNotHasKey('X-Stripe-Client-Telemetry', $client->headers[1]);
+    }
+
+    public function testAdoptionLabelsSeparateAccessorsAndEntrypoints()
+    {
+        $responses = [];
+        foreach ([1, 2, 3, 4, 5, 6] as $n) {
+            $responses[] = [self::FAKE_VALID_RESPONSE, 200, ['request-id' => "req_{$n}"]];
+        }
+        $client = $this->useFakeClient($responses);
+        $stripe = new StripeClient('sk_test_123');
+        $savedRoot = $stripe->customers;
+
+        $stripe->customers->all();
+        $stripe->v1->customers->all();
+        $savedRoot->all();
+        Charge::all();
+        $stripe->rawRequest('get', '/v1/custom');
+        Charge::all();
+
+        $usage = [];
+        for ($i = 1; $i <= 5; ++$i) {
+            $metrics = $this->telemetryFromRequest($client, $i);
+            $usage[$metrics['request_id']] = $metrics['usage'];
+        }
+
+        self::assertSame(['stripe_client', 'sdk_namespace:root'], $usage['req_1']);
+        self::assertSame(['stripe_client', 'sdk_namespace:explicit_v1'], $usage['req_2']);
+        self::assertSame(['stripe_client', 'sdk_namespace:root'], $usage['req_3']);
+        self::assertSame([], $usage['req_4']);
+        self::assertSame(['raw_request', 'sdk_namespace:not_applicable'], $usage['req_5']);
+    }
+
+    public function testAccessorViewsAreStableAndDistinct()
+    {
+        $stripe = new StripeClient('sk_test_123');
+
+        self::assertSame($stripe->customers, $stripe->customers);
+        self::assertSame($stripe->v1->customers, $stripe->v1->customers);
+        self::assertNotSame($stripe->customers, $stripe->v1->customers);
+        self::assertSame('root', $stripe->customers->getSdkNamespace());
+        self::assertSame('explicit_v1', $stripe->v1->customers->getSdkNamespace());
+        self::assertSame('v2', $stripe->v2->core->accounts->getSdkNamespace());
+        self::assertSame('not_applicable', $stripe->oauth->getSdkNamespace());
+    }
+
+    public function testPaginationInheritsOriginatingClassification()
+    {
+        $page = static function ($id, $hasMore) {
+            return '{"object":"list","data":[{"id":"' . $id . '","object":"customer"}],"has_more":' . $hasMore . ',"url":"/v1/customers"}';
+        };
+        $client = $this->useFakeClient([
+            [$page('cus_1', 'true'), 200, ['request-id' => 'req_1']],
+            [$page('cus_2', 'false'), 200, ['request-id' => 'req_2']],
+            [self::FAKE_VALID_RESPONSE, 200, ['request-id' => 'req_3']],
+        ]);
+        $stripe = new StripeClient('sk_test_123');
+
+        \iterator_to_array($stripe->v1->customers->all()->autoPagingIterator(), false);
+        Charge::all();
+
+        foreach ([1, 2] as $i) {
+            self::assertSame(
+                ['stripe_client', 'sdk_namespace:explicit_v1'],
+                $this->telemetryFromRequest($client, $i)['usage']
+            );
+        }
     }
 
     public function testTelemetryReportsStreamingOutcome()

@@ -19,6 +19,19 @@ class Collection extends \Stripe\StripeObject implements \Countable, \IteratorAg
 
     use \Stripe\ApiOperations\Request;
 
+    /** @var string[] */
+    protected $sdkUsage = [];
+
+    /**
+     * @internal usage labels to send with requests for further pages
+     *
+     * @param string[] $sdkUsage
+     */
+    public function setSdkUsage($sdkUsage)
+    {
+        $this->sdkUsage = $sdkUsage;
+    }
+
     /**
      * @return string the base URL for the given class
      */
@@ -98,7 +111,7 @@ class Collection extends \Stripe\StripeObject implements \Countable, \IteratorAg
                 $next_page_url,
                 null,
                 null,
-                [],
+                $this->sdkUsage,
                 'v2'
             );
             $obj = \Stripe\Util\Util::convertToStripeObject($response, $opts, 'v2');
