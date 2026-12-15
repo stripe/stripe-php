@@ -86,7 +86,7 @@ class Collection extends StripeObject implements \Countable, \IteratorAggregate
         self::_validateParams($params);
         list($url, $params) = $this->extractPathAndUpdateParams($params);
 
-        list($response, $opts) = $this->_request('get', $url, $params, $opts);
+        list($response, $opts) = $this->_request('get', $url, $params, $opts, $this->sdkUsage);
         $obj = Util\Util::convertToStripeObject($response, $opts);
         if (!$obj instanceof Collection) {
             throw new Exception\UnexpectedValueException(

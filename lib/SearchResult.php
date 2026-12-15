@@ -98,7 +98,7 @@ class SearchResult extends StripeObject implements \Countable, \IteratorAggregat
         self::_validateParams($params);
         list($url, $params) = $this->extractPathAndUpdateParams($params);
 
-        list($response, $opts) = $this->_request('get', $url, $params, $opts);
+        list($response, $opts) = $this->_request('get', $url, $params, $opts, $this->sdkUsage);
         $obj = Util\Util::convertToStripeObject($response, $opts);
         if (!$obj instanceof SearchResult) {
             throw new Exception\UnexpectedValueException(

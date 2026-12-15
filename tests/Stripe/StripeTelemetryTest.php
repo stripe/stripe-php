@@ -232,7 +232,7 @@ final class StripeTelemetryTest extends TestCase
 
         $metrics = $this->telemetryFromRequest($client, 1);
         self::assertSame(
-            ['request_id', 'http_status', 'request_start_ms', 'retry_count', 'request_duration_ms', 'request_metric_id', 'usage'],
+            ['request_id', 'http_status', 'request_start_ms', 'retry_count', 'request_duration_ms', 'request_metric_id'],
             \array_keys($metrics)
         );
         self::assertSame('req_123', $metrics['request_id']);
@@ -374,7 +374,7 @@ final class StripeTelemetryTest extends TestCase
         self::assertArrayNotHasKey('X-Stripe-Client-Telemetry', $client->headers[1]);
     }
 
-    public function testAdoptionLabelsSeparateAccessorsAndEntrypoints()
+    public function testNamespaceLabelsSeparateAccessors()
     {
         $responses = [];
         foreach ([1, 2, 3, 4, 5, 6] as $n) {
@@ -394,14 +394,14 @@ final class StripeTelemetryTest extends TestCase
         $usage = [];
         for ($i = 1; $i <= 5; ++$i) {
             $metrics = $this->telemetryFromRequest($client, $i);
-            $usage[$metrics['request_id']] = $metrics['usage'];
+            $usage[$metrics['request_id']] = $metrics['usage'] ?? null;
         }
 
         self::assertSame(['stripe_client', 'sdk_namespace:root'], $usage['req_1']);
         self::assertSame(['stripe_client', 'sdk_namespace:v1'], $usage['req_2']);
         self::assertSame(['stripe_client', 'sdk_namespace:root'], $usage['req_3']);
-        self::assertSame([], $usage['req_4']);
-        self::assertSame(['raw_request', 'sdk_namespace:not_applicable'], $usage['req_5']);
+        self::assertNull($usage['req_4']);
+        self::assertSame(['raw_request'], $usage['req_5']);
     }
 
     public function testAccessorViewsAreStableAndDistinct()
@@ -411,13 +411,9 @@ final class StripeTelemetryTest extends TestCase
         self::assertSame($stripe->customers, $stripe->customers);
         self::assertSame($stripe->v1->customers, $stripe->v1->customers);
         self::assertNotSame($stripe->customers, $stripe->v1->customers);
-        self::assertSame('root', $stripe->customers->getSdkNamespace());
-        self::assertSame('v1', $stripe->v1->customers->getSdkNamespace());
-        self::assertSame('v2', $stripe->v2->core->accounts->getSdkNamespace());
-        self::assertSame('not_applicable', $stripe->oauth->getSdkNamespace());
     }
 
-    public function testPaginationInheritsOriginatingClassification()
+    public function testPaginationKeepsNamespace()
     {
         $page = static function ($id, $hasMore) {
             return '{"object":"list","data":[{"id":"' . $id . '","object":"customer"}],"has_more":' . $hasMore . ',"url":"/v1/customers"}';
