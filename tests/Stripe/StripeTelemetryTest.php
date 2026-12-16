@@ -460,6 +460,27 @@ final class StripeTelemetryTest extends TestCase
         }
     }
 
+    public function testEmbeddedCollectionPaginationKeepsNamespace()
+    {
+        $invoice = '{"id":"in_123","object":"invoice","lines":{"object":"list","data":[{"id":"il_1","object":"line_item"}],"has_more":true,"url":"/v1/invoices/in_123/lines"}}';
+        $client = $this->useFakeClient([
+            [$invoice, 200, ['request-id' => 'req_1']],
+            [self::FAKE_VALID_RESPONSE, 200, ['request-id' => 'req_2']],
+            [self::FAKE_VALID_RESPONSE, 200, ['request-id' => 'req_3']],
+        ]);
+        $stripe = new StripeClient('sk_test_123');
+
+        $stripe->v1->invoices->retrieve('in_123')->lines->nextPage();
+        Charge::all();
+
+        foreach ([1, 2] as $i) {
+            self::assertSame(
+                ['stripe_client', 'sdk_namespace:v1'],
+                $this->telemetryFromRequest($client, $i)['usage']
+            );
+        }
+    }
+
     public function testTelemetryReportsStreamingOutcome()
     {
         $client = $this->useFakeClient([

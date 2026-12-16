@@ -363,8 +363,36 @@ class BaseStripeClient implements StripeClientInterface, StripeStreamingClientIn
             $obj = new StripeObject();
         }
         $obj->setLastResponse($response);
+        $this->propagateUsage($obj);
 
         return $obj;
+    }
+
+    /**
+     * Embedded collections are hydrated without going
+     * through requestCollection, so they need the usage set here to be read
+     * during pagination.
+     *
+     * @param mixed $value
+     */
+    private function propagateUsage($value)
+    {
+        if (\is_array($value)) {
+            foreach ($value as $item) {
+                $this->propagateUsage($item);
+            }
+
+            return;
+        }
+        if (!$value instanceof StripeObject) {
+            return;
+        }
+        if (\method_exists($value, 'setSdkUsage')) {
+            $value->setSdkUsage($this->clientUsage());
+        }
+        foreach ($value->values() as $child) {
+            $this->propagateUsage($child);
+        }
     }
 
     /**
