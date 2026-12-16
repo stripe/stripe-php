@@ -19,6 +19,7 @@ class Collection extends StripeObject implements \Countable, \IteratorAggregate
     const OBJECT_NAME = 'list';
 
     use ApiOperations\Request;
+    use ApiOperations\SdkUsage;
 
     /** @var array */
     protected $filters = [];
@@ -85,7 +86,7 @@ class Collection extends StripeObject implements \Countable, \IteratorAggregate
         self::_validateParams($params);
         list($url, $params) = $this->extractPathAndUpdateParams($params);
 
-        list($response, $opts) = $this->_request('get', $url, $params, $opts);
+        list($response, $opts) = $this->_request('get', $url, $params, $opts, $this->sdkUsage);
         $obj = Util\Util::convertToStripeObject($response, $opts);
         if (!$obj instanceof Collection) {
             throw new Exception\UnexpectedValueException(
@@ -93,6 +94,7 @@ class Collection extends StripeObject implements \Countable, \IteratorAggregate
             );
         }
         $obj->setFilters($params);
+        $obj->setSdkUsage($this->sdkUsage);
 
         return $obj;
     }
