@@ -1,5 +1,6 @@
 ---
-title: "Add namespace origin of requests in telemetry usage to disinguish use of root and v1 namespaces"
+title: Add namespace origin of requests in telemetry usage to disinguish use of root and v1 namespaces
+released_in_version: 24.0.0
 ---
 
 - Add an `SdkUsage` trait on list and search result objects, so follow-up page requests they make themselves keep the same labels
