@@ -19,8 +19,12 @@ trait Retrieve
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public static function retrieve($id, $opts = null)
-    {
+    public static function retrieve(
+        $id,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $instance = new static($id, $opts);
         $instance->refresh();

@@ -22,8 +22,13 @@ class GrantedTokenService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function create($params = null, $opts = null)
-    {
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v1/test_helpers/shared_payment/granted_tokens', $params, $opts);
     }
 
@@ -39,8 +44,14 @@ class GrantedTokenService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function revoke($id, $params = null, $opts = null)
-    {
+    public function revoke(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/test_helpers/shared_payment/granted_tokens/%s/revoke', $id), $params, $opts);
     }
 }

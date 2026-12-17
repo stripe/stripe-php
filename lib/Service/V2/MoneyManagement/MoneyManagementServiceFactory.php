@@ -8,6 +8,7 @@ namespace Stripe\Service\V2\MoneyManagement;
  * Service factory class for API resources in the MoneyManagement namespace.
  *
  * @property AdjustmentService $adjustments
+ * @property CurrencyConversionService $currencyConversions
  * @property FinancialAccountService $financialAccounts
  * @property FinancialAddressService $financialAddresses
  * @property InboundTransferService $inboundTransfers
@@ -21,6 +22,7 @@ namespace Stripe\Service\V2\MoneyManagement;
  * @property ReceivedCreditService $receivedCredits
  * @property ReceivedDebitService $receivedDebits
  * @property RecipientVerificationService $recipientVerifications
+ * @property SpendingMandateService $spendingMandates
  * @property TestHelpers\TestHelpersServiceFactory $testHelpers
  * @property TransactionEntryService $transactionEntries
  * @property TransactionService $transactions
@@ -32,6 +34,7 @@ class MoneyManagementServiceFactory extends \Stripe\Service\AbstractServiceFacto
      */
     private static $classMap = [
         'adjustments' => AdjustmentService::class,
+        'currencyConversions' => CurrencyConversionService::class,
         'financialAccounts' => FinancialAccountService::class,
         'financialAddresses' => FinancialAddressService::class,
         'inboundTransfers' => InboundTransferService::class,
@@ -45,6 +48,7 @@ class MoneyManagementServiceFactory extends \Stripe\Service\AbstractServiceFacto
         'receivedCredits' => ReceivedCreditService::class,
         'receivedDebits' => ReceivedDebitService::class,
         'recipientVerifications' => RecipientVerificationService::class,
+        'spendingMandates' => SpendingMandateService::class,
         'testHelpers' => TestHelpers\TestHelpersServiceFactory::class,
         'transactionEntries' => TransactionEntryService::class,
         'transactions' => TransactionService::class,

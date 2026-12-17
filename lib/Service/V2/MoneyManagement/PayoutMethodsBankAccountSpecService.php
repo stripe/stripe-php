@@ -24,8 +24,13 @@ class PayoutMethodsBankAccountSpecService extends \Stripe\Service\AbstractServic
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($params = null, $opts = null)
-    {
+    public function retrieve(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', '/v2/money_management/payout_methods_bank_account_spec', $params, $opts);
     }
 }

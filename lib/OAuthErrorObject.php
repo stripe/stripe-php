@@ -18,8 +18,14 @@ class OAuthErrorObject extends StripeObject
      * @param bool $partial defaults to false
      * @param 'v1'|'v2' $apiMode
      */
-    public function refreshFrom($values, $opts, $partial = false, $apiMode = 'v1')
-    {
+    public function refreshFrom(
+        $values,
+        #[\SensitiveParameter]
+        $opts,
+        $partial = false,
+        $apiMode = 'v1'
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         // Unlike most other API resources, the API will omit attributes in
         // error objects when they have a null value. We manually set default
         // values here to facilitate generic error handling.
