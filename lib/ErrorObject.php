@@ -61,6 +61,7 @@ class ErrorObject extends StripeObject
     const CODE_BANK_ACCOUNT_UNUSABLE = 'bank_account_unusable';
     const CODE_BANK_ACCOUNT_UNVERIFIED = 'bank_account_unverified';
     const CODE_BANK_ACCOUNT_VERIFICATION_FAILED = 'bank_account_verification_failed';
+    const CODE_BILLING_CYCLE_ANCHOR_INVALID_TIMESTAMP = 'billing_cycle_anchor_invalid_timestamp';
     const CODE_BILLING_INVALID_MANDATE = 'billing_invalid_mandate';
     const CODE_BITCOIN_UPGRADE_REQUIRED = 'bitcoin_upgrade_required';
     const CODE_CAPABILITY_NOT_ACTIVE = 'capability_not_active';

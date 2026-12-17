@@ -54,7 +54,8 @@ class AlertService extends \Stripe\Service\AbstractService
     }
 
     /**
-     * Archives this alert, removing it from the list view and APIs. This is
+     * Archives this alert, removing it from the list view and list results. You can
+     * still retrieve an archived alert, but you can’t reactivate it. This is
      * non-reversible.
      *
      * @param string $id

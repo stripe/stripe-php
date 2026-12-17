@@ -15,7 +15,7 @@ namespace Stripe\FinancialConnections;
  * @property null|string $client_secret A value that will be passed to the client to launch the authentication flow.
  * @property null|(object{account_subcategories: null|string[], country: null|string, require_payment_method_support?: string}&\Stripe\StripeObject) $filters
  * @property null|(object{accounts: int}&\Stripe\StripeObject) $limits
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property null|(object{mode?: string}&\Stripe\StripeObject) $manual_entry
  * @property string[] $permissions Permissions requested for accounts collected during this session.
  * @property null|string[] $prefetch Data features requested to be retrieved upon account creation.

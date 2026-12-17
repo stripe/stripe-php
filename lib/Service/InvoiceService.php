@@ -359,7 +359,7 @@ class InvoiceService extends AbstractService
      * customer out of the normal schedule, you can do so. When sending invoices that
      * have already been paid, there will be no reference to the payment in the email.
      *
-     * Requests made in test-mode result in no emails being sent, despite sending an
+     * Requests made in a sandbox result in no emails being sent, despite sending an
      * <code>invoice.sent</code> event.
      *
      * @param string $id
@@ -383,8 +383,8 @@ class InvoiceService extends AbstractService
 
     /**
      * Draft invoices are fully editable. Once an invoice is <a
-     * href="/docs/billing/invoices/workflow#finalized">finalized</a>, you can no
-     * longer change most of its details, including monetary values and
+     * href="/docs/invoicing/integration/workflow-transitions#finalized">finalized</a>,
+     * you can no longer change most of its details, including monetary values and
      * <code>collection_method</code>. For most invoices, this also includes
      * <code>description</code>.
      *

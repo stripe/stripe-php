@@ -146,6 +146,10 @@ class ObjectTypes
             \Stripe\TaxRate::OBJECT_NAME => \Stripe\TaxRate::class,
             \Stripe\Terminal\Configuration::OBJECT_NAME => \Stripe\Terminal\Configuration::class,
             \Stripe\Terminal\ConnectionToken::OBJECT_NAME => \Stripe\Terminal\ConnectionToken::class,
+            \Stripe\Terminal\DeployPlan::OBJECT_NAME => \Stripe\Terminal\DeployPlan::class,
+            \Stripe\Terminal\DeviceAsset::OBJECT_NAME => \Stripe\Terminal\DeviceAsset::class,
+            \Stripe\Terminal\DeviceAssetVersion::OBJECT_NAME => \Stripe\Terminal\DeviceAssetVersion::class,
+            \Stripe\Terminal\DeviceDeployGroup::OBJECT_NAME => \Stripe\Terminal\DeviceDeployGroup::class,
             \Stripe\Terminal\Location::OBJECT_NAME => \Stripe\Terminal\Location::class,
             \Stripe\Terminal\OnboardingLink::OBJECT_NAME => \Stripe\Terminal\OnboardingLink::class,
             \Stripe\Terminal\Reader::OBJECT_NAME => \Stripe\Terminal\Reader::class,
@@ -204,6 +208,9 @@ class ObjectTypes
         \Stripe\V2\MoneyManagement\RecipientVerification::OBJECT_NAME => \Stripe\V2\MoneyManagement\RecipientVerification::class,
         \Stripe\V2\MoneyManagement\Transaction::OBJECT_NAME => \Stripe\V2\MoneyManagement\Transaction::class,
         \Stripe\V2\MoneyManagement\TransactionEntry::OBJECT_NAME => \Stripe\V2\MoneyManagement\TransactionEntry::class,
+        \Stripe\V2\Signals\AccountActivity::OBJECT_NAME => \Stripe\V2\Signals\AccountActivity::class,
+        \Stripe\V2\Signals\AccountEvaluation::OBJECT_NAME => \Stripe\V2\Signals\AccountEvaluation::class,
+        \Stripe\V2\Signals\AccountSignal::OBJECT_NAME => \Stripe\V2\Signals\AccountSignal::class,
         // v2 object classes: The end of the section generated from our OpenAPI spec
     ];
 }
