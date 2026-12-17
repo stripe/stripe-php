@@ -1,5 +1,6 @@
 ---
 title: Keep API keys out of serialized and dumped clients and event notifications
+pr_url: https://github.com/stripe/stripe-php/pull/2203
 semver_level: patch
 released_in_version: 23.1.0
 ---

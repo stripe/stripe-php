@@ -1,5 +1,6 @@
 ---
 title: Omit API keys from native PHP serialization
+pr_url: https://github.com/stripe/stripe-php/pull/2186
 semver_level: major
 released_in_version: 23.0.0
 ---

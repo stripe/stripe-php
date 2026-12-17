@@ -1,5 +1,6 @@
 ---
 title: StripeClient no longer inherits the legacy global Stripe::$accountId
+pr_url: https://github.com/stripe/stripe-php/pull/2196
 semver_level: major
 jira_tickets_closed:
 - RUN_DEVSDK-3690
