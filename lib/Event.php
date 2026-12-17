@@ -34,7 +34,7 @@ namespace Stripe;
  * @property null|string $context Authentication context needed to fetch the event or related object.
  * @property int $created Time at which the object was created. Measured in seconds since the Unix epoch.
  * @property (object{object: StripeObject, previous_attributes?: StripeObject}&StripeObject) $data
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property int $pending_webhooks Number of webhooks that haven't been successfully delivered (for example, to return a 20x response). This count can include deliveries to endpoints that belong to Connect platforms or apps with access to your account. These endpoints don't appear when you list your account's webhook endpoints or event destinations. To see the delivery status for each endpoint, view the event in <a href="https://docs.stripe.com/workbench/overview#events">Workbench</a>.
  * @property null|(object{id: null|string, idempotency_key: null|string}&StripeObject) $request Information on the API request that triggers the event.
  * @property string $type Description of the event (for example, <code>invoice.created</code> or <code>charge.refunded</code>).
@@ -265,9 +265,14 @@ class Event extends ApiResource
     const TAX_RATE_CREATED = 'tax_rate.created';
     const TAX_RATE_UPDATED = 'tax_rate.updated';
     const TAX_SETTINGS_UPDATED = 'tax.settings.updated';
+    const TERMINAL_DEVICE_ASSET_VERSION_APP_REVIEW_APPROVED = 'terminal.device_asset_version.app_review_approved';
+    const TERMINAL_DEVICE_ASSET_VERSION_APP_REVIEW_REJECTED = 'terminal.device_asset_version.app_review_rejected';
     const TERMINAL_READER_ACTION_FAILED = 'terminal.reader.action_failed';
     const TERMINAL_READER_ACTION_SUCCEEDED = 'terminal.reader.action_succeeded';
     const TERMINAL_READER_ACTION_UPDATED = 'terminal.reader.action_updated';
+    const TERMINAL_READER_DEPLOYMENT_DEFERRED = 'terminal.reader.deployment_deferred';
+    const TERMINAL_READER_DEPLOYMENT_FAILED = 'terminal.reader.deployment_failed';
+    const TERMINAL_READER_DEPLOYMENT_SUCCEEDED = 'terminal.reader.deployment_succeeded';
     const TEST_HELPERS_TEST_CLOCK_ADVANCING = 'test_helpers.test_clock.advancing';
     const TEST_HELPERS_TEST_CLOCK_CREATED = 'test_helpers.test_clock.created';
     const TEST_HELPERS_TEST_CLOCK_DELETED = 'test_helpers.test_clock.deleted';
@@ -541,9 +546,14 @@ class Event extends ApiResource
     const TYPE_TAX_RATE_CREATED = 'tax_rate.created';
     const TYPE_TAX_RATE_UPDATED = 'tax_rate.updated';
     const TYPE_TAX_SETTINGS_UPDATED = 'tax.settings.updated';
+    const TYPE_TERMINAL_DEVICE_ASSET_VERSION_APP_REVIEW_APPROVED = 'terminal.device_asset_version.app_review_approved';
+    const TYPE_TERMINAL_DEVICE_ASSET_VERSION_APP_REVIEW_REJECTED = 'terminal.device_asset_version.app_review_rejected';
     const TYPE_TERMINAL_READER_ACTION_FAILED = 'terminal.reader.action_failed';
     const TYPE_TERMINAL_READER_ACTION_SUCCEEDED = 'terminal.reader.action_succeeded';
     const TYPE_TERMINAL_READER_ACTION_UPDATED = 'terminal.reader.action_updated';
+    const TYPE_TERMINAL_READER_DEPLOYMENT_DEFERRED = 'terminal.reader.deployment_deferred';
+    const TYPE_TERMINAL_READER_DEPLOYMENT_FAILED = 'terminal.reader.deployment_failed';
+    const TYPE_TERMINAL_READER_DEPLOYMENT_SUCCEEDED = 'terminal.reader.deployment_succeeded';
     const TYPE_TEST_HELPERS_TEST_CLOCK_ADVANCING = 'test_helpers.test_clock.advancing';
     const TYPE_TEST_HELPERS_TEST_CLOCK_CREATED = 'test_helpers.test_clock.created';
     const TYPE_TEST_HELPERS_TEST_CLOCK_DELETED = 'test_helpers.test_clock.deleted';

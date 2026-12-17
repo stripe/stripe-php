@@ -23,7 +23,7 @@ namespace Stripe\Apps;
  * @property null|string $created_by The ID of the embedding platform that created the install, if applicable.
  * @property string[] $endpoints_granted The endpoint URLs authorized by the installer.
  * @property string[] $endpoints_pending The endpoint URLs requested by the latest app version that the installer has not authorized.
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property string[] $permissions_granted The permissions authorized by the installer.
  * @property string[] $permissions_pending The permissions requested by the latest app version that the installer has not authorized.
  * @property string $status The status of the app install.
