@@ -20,7 +20,6 @@ namespace Stripe\V2\MoneyManagement;
  * @property null|\Stripe\StripeObject $external_amount The amount and currency of the original/external debit request.
  * @property string $financial_account Financial Account on which funds for ReceivedDebit were debited.
  * @property bool $livemode Has the value <code>true</code> if the object exists in live mode or the value <code>false</code> if the object exists in test mode.
- * @property null|string $receipt_url A link to the Stripe-hosted receipt for this ReceivedDebit.
  * @property null|string $settles_at The time at which the scheduled ReceivedDebit is expected to settle. Represented as a RFC 3339 date &amp; time UTC value in millisecond precision, for example: <code>2022-09-18T13:22:18.123Z</code>. Only present when status is <code>scheduled</code>.
  * @property string $status Open Enum. The status of the ReceivedDebit.
  * @property null|(object{failed: (object{reason: string}&\Stripe\StripeObject), returned: (object{reason: string}&\Stripe\StripeObject)}&\Stripe\StripeObject) $status_details Detailed information about the status of the ReceivedDebit.

@@ -14,6 +14,8 @@ namespace Stripe\V2\Core;
  * @property string $created The time when the destination was created.
  * @property string $description An optional user-defined description of the destination's purpose.
  * @property string[] $enabled_events The list of event types enabled for delivery to this destination.
+ * @property \Stripe\StripeObject $event_filters Filters that decide whether an event is delivered to this destination, keyed by event type. An empty object means every enabled event is delivered.
+ * @property null|string $event_filters_api_version The Stripe API version at which every expression in event_filters is compiled and evaluated. Null until the first filter is added, and retained after every filter is removed.
  * @property string $event_payload Whether to deliver as snapshot or thin events.
  * @property null|string[] $events_from Specifies which accounts' events route to this destination. <code>@self</code>: Receive events from the account that owns the event destination. <code>@accounts</code>: Receive events emitted from other accounts you manage which includes your v1 and v2 accounts. <code>@organization_members</code>: Receive events from accounts directly linked to the organization. <code>@organization_members/@accounts</code>: Receive events from all accounts connected to any platform accounts in the organization.
  * @property bool $livemode Has the value <code>true</code> if the object exists in live mode or the value <code>false</code> if the object exists in test mode.

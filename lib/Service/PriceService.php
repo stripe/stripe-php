@@ -13,8 +13,8 @@ class PriceService extends AbstractService
 {
     /**
      * Returns a list of your active prices, excluding <a
-     * href="/docs/products-prices/pricing-models#inline-pricing">inline prices</a>.
-     * For the list of inactive prices, set <code>active</code> to false.
+     * href="/docs/products-prices/how-products-and-prices-work#inline-pricing">inline
+     * prices</a>. For the list of inactive prices, set <code>active</code> to false.
      *
      * @param null|array{active?: bool, created?: array{gt?: int, gte?: int, lt?: int, lte?: int}|int, currency?: string, ending_before?: string, expand?: string[], limit?: int, lookup_keys?: string[], product?: string, recurring?: array{interval?: string, meter?: string, usage_type?: string}, starting_after?: string, type?: string} $params
      * @param null|RequestOptionsArray|\Stripe\Util\RequestOptions $opts

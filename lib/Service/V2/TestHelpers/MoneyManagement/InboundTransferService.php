@@ -15,7 +15,7 @@ class InboundTransferService extends \Stripe\Service\AbstractService
      * Fails an InboundTransfer for testing purposes in a Sandbox environment.
      *
      * @param string $id
-     * @param null|array{failure_reason?: string} $params
+     * @param null|array{failure_reason?: string, return_code?: string} $params
      * @param null|RequestOptionsArray|\Stripe\Util\RequestOptions $opts
      *
      * @return \Stripe\V2\MoneyManagement\InboundTransfer
