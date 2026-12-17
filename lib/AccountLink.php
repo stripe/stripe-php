@@ -11,6 +11,7 @@ namespace Stripe;
  * Related guide: <a href="https://docs.stripe.com/connect/custom/hosted-onboarding">Connect Onboarding</a>
  *
  * @property string $object String representing the object's type. Objects of the same type share the same value.
+ * @property null|(object{external_account_collection: bool}&StripeObject) $collection_options The collection options requested for this link. Present for <code>account_onboarding</code> and <code>account_update</code> links.
  * @property int $created Time at which the object was created. Measured in seconds since the Unix epoch.
  * @property int $expires_at The timestamp at which this account link will expire.
  * @property string $url The URL for the account link.

@@ -17,6 +17,7 @@ namespace Stripe\V2\Core\Vault;
  * @property null|string $number The network token number.
  * @property string $origin The origin of the resource used to provision this network token.
  * @property string $status Closed Enum. The status of the network token.
+ * @property null|(object{exp_month?: string, exp_year?: string, last4?: string, payment_account_reference?: string}&\Stripe\StripeObject) $underlying_card The card underlying this network token. Present when the card network has reported at least one of its fields.
  */
 class NetworkToken extends \Stripe\ApiResource
 {

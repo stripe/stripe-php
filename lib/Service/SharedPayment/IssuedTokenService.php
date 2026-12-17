@@ -12,7 +12,7 @@ namespace Stripe\Service\SharedPayment;
 class IssuedTokenService extends \Stripe\Service\AbstractService
 {
     /**
-     * Creates a new SharedPaymentIssuedToken object.
+     * Creates a SharedPaymentIssuedToken.
      *
      * @param null|array{expand?: string[], issuing_card?: string, payment_method?: string, referral_fee_details?: array{customer?: string, customer_account?: string, referral_fee_percent: float}, return_url?: string, seller_details?: array{external_id?: string, network_business_profile?: string}, setup_future_usage?: string, shared_metadata?: array<string, string>, usage_limits: array{currency: string, expires_at?: int, max_amount: int, recurring?: array{interval: string, interval_count?: int}, recurring_interval?: string}, use_stripe_sdk?: bool} $params
      * @param null|RequestOptionsArray|\Stripe\Util\RequestOptions $opts

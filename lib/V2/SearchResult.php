@@ -19,6 +19,7 @@ class SearchResult extends \Stripe\StripeObject implements \Countable, \Iterator
     const OBJECT_NAME = 'v2.search_result';
 
     use \Stripe\ApiOperations\Request;
+    use \Stripe\ApiOperations\SdkUsage;
 
     /**
      * @return string the base URL for the given class
@@ -67,7 +68,7 @@ class SearchResult extends \Stripe\StripeObject implements \Countable, \Iterator
                 $next_page_url,
                 $params,
                 null,
-                [],
+                $this->sdkUsage,
                 'v2'
             );
             $obj = \Stripe\Util\Util::convertToStripeObject($response, $opts, 'v2');

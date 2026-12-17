@@ -20,7 +20,9 @@ class TermService extends \Stripe\Service\AbstractService
     ];
 
     /**
-     * List the terms on a contract, optionally filtered by type.
+     * Returns the terms of a contract. To list only one kind of term, set `type`. For
+     * example, set `type` to `pricing_override` to list only the pricing override
+     * terms.
      *
      * @param string $id
      * @param null|array{limit?: int, type?: string} $params
@@ -126,7 +128,7 @@ class TermService extends \Stripe\Service\AbstractService
     }
 
     /**
-     * Retrieve a term on a contract.
+     * Retrieves a term of a contract by its ID.
      *
      * @param string $parentId
      * @param string $id

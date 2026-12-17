@@ -12,6 +12,8 @@ use Stripe\Util\RequestOptions;
  */
 abstract class AbstractService
 {
+    use SdkNamespaceTrait;
+
     /**
      * @var \Stripe\StripeClientInterface
      */
@@ -104,7 +106,7 @@ abstract class AbstractService
             return $client->request($method, $path, ApiRequestor::forExternalClientParams($params), RequestOptions::forExternalClient($opts));
         }
 
-        return $client->request($method, $path, $params, $opts);
+        return $this->scoped($client)->request($method, $path, $params, $opts);
     }
 
     protected function requestStream(
@@ -126,7 +128,7 @@ abstract class AbstractService
             return $client->requestStream($method, $path, $readBodyChunkCallable, ApiRequestor::forExternalClientParams($params), RequestOptions::forExternalClient($opts));
         }
 
-        return $client->requestStream($method, $path, $readBodyChunkCallable, $params, $opts);
+        return $this->scoped($client)->requestStream($method, $path, $readBodyChunkCallable, $params, $opts);
     }
 
     protected function requestCollection(
@@ -151,7 +153,7 @@ abstract class AbstractService
             return $client->requestCollection($method, $path, ApiRequestor::forExternalClientParams($params), RequestOptions::forExternalClient($opts));
         }
 
-        return $client->requestCollection($method, $path, $params, $opts);
+        return $this->scoped($client)->requestCollection($method, $path, $params, $opts);
     }
 
     protected function requestSearchResult(
@@ -176,7 +178,7 @@ abstract class AbstractService
             return $client->requestSearchResult($method, $path, ApiRequestor::forExternalClientParams($params), RequestOptions::forExternalClient($opts));
         }
 
-        return $client->requestSearchResult($method, $path, $params, $opts);
+        return $this->scoped($client)->requestSearchResult($method, $path, $params, $opts);
     }
 
     protected function buildPath($basePath, ...$ids)
@@ -190,6 +192,16 @@ abstract class AbstractService
         }
 
         return \sprintf($basePath, ...\array_map('\urlencode', $ids));
+    }
+
+    /**
+     * Returns the client, tagged with the namespace this service was accessed through.
+     *
+     * @param mixed $client
+     */
+    private function scoped($client)
+    {
+        return $client->withSdkNamespace($this->sdkNamespace ?: 'not_applicable');
     }
 
     private static function usesInternalClient($client): bool

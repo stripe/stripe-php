@@ -18,6 +18,7 @@ class Collection extends \Stripe\StripeObject implements \Countable, \IteratorAg
     const OBJECT_NAME = 'list';
 
     use \Stripe\ApiOperations\Request;
+    use \Stripe\ApiOperations\SdkUsage;
 
     /**
      * @return string the base URL for the given class
@@ -98,7 +99,7 @@ class Collection extends \Stripe\StripeObject implements \Countable, \IteratorAg
                 $next_page_url,
                 null,
                 null,
-                [],
+                $this->sdkUsage,
                 'v2'
             );
             $obj = \Stripe\Util\Util::convertToStripeObject($response, $opts, 'v2');

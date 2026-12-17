@@ -21,6 +21,7 @@ class NetworkTokenService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\CannotProceedException
      * @throws \Stripe\Exception\BlockedByStripeException
+     * @throws \Stripe\Exception\ServiceUnavailableException
      * @throws \Stripe\Exception\MerchantNotGatedException
      */
     public function create(
@@ -43,6 +44,7 @@ class NetworkTokenService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\CannotProceedException
      * @throws \Stripe\Exception\BlockedByStripeException
+     * @throws \Stripe\Exception\ServiceUnavailableException
      * @throws \Stripe\Exception\MerchantNotGatedException
      */
     public function createFromCredential(
@@ -68,6 +70,7 @@ class NetworkTokenService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\RateLimitException
      * @throws \Stripe\Exception\CannotProceedException
+     * @throws \Stripe\Exception\ServiceUnavailableException
      * @throws \Stripe\Exception\MerchantNotGatedException
      */
     public function generateCryptogram(

@@ -37,7 +37,7 @@ class ReaderService extends \Stripe\Service\AbstractService
     /**
      * Returns a list of <code>Reader</code> objects.
      *
-     * @param null|array{device_type?: string, ending_before?: string, expand?: string[], limit?: int, location?: string, serial_number?: string, starting_after?: string, status?: string} $params
+     * @param null|array{deployment_details?: array{completion_statuses: string[]}, device_deploy_group?: string, device_health?: string, device_health_details?: array{type?: string}, device_type?: string, ending_before?: string, expand?: string[], limit?: int, location?: string, serial_number?: string, starting_after?: string, status?: string} $params
      * @param null|RequestOptionsArray|\Stripe\Util\RequestOptions $opts
      *
      * @return \Stripe\Collection<\Stripe\Terminal\Reader>
@@ -154,7 +154,7 @@ class ReaderService extends \Stripe\Service\AbstractService
      * a Payment method</a> for more details.
      *
      * @param string $id
-     * @param null|array{collect_config?: array{allow_redisplay?: string, enable_customer_cancellation?: bool, gift_card_brand?: string, skip_tipping?: bool, tipping?: array{amount_eligible?: int}}, expand?: string[], payment_intent: string} $params
+     * @param null|array{collect_config?: array{allow_redisplay?: string, enable_customer_cancellation?: bool, gift_card_brand?: string, skip_tipping?: bool, surcharge_notice?: string, tipping?: array{amount_eligible?: int}}, expand?: string[], payment_intent: string} $params
      * @param null|RequestOptionsArray|\Stripe\Util\RequestOptions $opts
      *
      * @return \Stripe\Terminal\Reader
@@ -178,7 +178,7 @@ class ReaderService extends \Stripe\Service\AbstractService
      * a Payment</a> for more details.
      *
      * @param string $id
-     * @param null|array{confirm_config?: array{return_url?: string}, expand?: string[], payment_intent: string} $params
+     * @param null|array{confirm_config?: array{amount_surcharge?: int, return_url?: string, surcharge?: array{amount: int, consent?: array{collection: string, notice?: string, simulated_result?: string}}}, expand?: string[], payment_intent: string} $params
      * @param null|RequestOptionsArray|\Stripe\Util\RequestOptions $opts
      *
      * @return \Stripe\Terminal\Reader
