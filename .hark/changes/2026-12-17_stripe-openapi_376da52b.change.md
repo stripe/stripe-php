@@ -3,6 +3,7 @@ title: Update generated code
 pr_url: https://github.com/stripe/stripe-php/pull/2230
 semver_level: major
 is_stripe_api_change: true
+released_in_version: 24.1.0-alpha.1
 ---
 
 * Add support for new resources `V2.Extend.ExtensionRun`, `V2.Extend.ExtensionVersion`, and `V2.Extend.Extension`
