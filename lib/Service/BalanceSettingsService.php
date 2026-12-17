@@ -22,8 +22,13 @@ class BalanceSettingsService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($params = null, $opts = null)
-    {
+    public function retrieve(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', '/v1/balance_settings', $params, $opts);
     }
 
@@ -38,8 +43,13 @@ class BalanceSettingsService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function update($params = null, $opts = null)
-    {
+    public function update(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v1/balance_settings', $params, $opts);
     }
 }

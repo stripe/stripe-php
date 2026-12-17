@@ -33,8 +33,14 @@ class Event extends \Stripe\ApiResource
      * @param bool $partial
      * @param 'v1'|'v2' $apiMode
      */
-    public function refreshFrom($values, $opts, $partial = false, $apiMode = 'v1')
-    {
+    public function refreshFrom(
+        $values,
+        #[\SensitiveParameter]
+        $opts,
+        $partial = false,
+        $apiMode = 'v1'
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         parent::refreshFrom($values, $opts, $partial, $apiMode);
 
         // Explicitly clear the account so the process-global fallback cannot refill it.

@@ -44,8 +44,14 @@ abstract class Util
      *
      * @return array|StripeObject
      */
-    public static function convertToStripeObject($resp, $opts, $apiMode = 'v1', $isV2DeletedObject = false)
-    {
+    public static function convertToStripeObject(
+        $resp,
+        #[\SensitiveParameter]
+        $opts,
+        $apiMode = 'v1',
+        $isV2DeletedObject = false
+    ) {
+        $opts = RequestOptions::protect($opts);
         $types = 'v1' === $apiMode ? ObjectTypes::mapping
             : ObjectTypes::v2Mapping;
         if (self::isList($resp)) {

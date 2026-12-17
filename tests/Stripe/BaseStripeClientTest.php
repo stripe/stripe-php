@@ -489,6 +489,7 @@ final class BaseStripeClientTest extends TestCase
 
     public function testRawRequestUsageTelemetry()
     {
+        Stripe::setEnableTelemetry(true);
         $this->curlClientStub->method('executeRequestWithRetries')
             ->willReturn(['{}', 200, ['request-id' => 'req_123']])
         ;

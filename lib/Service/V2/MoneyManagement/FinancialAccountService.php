@@ -22,8 +22,13 @@ class FinancialAccountService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function all($params = null, $opts = null)
-    {
+    public function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', '/v2/money_management/financial_accounts', $params, $opts);
     }
 
@@ -39,8 +44,14 @@ class FinancialAccountService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\NonZeroBalanceException
      */
-    public function close($id, $params = null, $opts = null)
-    {
+    public function close(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/money_management/financial_accounts/%s/close', $id), $params, $opts);
     }
 
@@ -55,8 +66,13 @@ class FinancialAccountService extends \Stripe\Service\AbstractService
      * @throws \Stripe\Exception\AlreadyExistsException
      * @throws \Stripe\Exception\FeatureNotEnabledException
      */
-    public function create($params = null, $opts = null)
-    {
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v2/money_management/financial_accounts', $params, $opts);
     }
 
@@ -71,8 +87,14 @@ class FinancialAccountService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v2/money_management/financial_accounts/%s', $id), $params, $opts);
     }
 
@@ -80,15 +102,21 @@ class FinancialAccountService extends \Stripe\Service\AbstractService
      * Updates an existing FinancialAccount using the provided parameters.
      *
      * @param string $id
-     * @param null|array{display_name?: string, metadata?: array<string, null|string>} $params
+     * @param null|array{display_name?: string, flow_settings?: array{received_debits?: array{ach?: array{enabled?: bool, mandate_behavior?: string, transaction_limit?: \Stripe\StripeObject}}}, metadata?: array<string, null|string>} $params
      * @param null|RequestOptionsArray|\Stripe\Util\RequestOptions $opts
      *
      * @return \Stripe\V2\MoneyManagement\FinancialAccount
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function update($id, $params = null, $opts = null)
-    {
+    public function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v2/money_management/financial_accounts/%s', $id), $params, $opts);
     }
 }

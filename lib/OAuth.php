@@ -12,8 +12,12 @@ abstract class OAuth
      *
      * @return string the URL to Stripe's OAuth form
      */
-    public static function authorizeUrl($params = null, $opts = null)
-    {
+    public static function authorizeUrl(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $params = $params ?: [];
 
         $base = ($opts && \array_key_exists('connect_base', $opts)) ? $opts['connect_base'] : Stripe::$connectBase;
@@ -38,8 +42,14 @@ abstract class OAuth
      *
      * @throws Exception\OAuth\OAuthErrorException if the request fails
      */
-    public static function token($params = null, $opts = null)
-    {
+    public static function token(
+        #[\SensitiveParameter]
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+        $params = ApiRequestor::protectOAuthParams('/oauth/token', $params);
         $base = ($opts && \array_key_exists('connect_base', $opts)) ? $opts['connect_base'] : Stripe::$connectBase;
         $requestor = new ApiRequestor(null, $base);
         list($response, $apiKey) = $requestor->request(
@@ -62,8 +72,12 @@ abstract class OAuth
      *
      * @throws Exception\OAuth\OAuthErrorException if the request fails
      */
-    public static function deauthorize($params = null, $opts = null)
-    {
+    public static function deauthorize(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $params = $params ?: [];
         $base = ($opts && \array_key_exists('connect_base', $opts)) ? $opts['connect_base'] : Stripe::$connectBase;
         $requestor = new ApiRequestor(null, $base);

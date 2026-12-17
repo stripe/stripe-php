@@ -106,8 +106,8 @@ final class WebhookTest extends TestCase
             ['short1q84', $maskedSecret, null, '1q84', ''],
             // A mostly unmasked value still reveals only the last four secret characters.
             [$secret, 'whsec_*bcdefghijklmnopqrstuvwxyZ', null, 'wxyz', ''],
-            // A secret shorter than four characters is shown in full.
-            ['abc', '*', null, 'abc', ''],
+            // A short secret is never shown in full.
+            ['abc', '*', null, null, ''],
         ];
         foreach ($cases as [$secret, $maskedSecret, $destination, $suffix, $dashboardPath]) {
             $length = \strlen($secret);
@@ -118,8 +118,9 @@ final class WebhookTest extends TestCase
                 'destination' => $destination,
                 'payload' => '00000000',
             ]]);
+            $suffixDetail = null === $suffix ? '' : " and ends in `{$suffix}`";
             $expected = "Webhook signature verification failed. This request may not have originated from Stripe.\n\n"
-                . "The signing secret you provided is {$length} characters long and ends in `{$suffix}`. "
+                . "The signing secret you provided is {$length} characters long{$suffixDetail}. "
                 . "However, the signing secret for this destination is {$maskedLength} characters long and looks like `{$maskedSecret}`. "
                 . "Ensure you're using the signing secret for this destination, as shown on the Dashboard: {$url}\n\n"
                 . 'Learn more: https://docs.stripe.com/webhooks/signature';
