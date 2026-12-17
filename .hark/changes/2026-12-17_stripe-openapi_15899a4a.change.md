@@ -3,6 +3,7 @@ title: Update generated code
 pr_url: https://github.com/stripe/stripe-php/pull/2206
 semver_level: major
 is_stripe_api_change: true
+released_in_version: 24.1.0-beta.2
 ---
 
 * Add support for new resources `V2.Billing.ContractTermQuantityChange`, `V2.Billing.ContractTerm`, `V2.Billing.Contract`, `V2.MoneyManagement.CurrencyConversion`, `V2.MoneyManagement.FinancialAddressDebitSimulation`, `V2.MoneyManagement.SpendingMandate`, and `V2.Payments.OffSessionPayment`
