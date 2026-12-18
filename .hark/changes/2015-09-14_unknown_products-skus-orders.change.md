@@ -1,4 +1,6 @@
 ---
-title: "Products, SKUs, and Orders -- https://stripe.com/relay"
+title: "Products, SKUs, and Orders"
 released_in_version: 3.4.0
 ---
+
+See https://stripe.com/relay.

@@ -1,5 +1,5 @@
 ---
-title: ", [#1912](https://github.com/stripe/stripe-php/pull/1912) Update generated code based on incoming API changes in the `2025-09-30.clover` API version."
+title: "Update generated code based on incoming API changes in the `2025-09-30.clover` API version."
 pr_url: https://github.com/stripe/stripe-php/pull/1900
 semver_level: major
 is_stripe_api_change: true
