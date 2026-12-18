@@ -426,6 +426,45 @@ abstract class AbstractEventNotificationHandler
     }
 
     /**
+     * Registers a handler for the "v1.apps.install.created" event.
+     *
+     * @param callable(Events\V1AppsInstallCreatedEventNotification, StripeClient): void $handler Handles v1.apps.install.created events
+     *
+     * @throws Exception\InvalidArgumentException if this event type is already registered
+     * @throws Exception\BadMethodCallException if the `.handle()` method has already been called on this handler.
+     */
+    public function onV1AppsInstallCreated($handler)
+    {
+        $this->register('v1.apps.install.created', $handler);
+    }
+
+    /**
+     * Registers a handler for the "v1.apps.install.deleted" event.
+     *
+     * @param callable(Events\V1AppsInstallDeletedEventNotification, StripeClient): void $handler Handles v1.apps.install.deleted events
+     *
+     * @throws Exception\InvalidArgumentException if this event type is already registered
+     * @throws Exception\BadMethodCallException if the `.handle()` method has already been called on this handler.
+     */
+    public function onV1AppsInstallDeleted($handler)
+    {
+        $this->register('v1.apps.install.deleted', $handler);
+    }
+
+    /**
+     * Registers a handler for the "v1.apps.install.updated" event.
+     *
+     * @param callable(Events\V1AppsInstallUpdatedEventNotification, StripeClient): void $handler Handles v1.apps.install.updated events
+     *
+     * @throws Exception\InvalidArgumentException if this event type is already registered
+     * @throws Exception\BadMethodCallException if the `.handle()` method has already been called on this handler.
+     */
+    public function onV1AppsInstallUpdated($handler)
+    {
+        $this->register('v1.apps.install.updated', $handler);
+    }
+
+    /**
      * Registers a handler for the "v1.balance.available" event.
      *
      * @param callable(Events\V1BalanceAvailableEventNotification, StripeClient): void $handler Handles v1.balance.available events
@@ -3035,19 +3074,6 @@ abstract class AbstractEventNotificationHandler
     public function onV1IssuingAuthorizationExpired($handler)
     {
         $this->register('v1.issuing_authorization.expired', $handler);
-    }
-
-    /**
-     * Registers a handler for the "v1.issuing_authorization.request" event.
-     *
-     * @param callable(Events\V1IssuingAuthorizationRequestEventNotification, StripeClient): void $handler Handles v1.issuing_authorization.request events
-     *
-     * @throws Exception\InvalidArgumentException if this event type is already registered
-     * @throws Exception\BadMethodCallException if the `.handle()` method has already been called on this handler.
-     */
-    public function onV1IssuingAuthorizationRequest($handler)
-    {
-        $this->register('v1.issuing_authorization.request', $handler);
     }
 
     /**
@@ -5681,6 +5707,32 @@ abstract class AbstractEventNotificationHandler
     }
 
     /**
+     * Registers a handler for the "v2.billing.contract.cancellation_scheduled" event.
+     *
+     * @param callable(Events\V2BillingContractCancellationScheduledEventNotification, StripeClient): void $handler Handles v2.billing.contract.cancellation_scheduled events
+     *
+     * @throws Exception\InvalidArgumentException if this event type is already registered
+     * @throws Exception\BadMethodCallException if the `.handle()` method has already been called on this handler.
+     */
+    public function onV2BillingContractCancellationScheduled($handler)
+    {
+        $this->register('v2.billing.contract.cancellation_scheduled', $handler);
+    }
+
+    /**
+     * Registers a handler for the "v2.billing.contract.cancellation_unscheduled" event.
+     *
+     * @param callable(Events\V2BillingContractCancellationUnscheduledEventNotification, StripeClient): void $handler Handles v2.billing.contract.cancellation_unscheduled events
+     *
+     * @throws Exception\InvalidArgumentException if this event type is already registered
+     * @throws Exception\BadMethodCallException if the `.handle()` method has already been called on this handler.
+     */
+    public function onV2BillingContractCancellationUnscheduled($handler)
+    {
+        $this->register('v2.billing.contract.cancellation_unscheduled', $handler);
+    }
+
+    /**
      * Registers a handler for the "v2.billing.contract.collection_blocked" event.
      *
      * @param callable(Events\V2BillingContractCollectionBlockedEventNotification, StripeClient): void $handler Handles v2.billing.contract.collection_blocked events
@@ -5888,6 +5940,51 @@ abstract class AbstractEventNotificationHandler
     ) {
         $this->register(
             'v2.billing.contract_term.scheduled_fee_service_period_started',
+            $handler
+        );
+    }
+
+    /**
+     * Registers a handler for the "v2.billing.contract_term.time_commitment_ended" event.
+     *
+     * @param callable(Events\V2BillingContractTermTimeCommitmentEndedEventNotification, StripeClient): void $handler Handles v2.billing.contract_term.time_commitment_ended events
+     *
+     * @throws Exception\InvalidArgumentException if this event type is already registered
+     * @throws Exception\BadMethodCallException if the `.handle()` method has already been called on this handler.
+     */
+    public function onV2BillingContractTermTimeCommitmentEnded($handler)
+    {
+        $this->register('v2.billing.contract_term.time_commitment_ended', $handler);
+    }
+
+    /**
+     * Registers a handler for the "v2.billing.contract_term.time_commitment_renewed" event.
+     *
+     * @param callable(Events\V2BillingContractTermTimeCommitmentRenewedEventNotification, StripeClient): void $handler Handles v2.billing.contract_term.time_commitment_renewed events
+     *
+     * @throws Exception\InvalidArgumentException if this event type is already registered
+     * @throws Exception\BadMethodCallException if the `.handle()` method has already been called on this handler.
+     */
+    public function onV2BillingContractTermTimeCommitmentRenewed($handler)
+    {
+        $this->register(
+            'v2.billing.contract_term.time_commitment_renewed',
+            $handler
+        );
+    }
+
+    /**
+     * Registers a handler for the "v2.billing.contract_term.time_commitment_started" event.
+     *
+     * @param callable(Events\V2BillingContractTermTimeCommitmentStartedEventNotification, StripeClient): void $handler Handles v2.billing.contract_term.time_commitment_started events
+     *
+     * @throws Exception\InvalidArgumentException if this event type is already registered
+     * @throws Exception\BadMethodCallException if the `.handle()` method has already been called on this handler.
+     */
+    public function onV2BillingContractTermTimeCommitmentStarted($handler)
+    {
+        $this->register(
+            'v2.billing.contract_term.time_commitment_started',
             $handler
         );
     }
