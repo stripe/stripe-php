@@ -867,7 +867,7 @@ This release changes the pinned API version to `2025-03-31.preview`.
 
 * [#1830](https://github.com/stripe/stripe-php/pull/1830) Update logic for Stripe::addBetaVersion <!-- .hark/changes/2025-03-27_mbroshi_update-logic-stripe.change.md -->
   * Stripe::addBetaVersion will use the highest version number used for a beta feature instead of throwing an `Exception` on a conflict as it had done previously.
-* [#1814](https://github.com/stripe/stripe-php/pull/1814) , [#1840](https://github.com/stripe/stripe-php/pull/1840) Update generated code for beta <!-- .hark/changes/2025-03-27_stripe-openapi_1840-update-generated.change.md -->
+* [#1814](https://github.com/stripe/stripe-php/pull/1814) Update generated code for beta <!-- .hark/changes/2025-03-27_stripe-openapi_1840-update-generated.change.md -->
 
   This release changes the pinned API version to `2025-03-31.preview`
 
@@ -1182,7 +1182,10 @@ This release changes the pinned API version to `2024-09-30.acacia`.
   * Add support for new value `retail_delivery_fee` on enum `TaxRate.tax_type`
 
 ## <a id="16-2-0-beta-1"></a>16.2.0-beta.1 - 2024-10-03
-* [#1766](https://github.com/stripe/stripe-php/pull/1766) The `Preview` class has been removed. Please use [rawRequest](https://github.com/stripe/stripe-php?tab=readme-ov-file#custom-requests) instead which accepts <!-- .hark/changes/2024-10-03_prathmesh_preview-class-removed.change.md -->
+* [#1766](https://github.com/stripe/stripe-php/pull/1766) The `Preview` class has been removed. <!-- .hark/changes/2024-10-03_prathmesh_preview-class-removed.change.md -->
+
+  Please use [rawRequest](https://github.com/stripe/stripe-php?tab=readme-ov-file#custom-requests) instead which accepts
+
   * the http method as parameter instead of the dedicated methods in the `Preview` class
   * an `apiMode` of `v1` instead of `standard` and `v2` instead of `preview`.
 
