@@ -152,10 +152,10 @@ This release changes the pinned API version to `2026-12-16.endive`.
 ## <a id="23-1-0"></a>23.1.0 - 2026-11-18
 This release changes the pinned API version to `2026-11-18.endive`.
 
-* Preserve custom `api_base` configuration across paginated requests <!-- .hark/changes/2026-10-26_zacchua_preserve-api-base-pagination.change.md -->
+* [#2181](https://github.com/stripe/stripe-php/pull/2181) Preserve custom `api_base` configuration across paginated requests <!-- .hark/changes/2026-10-26_zacchua_preserve-api-base-pagination.change.md -->
 
   Ensure `nextPage()`, `previousPage()`, and `autoPagingIterator()` continue using the `api_base` configured on `StripeClient`.
-* Keep API keys out of serialized and dumped clients and event notifications <!-- .hark/changes/2026-11-12_zacchua_omit-api-keys-from-event-notification-serialization.change.md -->
+* [#2203](https://github.com/stripe/stripe-php/pull/2203) Keep API keys out of serialized and dumped clients and event notifications <!-- .hark/changes/2026-11-12_zacchua_omit-api-keys-from-event-notification-serialization.change.md -->
 
   `serialize()`, `print_r()`, and `var_dump()` of an `EventNotification` or `StripeClient` no longer include the API key. `print_r()` and `var_dump()` show the client's key redacted. An unserialized notification keeps its fields but has no client, so `fetchEvent()` and `fetchRelatedObject()` throw `\Stripe\Exception\AuthenticationException`. Parse the original payload with `StripeClient::parseEventNotification()` to make requests. An unserialized client has no API key, including clients serialized by earlier SDK versions.
 * [#2204](https://github.com/stripe/stripe-php/pull/2204) Update generated code <!-- .hark/changes/2026-11-19_stripe-openapi_4bc2b3ce.change.md -->
@@ -192,16 +192,16 @@ This release changes the pinned API version to `2026-11-18.endive`.
   * Add support for error code `inactive_api_operation_confirmation_required` on `Invoice.last_finalization_error`, `PaymentIntent.last_payment_error`, `SetupAttempt.setup_error`, `SetupIntent.last_setup_error`, `StripeError`, and `Terminal.Reader.action.api_error`
 
 ## <a id="23-0-0"></a>23.0.0 - 2026-11-11
-* Improve webhook signature verification error messages <!-- .hark/changes/2026-10-12_orrc_webhook-signature-diagnostics.change.md -->
+* [#2185](https://github.com/stripe/stripe-php/pull/2185) Improve webhook signature verification error messages <!-- .hark/changes/2026-10-12_orrc_webhook-signature-diagnostics.change.md -->
   - When diagnostic metadata is present in the `Stripe-Signature` header, error messages help identify an incorrect signing secret or altered request body.
-* ⚠️ Omit API keys from native PHP serialization <!-- .hark/changes/2026-10-30_zacchua_omit-api-keys-from-native-serialization.change.md -->
+* ⚠️ [#2186](https://github.com/stripe/stripe-php/pull/2186) Omit API keys from native PHP serialization <!-- .hark/changes/2026-10-30_zacchua_omit-api-keys-from-native-serialization.change.md -->
 
   Native PHP serialization of SDK resources no longer preserves API keys. Deserialization also discards keys embedded by earlier SDK versions. Before making requests through a restored resource, call `reattachApiKey($apiKey)`. This also reattaches API keys to nested objects.
 
   See the [v23 migration guide](https://github.com/stripe/stripe-php/wiki/Migration-guide-for-v23#api-keys-no-longer-survive-native-php-serialization) for details.
 * [#2187](https://github.com/stripe/stripe-php/pull/2187) Fix issue where v2 search requests can send multiple API requests <!-- .hark/changes/2026-10-31_owner_v2-search-single-dispatch.change.md -->
-* Preserve event context when fetching related objects from a directly retrieved Event <!-- .hark/changes/2026-11-06_jar_fix-event-related-object-context.change.md -->
-* ⚠️ StripeClient no longer inherits the legacy global Stripe::$accountId <!-- .hark/changes/2026-11-06_jar_stripeclient-no-inherit-global-account.change.md -->
+* [#2193](https://github.com/stripe/stripe-php/pull/2193) Preserve event context when fetching related objects from a directly retrieved Event <!-- .hark/changes/2026-11-06_jar_fix-event-related-object-context.change.md -->
+* ⚠️ [#2196](https://github.com/stripe/stripe-php/pull/2196) StripeClient no longer inherits the legacy global Stripe::$accountId <!-- .hark/changes/2026-11-06_jar_stripeclient-no-inherit-global-account.change.md -->
 
   ⚠️ `StripeClient` no longer inherits the global account set by `Stripe::setAccountId()`. Previously, a client without a configured `stripe_account` could send requests under an unrelated account set elsewhere in the process.
 
@@ -214,7 +214,7 @@ This release changes the pinned API version to `2026-10-28.endive`.
 
 * [#2172](https://github.com/stripe/stripe-php/pull/2172) Reject ASCII-whitespace-only webhook secrets <!-- .hark/changes/2026-10-02_zacchua_reject-blank-webhook-secrets.change.md -->
   - Reject webhook signing secrets made entirely of ASCII whitespace instead of using them as HMAC keys.
-* Ensure idempotency key is set for retries when `max_network_retries` is configured on `StripeClient` <!-- .hark/changes/2026-10-05_unknown_fix-client-retry-idempotency.change.md -->
+* [#2175](https://github.com/stripe/stripe-php/pull/2175) Ensure idempotency key is set for retries when `max_network_retries` is configured on `StripeClient` <!-- .hark/changes/2026-10-05_unknown_fix-client-retry-idempotency.change.md -->
 
   Previously, `CurlClient` would only check `Stripe::getMaxNetworkRetries()` when determining whether to set the idempotency key.
 
@@ -222,8 +222,10 @@ This release changes the pinned API version to `2026-10-28.endive`.
 * [#2171](https://github.com/stripe/stripe-php/pull/2171) Add API v2 Search support <!-- .hark/changes/2026-10-08_jar_v2-search-support.change.md -->
 
   Adds `Stripe\V2\SearchResult<T>` and support for auto pagination of search results.
-* Replace the bundled CA certificates with Stripe's updated trusted root certificates (see https://docs.stripe.com/tls-certificates for more info). The previous bundle contained several certificates not used by Stripe, including emSign ECC Root CA - G3, whose intermediate CAs were compromised. <!-- .hark/changes/2026-10-27_jar_ca-bundle-patch.change.md -->
-* Preserve event context on fetched related objects <!-- .hark/changes/2026-10-27_zacchua_preserve-event-context.change.md -->
+* [#2184](https://github.com/stripe/stripe-php/pull/2184) Replace the bundled CA certificates with Stripe's updated trusted root certificates. <!-- .hark/changes/2026-10-27_jar_ca-bundle-patch.change.md -->
+  - The previous bundle contained several certificates not used by Stripe, including emSign ECC Root CA - G3, whose intermediate CAs were compromised.
+  - See https://docs.stripe.com/tls-certificates for more info.
+* [#2183](https://github.com/stripe/stripe-php/pull/2183) Preserve event context on fetched related objects <!-- .hark/changes/2026-10-27_zacchua_preserve-event-context.change.md -->
 * [#2182](https://github.com/stripe/stripe-php/pull/2182) Update generated code <!-- .hark/changes/2026-10-29_stripe-openapi_571382a7.change.md -->
   * Add support for new resources `V2.Core.Vault.GbBankAccount`, `V2.Core.Vault.UsBankAccount`, `V2.MoneyManagement.Adjustment`, `V2.MoneyManagement.FinancialAccount`, `V2.MoneyManagement.FinancialAddressCreditSimulation`, `V2.MoneyManagement.FinancialAddress`, `V2.MoneyManagement.InboundTransfer`, `V2.MoneyManagement.OutboundPayment`, `V2.MoneyManagement.OutboundSetupIntent`, `V2.MoneyManagement.PayoutIntent`, `V2.MoneyManagement.PayoutMethod`, `V2.MoneyManagement.PayoutMethodsBankAccountSpec`, `V2.MoneyManagement.ReceivedCredit`, `V2.MoneyManagement.RecipientVerification`, `V2.MoneyManagement.TransactionEntry`, and `V2.MoneyManagement.Transaction`
   * Add support for `acknowledge`, `create`, `recipient_verifications`, and `retrieve` methods on resource `V2.MoneyManagement.RecipientVerification`
@@ -314,7 +316,7 @@ This release changes the pinned API version to `2026-09-30.endive`.
 * [#2151](https://github.com/stripe/stripe-php/pull/2151) Fix account scoping for event notification handler callback clients <!-- .hark/changes/2026-09-16_zacchua_fix-event-handler-account-scoping.change.md -->
   - Fix callback clients to use the event's Stripe context and preserve the original client's non-account configuration.
   - Fix API errors when using an event notification handler with a client configured with a Stripe account.
-* ⚠️ Drop support for PHP 7.2 and 7.3 <!-- .hark/changes/2026-09-25_unknown_drop-support-php-7-2-7-3.change.md -->
+* ⚠️ [#2159](https://github.com/stripe/stripe-php/pull/2159) Drop support for PHP 7.2 and 7.3 <!-- .hark/changes/2026-09-25_unknown_drop-support-php-7-2-7-3.change.md -->
 * ⚠️ [#2140](https://github.com/stripe/stripe-php/pull/2140) Update generated code <!-- .hark/changes/2026-09-30_stripe-openapi_3bd8c3a1.change.md -->
   * Add support for new resources `Apps.Install`, `ProductCatalog.TrialOffer`, `Tax.Location`, and `ThreeDSecure.Authentication`
   * Add support for `all`, `create`, `retrieve`, `uninstall`, and `update` methods on resource `Apps.Install`
@@ -475,9 +477,9 @@ This release changes the pinned API version to `2026-08-26.dahlia`.
 
 * [#2124](https://github.com/stripe/stripe-php/pull/2124) Add new `EventNotificationHandler` class for better thin event management <!-- .hark/changes/2026-08-19_xavdid_add-new-eventnotific.change.md -->
   - We've been putting a lot of time into rethinking the event handling experience in the SDKs. This new class is the culmination [of that effort](https://stripe.dev/blog/event-notification-handlers-thin-events).
-  - They're designed for a tight coupling with both `StripeClient` and the fully-typed nature of [thin events](https://docs.stripe.com/event-destinations#thin-events). This delivers painless event destination upgrades, in-editor checks for common mistakes, and better code modularity.
+  - They're designed for a tight coupling with both `StripeClient` and the fully-typed nature of [thin events](https://docs.stripe.com/events/how-events-work#thin-events). This delivers painless event destination upgrades, in-editor checks for common mistakes, and better code modularity.
   - Now that we've released [thin event notifications for v1 objects](https://docs.stripe.com/changelog#2026-08-26.dahlia), these new handlers are our recommended path for all integrations using thin event notifications.
-  - See more detailed docs here: https://docs.stripe.com/webhooks/event-notification-handlers
+  - See more detailed docs here: https://docs.stripe.com/events/manage-webhook-endpoints#event-notification-handlers
 * [#2113](https://github.com/stripe/stripe-php/pull/2113) Support discriminated unions in the V2 runtime and fix array coercion <!-- .hark/changes/2026-08-25_jar_support-discriminate-unions.change.md -->
   - Adds support for `nullable` and `discriminatedUnion` field encodings in the V2 coercion runtime, so `int64` and `decimal` fields wrapped in those schema kinds convert correctly.
   - Encoding a V2 request throws `\Stripe\Exception\InvalidArgumentException` when a polymorphic (discriminated union) parameter is missing its discriminator field, or that field is not a string.
@@ -506,7 +508,7 @@ This release changes the pinned API version to `2026-08-26.dahlia`.
   * Add support for error codes `authentication_failure`, `capability_not_active`, `expired_payment_method`, `incorrect_postal_code`, `invalid_canceled_subscription_fields`, and `payment_method_restricted` on `Invoice.last_finalization_error`, `PaymentIntent.last_payment_error`, `SetupAttempt.setup_error`, `SetupIntent.last_setup_error`, `StripeError`, and `Terminal.Reader.action.api_error`
 
 ## <a id="21-2-1"></a>21.2.1 - 2026-08-20
-* [#2126](https://github.com/stripe/stripe-php/pull/2126) Don't emit agent hint during tests. Fixes [#2125](https://github.com/stripe/stripe-php/issues/2125) <!-- .hark/changes/2026-08-20_xavdid_don-t-emit.change.md -->
+* [#2126](https://github.com/stripe/stripe-php/pull/2126) Don't emit agent hint during tests. <!-- .hark/changes/2026-08-20_xavdid_don-t-emit.change.md -->
 
 ## <a id="21-2-0"></a>21.2.0 - 2026-08-10
 * [#2112](https://github.com/stripe/stripe-php/pull/2112) Add `stripe.major_api_version` constant <!-- .hark/changes/2026-07-31_xavdid_add-stripe-majorapivers.change.md -->
@@ -518,7 +520,7 @@ This release changes the pinned API version to `2026-08-26.dahlia`.
     - `BaseStripeClient::parseEventNotificationWithoutVerification($payload)`
   - Added `WebhookSignature::generateSignatureHeader($payload, $secret, $timestamp = null)`, which computes a full `Stripe-Signature` header for the given payload. Useful for unit tests!
 * [#2119](https://github.com/stripe/stripe-php/pull/2119) Surface `object` property on `EventNotification` <!-- .hark/changes/2026-08-07_xavdid_surface-object-property.change.md -->
-* [#2115](https://github.com/stripe/stripe-php/pull/2115) Fix v2 timestamp phpdoc type annotations ([#2114](https://github.com/stripe/stripe-php/issues/2114)) <!-- .hark/changes/2026-08-07_zacchua_fix-v2-timestamp.change.md -->
+* [#2115](https://github.com/stripe/stripe-php/pull/2115) Fix v2 timestamp phpdoc type annotations <!-- .hark/changes/2026-08-07_zacchua_fix-v2-timestamp.change.md -->
 
 ## <a id="21-1-1"></a>21.1.1 - 2026-07-30
 * [#2110](https://github.com/stripe/stripe-php/pull/2110) suppress warnings when we can't access a directory <!-- .hark/changes/2026-07-30_xavdid_suppress-warnings-can.change.md -->
@@ -578,7 +580,7 @@ We're releasing it as a major out of an abundance of caution, but it should be f
 * [#2098](https://github.com/stripe/stripe-php/pull/2098) Replace source hash with Telemetry UUID <!-- .hark/changes/2026-07-16_xavdid_replace-source-hash.change.md -->
 
 ## <a id="20-3-1"></a>20.3.1 - 2026-07-09
-* [#2093](https://github.com/stripe/stripe-php/pull/2093) Add TStripeObject to iterator PHPDoc comments (fixes [#2091](https://github.com/stripe/stripe-php/issues/2091)) <!-- .hark/changes/2026-07-08_zacchua_add-tstripeobjec-iterator.change.md -->
+* [#2093](https://github.com/stripe/stripe-php/pull/2093) Add TStripeObject to iterator PHPDoc comments <!-- .hark/changes/2026-07-08_zacchua_add-tstripeobjec-iterator.change.md -->
   - Fixed: PHPStan no longer infers iterated Collection values as `mixed`; loop variables are now correctly typed as the collection's generic type parameter
 
 ## <a id="20-3-0"></a>20.3.0 - 2026-06-24
@@ -712,7 +714,9 @@ Please review details for the breaking changes and alternatives in the [Stripe A
 
 * [#2033](https://github.com/stripe/stripe-php/pull/2033) Add runtime support for V2 int64 string-encoded fields <!-- .hark/changes/2026-03-18_mbroshi_add-runtime-support.change.md -->
 * [#2011](https://github.com/stripe/stripe-php/pull/2011) Ensure that `previous_attributes` is always an instance of `StripeObject` <!-- .hark/changes/2026-03-18_xavdid_ensure-previousattr-always.change.md -->
-* ⚠️ [#2038](https://github.com/stripe/stripe-php/pull/2038) Drop support for PHP < 7.2. This is also the **last major version to support PHP 7.2 and 7.3**. Please upgrade to 7.4+ before September 2026. See the [versioning policy](https://docs.stripe.com/sdks/versioning?lang=php#stripe-sdk-language-version-support-policy) for more information. <!-- .hark/changes/2026-03-19_xavdid_drop-support-php.change.md -->
+* ⚠️ [#2038](https://github.com/stripe/stripe-php/pull/2038) Drop support for PHP < 7.2. <!-- .hark/changes/2026-03-19_xavdid_drop-support-php.change.md -->
+
+  This is also the **last major version to support PHP 7.2 and 7.3**. Please upgrade to 7.4+ before September 2026. See the [versioning policy](https://docs.stripe.com/sdks/versioning?lang=php#stripe-sdk-language-version-support-policy) for more information.
 * ⚠️ [#2042](https://github.com/stripe/stripe-php/pull/2042) Preserve null values in v2 JSON request bodies <!-- .hark/changes/2026-03-24_jar_preserve-null-values.change.md -->
   - The SDK now preserves and sends `null` when set in V2 API metadata and params, enabling you to clear metadata entries and some unsettable properties for V2 APIs.
   - ⚠️ The `Util::objectsToIds()` method now has a required `$serializeNull` parameter to indicate if null values set in the object should be output in the resulting hash. This is relevant for V2 POST APIs to let callers clear emptyable values.
@@ -720,7 +724,7 @@ Please review details for the breaking changes and alternatives in the [Stripe A
 
 ### ⚠️ Breaking changes due to changes in the Stripe API
 * ⚠️ [#2041](https://github.com/stripe/stripe-php/pull/2041) Throw an error when using the wrong webhook parsing method <!-- .hark/changes/2026-03-23_xavdid_throw-error-using.change.md -->
-* ⚠️ Generated changes from [#2046](https://github.com/stripe/stripe-php/pull/2046), [#2044](https://github.com/stripe/stripe-php/pull/2044), [#2025](https://github.com/stripe/stripe-php/pull/2025) <!-- .hark/changes/2026-03-25_unknown_generated-changes-2046.change.md -->
+* ⚠️ Generated changes from #2046, #2044, #2025 <!-- .hark/changes/2026-03-25_unknown_generated-changes-2046.change.md -->
   * Add support for `upi_payments` on `Account.capabilities`, `Account.create().$params.capability`, and `Account.update().$params.capability`
   * Add support for `upi` on `Charge.payment_method_details`, `Checkout.Session.payment_method_options`, `Checkout\Session.create().$params.payment_method_option`, `ConfirmationToken.create().$params.payment_method_datum`, `ConfirmationToken.payment_method_preview`, `Mandate.payment_method_details`, `PaymentAttemptRecord.payment_method_details`, `PaymentIntent.confirm().$params.payment_method_datum`, `PaymentIntent.confirm().$params.payment_method_option`, `PaymentIntent.create().$params.payment_method_datum`, `PaymentIntent.create().$params.payment_method_option`, `PaymentIntent.payment_method_options`, `PaymentIntent.update().$params.payment_method_datum`, `PaymentIntent.update().$params.payment_method_option`, `PaymentMethod.create().$params`, `PaymentMethodConfiguration.create().$params`, `PaymentMethodConfiguration.update().$params`, `PaymentMethodConfiguration`, `PaymentMethod`, `PaymentRecord.payment_method_details`, `SetupAttempt.payment_method_details`, `SetupIntent.confirm().$params.payment_method_datum`, `SetupIntent.confirm().$params.payment_method_option`, `SetupIntent.create().$params.payment_method_datum`, `SetupIntent.create().$params.payment_method_option`, `SetupIntent.payment_method_options`, `SetupIntent.update().$params.payment_method_datum`, and `SetupIntent.update().$params.payment_method_option`
   * Add support for new value `tempo` on enums `Charge.payment_method_details.crypto.network`, `PaymentAttemptRecord.payment_method_details.crypto.network`, and `PaymentRecord.payment_method_details.crypto.network`
@@ -952,7 +956,7 @@ This release contains breaking changes (prefixed with ⚠️ below)
   ```
 * [#1925](https://github.com/stripe/stripe-php/pull/1925) add version deprecation note to README <!-- .hark/changes/2025-09-30_xavdid_add-version-deprecation.change.md -->
   - NOTE: we'll be dropping support for PHP 5.6, 7.0, and 7.1 in the next major version (March 2026). The README has been updated with a link to our new [language version support policy](https://docs.stripe.com/sdks/versioning?lang=php#stripe-sdk-language-version-support-policy)
-* ⚠️ [#1900](https://github.com/stripe/stripe-php/pull/1900) , [#1912](https://github.com/stripe/stripe-php/pull/1912) Update generated code based on incoming API changes in the `2025-09-30.clover` API version. <!-- .hark/changes/2025-09-23_stripe-openapi_1912-update-generated.change.md -->
+* ⚠️ [#1900](https://github.com/stripe/stripe-php/pull/1900) Update generated code based on incoming API changes in the `2025-09-30.clover` API version. <!-- .hark/changes/2025-09-23_stripe-openapi_1912-update-generated.change.md -->
   * ⚠️ Remove support for `link` and `pay_by_bank` on `PaymentMethod.update().$params`
   * ⚠️ Remove support for `coupon` on `Discount`, `PromotionCode.create().$params`, and `PromotionCode`. Use `Discount.source.coupon`, `PromotionCode.create().$params.promotion.code`, and `PromotionCode.promotion.code` instead.
   * ⚠️ Remove support for values `saturday` and `sunday` from enum `Account.settings.payouts.schedule.weekly_payout_days`
@@ -1270,8 +1274,8 @@ This release changes the pinned API version to `2024-09-30.acacia`.
   ### Additions
 
   * Add support for new value `international_transaction` on enum `Treasury.ReceivedCredit.failure_code`
-  * Add support for new Usage Billing APIs `Billing.MeterEvent`, `Billing.MeterEventAdjustments`, `Billing.MeterEventSession`, `Billing.MeterEventStream` and the new Events API `Core.Events` under the [v2 namespace ](https://docs.corp.stripe.com/api-v2-overview)
-  * Add new method `parseThinEvent()` on the `StripeClient` class to parse [thin events](https://docs.corp.stripe.com/event-destinations#events-overview).
+  * Add support for new Usage Billing APIs `Billing.MeterEvent`, `Billing.MeterEventAdjustments`, `Billing.MeterEventSession`, `Billing.MeterEventStream` and the new Events API `Core.Events` under the [v2 namespace ](https://docs.stripe.com/api-v2-overview)
+  * Add new method `parseThinEvent()` on the `StripeClient` class to parse [thin events](https://docs.stripe.com/events/how-events-work#thin-events).
   * Add a new method [rawRequest()](https://github.com/stripe/stripe-node/tree/master?tab=readme-ov-file#custom-requests) on the `StripeClient` class that takes a HTTP method type, url and relevant parameters to make requests to the Stripe API that are not yet supported in the SDK.
 
 ## <a id="15-10-0"></a>15.10.0 - 2024-09-18
@@ -1338,7 +1342,7 @@ This release changes the pinned API version to `2024-09-30.acacia`.
 ## <a id="15-0-0"></a>15.0.0 - 2024-06-24
 This release changes the pinned API version to `2024-06-20`.
 
-* [#1714](https://github.com/stripe/stripe-php/pull/1714) Please read the [API Changelog](https://docs.stripe.com/changelog/2024-06-20) and carefully review the API changes before upgrading. <!-- .hark/changes/2024-06-24_stripe-openapi_please-read-api.change.md -->
+* [#1714](https://github.com/stripe/stripe-php/pull/1714) Please read the API Changelog and carefully review the API changes before upgrading. <!-- .hark/changes/2024-06-24_stripe-openapi_please-read-api.change.md -->
 
   ### ⚠️ Breaking changes
 
@@ -1350,6 +1354,8 @@ This release changes the pinned API version to `2024-06-20`.
   * Add support for `finalize_amount` test helper method on resource `Issuing.Authorization`
   * Add support for `fleet` and `fuel` on `Issuing.Authorization`
   * Add support for new value `ch_uid` on enum `TaxId.type`
+
+  See [API Changelog](https://docs.stripe.com/changelog/2024-06-20).
 
 ## <a id="14-10-0"></a>14.10.0 - 2024-06-13
 * [#1706](https://github.com/stripe/stripe-php/pull/1706) Update generated code <!-- .hark/changes/2024-06-13_stripe-openapi_update-generated-code.change.md -->
@@ -1397,7 +1403,7 @@ This release changes the pinned API version to `2024-06-20`.
   * Add support for `mobilepay` on `PaymentMethodConfiguration`
 
 ## <a id="14-3-0"></a>14.3.0 - 2024-04-18
-* [#1682](https://github.com/stripe/stripe-php/pull/1682) Added @throws to autoPagingIterator. Fixes [#1678](https://github.com/stripe/stripe-php/issues/1678) <!-- .hark/changes/2024-04-18_prathmesh_added-throws-autopagingit.change.md -->
+* [#1682](https://github.com/stripe/stripe-php/pull/1682) Added @throws to autoPagingIterator. <!-- .hark/changes/2024-04-18_prathmesh_added-throws-autopagingit.change.md -->
 * [#1681](https://github.com/stripe/stripe-php/pull/1681) Update generated code <!-- .hark/changes/2024-04-18_stripe-openapi_update-generated-code.change.md -->
   * Add support for `create_preview` method on resource `Invoice`
   * Add support for `saved_payment_method_options` on `Checkout.Session`
@@ -1606,7 +1612,9 @@ This release changes the pinned API version to `2024-04-10`.
 ## <a id="13-0-0"></a>13.0.0 - 2023-10-16
 This release changes the pinned API version to `2023-10-16`.
 
-* Please read the [API Changelog](https://docs.stripe.com/changelog/2023-10-16) and carefully review the API changes before upgrading `stripe-php` package. <!-- .hark/changes/2023-10-16_unknown_please-read-api.change.md -->
+* Please read the API Changelog and carefully review the API changes before upgrading `stripe-php` package. <!-- .hark/changes/2023-10-16_unknown_please-read-api.change.md -->
+
+  See [API Changelog](https://docs.stripe.com/changelog/2023-10-16).
 * [#1593](https://github.com/stripe/stripe-php/pull/1593) Update generated code <!-- .hark/changes/2023-10-16_stripe-openapi_update-generated-code.change.md -->
   - Added `additional_tos_acceptances` field on `Person`
 
@@ -2028,7 +2036,9 @@ Breaking changes that arose during code generation of the library that we postpo
 * ⚠️ Remove `allTransactions` method from `SourceService` service. Please use `allSourceTransactions` method instead. <!-- .hark/changes/2022-08-02_unknown_remove-alltransacti-method.change.md -->
 * ⚠️ Remove `AssociatedObjects` array property from `EphemeralKey` resource. The field was undocumented and unsupported. <!-- .hark/changes/2022-08-02_unknown_remove-associatedob-array.change.md -->
 * ⚠️ Remove `cancel` method from `Transfer` and `TransferService`. This method is deprecated. <!-- .hark/changes/2022-08-02_unknown_remove-cancel-method.change.md -->
-* ⚠️ Remove `CAPABILITY_CARD_PAYMENTS`, `CAPABILITY_LEGACY_PAYMENTS`, `CAPABILITY_PLATFORM_PAYMENTS`, `CAPABILITY_TRANSFERS`, `CAPABILITY_STATUS_ACTIVE`, `CAPABILITY_STATUS_INACTIVE`, and `CAPABILITY_STATUS_PENDING` constants from `Account` resource. Please use up-to-date values from https://stripe.com/docs/connect/account-capabilities. <!-- .hark/changes/2022-08-02_unknown_remove-capabilityca-capabilityle.change.md -->
+* ⚠️ Remove `CAPABILITY_CARD_PAYMENTS`, `CAPABILITY_LEGACY_PAYMENTS`, `CAPABILITY_PLATFORM_PAYMENTS`, `CAPABILITY_TRANSFERS`, `CAPABILITY_STATUS_ACTIVE`, `CAPABILITY_STATUS_INACTIVE`, and `CAPABILITY_STATUS_PENDING` constants from `Account` resource. <!-- .hark/changes/2022-08-02_unknown_remove-capabilityca-capabilityle.change.md -->
+
+  Please use up-to-date values from https://stripe.com/docs/connect/account-capabilities.
 * ⚠️ Remove deprecated `AlipayAccount`, `BitcoinReceiver`, `BitcoinTransaction`, `Recipient`, `RecipientTransfer`, and `ThreeDSecure` resources. <!-- .hark/changes/2022-08-02_unknown_remove-deprecated-alipayaccoun.change.md -->
 * ⚠️ Remove deprecated error code constants from `ErrorObject`: `CODE_ACCOUNT_ALREADY_EXISTS`, `CODE_ORDER_CREATION_FAILED`, `CODE_ORDER_REQUIRED_SETTINGS`, `CODE_ORDER_STATUS_INVALID`, `CODE_ORDER_UPSTREAM_TIMEOUT`, and `CODE_UPSTREAM_ORDER_CREATION_FAILED`. <!-- .hark/changes/2022-08-02_unknown_remove-deprecated-error.change.md -->
 * ⚠️ Remove deprecated event constants from `Webhook`: `ISSUER_FRAUD_RECORD_CREATED`, ` ORDER_PAYMENT_FAILED`, `ORDER_PAYMENT_SUCCEEDED`, `ORDER_UPDATED`, `ORDER_RETURN_CREATED`, `PAYMENT_METHOD_CARD_AUTOMATICALLY_UPDATED`, `PING`, `PROMOTION_CODE_DELETED`, and `TREASURY_RECEIVED_CREDIT_REVERSED`. The events are deprecated and no longer sent by Stripe. <!-- .hark/changes/2022-08-02_unknown_remove-deprecated-event.change.md -->
@@ -2134,7 +2144,9 @@ Breaking changes that arose during code generation of the library that we postpo
   * Add support for `description` on `Subscription`
 
 ## <a id="8-0-0"></a>8.0.0 - 2022-05-09
-* ⚠️ [#1283](https://github.com/stripe/stripe-php/pull/1283) Major version release of v8.0.0. The [migration guide](https://github.com/stripe/stripe-php/wiki/Migration-Guide-for-v8) contains more information. <!-- .hark/changes/2022-05-09_richardm_major-version-release.change.md -->
+* ⚠️ [#1283](https://github.com/stripe/stripe-php/pull/1283) Major version release of v8.0.0. <!-- .hark/changes/2022-05-09_richardm_major-version-release.change.md -->
+
+  The [migration guide](https://github.com/stripe/stripe-php/wiki/Migration-Guide-for-v8) contains more information.
 
   (⚠️ = breaking changes):
   * ⚠️ Replace the legacy `Order` API with the new `Order` API.
@@ -2230,7 +2242,7 @@ Breaking changes that arose during code generation of the library that we postpo
 ## <a id="7-115-0"></a>7.115.0 - 2022-03-01
 * [#1244](https://github.com/stripe/stripe-php/pull/1244) API Updates <!-- .hark/changes/2022-02-23_yejia_api-updates.change.md -->
   * Add support for new values `bbpos_wisepad3` and `stripe_m2` on enum `Terminal.Reader.device_type`
-* [#1245](https://github.com/stripe/stripe-php/pull/1245) [#1247](https://github.com/stripe/stripe-php/pull/1247) API Updates <!-- .hark/changes/2022-03-01_richardm_1247-api-updates.change.md -->
+* [#1245](https://github.com/stripe/stripe-php/pull/1245) API Updates <!-- .hark/changes/2022-03-01_richardm_1247-api-updates.change.md -->
   * Add support for new resource `TestHelpers.TestClock`
   * Add support for `test_clock` on `Customer`, `Invoice`, `InvoiceItem`, `Quote`, `Subscription`, and `SubscriptionSchedule`
   * Add support for `next_action` on `Refund`
@@ -2606,7 +2618,9 @@ This release changes the pinned API version to `2020-08-27`.
 * [#933](https://github.com/stripe/stripe-php/pull/933) Services bugfix: convert nested null params to empty strings <!-- .hark/changes/2020-05-15_richardm_services-bugfix-convert.change.md -->
 
 ## <a id="7-33-0"></a>7.33.0 - 2020-05-14
-* [#771](https://github.com/stripe/stripe-php/pull/771) Introduce client/services API. The [migration guide](https://github.com/stripe/stripe-php/wiki/Migration-to-StripeClient-and-services-in-7.33.0) contains before & after examples of the backwards-compatible changes. <!-- .hark/changes/2020-05-14_richardm_introduce-client-services.change.md -->
+* [#771](https://github.com/stripe/stripe-php/pull/771) Introduce client/services API. <!-- .hark/changes/2020-05-14_richardm_introduce-client-services.change.md -->
+
+  The [migration guide](https://github.com/stripe/stripe-php/wiki/Migration-to-StripeClient-and-services-in-7.33.0) contains before & after examples of the backwards-compatible changes.
 
 ## <a id="7-32-1"></a>7.32.1 - 2020-05-13
 * [#932](https://github.com/stripe/stripe-php/pull/932) Fix multiple PHPDoc <!-- .hark/changes/2020-05-13_remi_fix-multiple-phpdoc.change.md -->
@@ -3354,7 +3368,9 @@ Pull requests included in this release:
 * Add a verification routine for external accounts <!-- .hark/changes/2015-12-01_unknown_add-verification-routine.change.md -->
 
 ## <a id="3-4-0"></a>3.4.0 - 2015-09-14
-* Products, SKUs, and Orders -- https://stripe.com/relay <!-- .hark/changes/2015-09-14_unknown_products-skus-orders.change.md -->
+* Products, SKUs, and Orders <!-- .hark/changes/2015-09-14_unknown_products-skus-orders.change.md -->
+
+  See https://stripe.com/relay.
 
 ## <a id="3-3-0"></a>3.3.0 - 2015-09-11
 * Add support for 429 Rate Limit response <!-- .hark/changes/2015-09-11_unknown_add-support-429.change.md -->
@@ -3480,7 +3496,9 @@ Pull requests included in this release:
 * Add support for unsetting attributes by updating to NULL. Setting properties to a blank string is now an error. <!-- .hark/changes/2013-08-12_unknown_add-support-unsetting.change.md -->
 
 ## <a id="1-8-1"></a>1.8.1 - 2013-07-12
-* Add support for multiple cards API (Stripe API version 2013-07-12: https://docs.stripe.com/changelog/2013-07-05) <!-- .hark/changes/2013-07-12_unknown_add-support-multiple.change.md -->
+* Add support for multiple cards API (Stripe API version 2013-07-12) <!-- .hark/changes/2013-07-12_unknown_add-support-multiple.change.md -->
+
+  See https://docs.stripe.com/changelog/2013-07-05.
 
 ## <a id="1-8-0"></a>1.8.0 - 2013-06-22
 * Add new Recipient resource <!-- .hark/changes/2013-06-22_unknown_add-new-recipient.change.md -->
