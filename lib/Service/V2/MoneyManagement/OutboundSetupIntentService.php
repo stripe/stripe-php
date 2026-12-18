@@ -99,7 +99,7 @@ class OutboundSetupIntentService extends \Stripe\Service\AbstractService
     }
 
     /**
-     * Create an OutboundSetupIntent object from a bank account token.
+     * Create an Outbound Setup Intent object from a token.
      *
      * @param null|array{token: string, usage_intent?: string} $params
      * @param null|RequestOptionsArray|\Stripe\Util\RequestOptions $opts
