@@ -177,7 +177,7 @@ class UsBankAccountService extends \Stripe\Service\AbstractService
 
     /**
      * Update a USBankAccount object. This is limited to supplying a previously empty
-     * routing_number field.
+     * `routing_number` or `fedwire_routing_number` field.
      *
      * @param string $id
      * @param null|array{fedwire_routing_number?: string, routing_number?: string} $params

@@ -1,6 +1,7 @@
 ---
-title: "Keep API keys and webhook signing secrets out of SDK diagnostics"
+title: Keep API keys and webhook signing secrets out of SDK diagnostics
 semver_level: major
+released_in_version: 24.0.0
 ---
 
 - Public API methods that could accept an API key or secret have been marked with #[\SensitiveParameter].

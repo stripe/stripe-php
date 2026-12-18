@@ -5242,6 +5242,53 @@ final class GeneratedExamplesTest extends TestCase
         self::assertInstanceOf(V2\Core\Account::class, $result);
     }
 
+    public function testV2CoreAccountPost4()
+    {
+        $this->stubRequest(
+            'post',
+            '/v2/core/accounts/id_123/reject',
+            ['reason' => 'fraud_no_intent_to_fulfill'],
+            [],
+            false,
+            [
+                'object' => 'v2.core.account',
+                'applied_configurations' => ['0' => 'recipient'],
+                'created' => '1970-01-12T21:42:34.472Z',
+                'id' => 'obj_123',
+                'livemode' => [],
+            ],
+            200,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+        $result = $this->v2Client->v2->core->accounts->reject(
+            'id_123',
+            ['reason' => 'fraud_no_intent_to_fulfill']
+        );
+        self::assertInstanceOf(V2\Core\Account::class, $result);
+    }
+
+    public function testV2CoreAccountPost5()
+    {
+        $this->stubRequest(
+            'post',
+            '/v2/core/accounts/id_123/unreject',
+            [],
+            [],
+            false,
+            [
+                'object' => 'v2.core.account',
+                'applied_configurations' => ['0' => 'recipient'],
+                'created' => '1970-01-12T21:42:34.472Z',
+                'id' => 'obj_123',
+                'livemode' => [],
+            ],
+            200,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+        $result = $this->v2Client->v2->core->accounts->unreject('id_123', []);
+        self::assertInstanceOf(V2\Core\Account::class, $result);
+    }
+
     public function testV2CoreAccountsPersonGet()
     {
         $this->stubRequest(
@@ -6920,7 +6967,7 @@ final class GeneratedExamplesTest extends TestCase
                                     'transaction_purpose' => 'payroll',
                                 ],
                             ],
-                            'preferred_networks' => ['rtp'],
+                            'preferred_networks' => ['swift'],
                         ],
                     ],
                     'recipient' => 'recipient',
@@ -6979,7 +7026,7 @@ final class GeneratedExamplesTest extends TestCase
                                 'transaction_purpose' => 'payroll',
                             ],
                         ],
-                        'preferred_networks' => ['rtp'],
+                        'preferred_networks' => ['swift'],
                     ],
                 ],
                 'recipient' => 'recipient',
@@ -7275,7 +7322,7 @@ final class GeneratedExamplesTest extends TestCase
                                     'transaction_purpose' => 'payroll',
                                 ],
                             ],
-                            'preferred_networks' => ['rtp'],
+                            'preferred_networks' => ['swift'],
                         ],
                     ],
                     'recipient' => 'recipient',
@@ -7323,7 +7370,7 @@ final class GeneratedExamplesTest extends TestCase
                                 'transaction_purpose' => 'payroll',
                             ],
                         ],
-                        'preferred_networks' => ['rtp'],
+                        'preferred_networks' => ['swift'],
                     ],
                 ],
                 'recipient' => 'recipient',
@@ -8193,6 +8240,238 @@ final class GeneratedExamplesTest extends TestCase
             []
         );
         self::assertInstanceOf(V2\MoneyManagement\TransactionEntry::class, $result);
+    }
+
+    public function testV2SignalsAccountActivityPost()
+    {
+        $this->stubRequest(
+            'post',
+            '/v2/signals/account_activities',
+            ['type' => 'registration_attempt'],
+            [],
+            false,
+            [
+                'object' => 'v2.signals.account_activity',
+                'created' => '1970-01-12T21:42:34.472Z',
+                'id' => 'obj_123',
+                'livemode' => [],
+                'occurred_at' => '1970-01-10T01:49:44.717Z',
+                'type' => 'registration_attempt',
+            ],
+            200,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+        $result = $this->v2Client->v2->signals->accountActivities->create([
+            'type' => 'registration_attempt',
+        ]);
+        self::assertInstanceOf(V2\Signals\AccountActivity::class, $result);
+    }
+
+    public function testV2SignalsAccountActivityDelete()
+    {
+        $this->stubRequest(
+            'delete',
+            '/v2/signals/account_activities/id_123',
+            [],
+            [],
+            false,
+            [
+                'id' => 'abc_123',
+                'object' => 'some.object.tag',
+            ],
+            200,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+        $result = $this->v2Client->v2->signals->accountActivities->delete(
+            'id_123',
+            []
+        );
+        self::assertInstanceOf(V2\DeletedObject::class, $result);
+    }
+
+    public function testV2SignalsAccountActivityGet()
+    {
+        $this->stubRequest(
+            'get',
+            '/v2/signals/account_activities/id_123',
+            [],
+            [],
+            false,
+            [
+                'object' => 'v2.signals.account_activity',
+                'created' => '1970-01-12T21:42:34.472Z',
+                'id' => 'obj_123',
+                'livemode' => [],
+                'occurred_at' => '1970-01-10T01:49:44.717Z',
+                'type' => 'registration_attempt',
+            ],
+            200,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+        $result = $this->v2Client->v2->signals->accountActivities->retrieve(
+            'id_123',
+            []
+        );
+        self::assertInstanceOf(V2\Signals\AccountActivity::class, $result);
+    }
+
+    public function testV2SignalsAccountEvaluationPost()
+    {
+        $this->stubRequest(
+            'post',
+            '/v2/signals/account_evaluations',
+            [
+                'account_details' => [
+                    'account' => 'account',
+                    'customer' => 'customer',
+                    'data' => [
+                        'contact_email' => 'contact_email',
+                        'defaults' => [
+                            'profile' => [
+                                'business_url' => 'business_url',
+                                'doing_business_as' => 'doing_business_as',
+                                'product_description' => 'product_description',
+                            ],
+                        ],
+                        'identity' => [
+                            'business_details' => [
+                                'registered_name' => 'registered_name',
+                            ],
+                        ],
+                    ],
+                ],
+                'requested_signals' => ['user_multi_accounting'],
+            ],
+            [],
+            false,
+            [
+                'object' => 'v2.signals.account_evaluation',
+                'account_details' => [],
+                'created' => '1970-01-12T21:42:34.472Z',
+                'id' => 'obj_123',
+                'livemode' => [],
+                'pending_signals' => ['0' => 'fraudulent_website'],
+                'requested_signals' => ['0' => 'user_multi_accounting'],
+            ],
+            200,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+        $result = $this->v2Client->v2->signals->accountEvaluations->create([
+            'account_details' => [
+                'account' => 'account',
+                'customer' => 'customer',
+                'data' => [
+                    'contact_email' => 'contact_email',
+                    'defaults' => [
+                        'profile' => [
+                            'business_url' => 'business_url',
+                            'doing_business_as' => 'doing_business_as',
+                            'product_description' => 'product_description',
+                        ],
+                    ],
+                    'identity' => [
+                        'business_details' => [
+                            'registered_name' => 'registered_name',
+                        ],
+                    ],
+                ],
+            ],
+            'requested_signals' => ['user_multi_accounting'],
+        ]);
+        self::assertInstanceOf(V2\Signals\AccountEvaluation::class, $result);
+    }
+
+    public function testV2SignalsAccountEvaluationGet()
+    {
+        $this->stubRequest(
+            'get',
+            '/v2/signals/account_evaluations/id_123',
+            [],
+            [],
+            false,
+            [
+                'object' => 'v2.signals.account_evaluation',
+                'account_details' => [],
+                'created' => '1970-01-12T21:42:34.472Z',
+                'id' => 'obj_123',
+                'livemode' => [],
+                'pending_signals' => ['0' => 'fraudulent_website'],
+                'requested_signals' => ['0' => 'user_multi_accounting'],
+            ],
+            200,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+        $result = $this->v2Client->v2->signals->accountEvaluations->retrieve(
+            'id_123',
+            []
+        );
+        self::assertInstanceOf(V2\Signals\AccountEvaluation::class, $result);
+    }
+
+    public function testV2SignalsAccountSignalGet()
+    {
+        $this->stubRequest(
+            'get',
+            '/v2/signals/account_signals',
+            [
+                'account_details' => [
+                    'account' => 'account',
+                    'customer' => 'customer',
+                ],
+                'type' => ['user_account_sharing'],
+            ],
+            [],
+            false,
+            [
+                'data' => [
+                    '0' => [
+                        'object' => 'v2.signals.account_signal',
+                        'created' => '1970-01-12T21:42:34.472Z',
+                        'id' => 'obj_123',
+                        'livemode' => [],
+                        'type' => 'user_account_sharing',
+                    ],
+                ],
+                'next_page_url' => null,
+                'previous_page_url' => null,
+            ],
+            200,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+        $result = $this->v2Client->v2->signals->accountSignals->all([
+            'account_details' => [
+                'account' => 'account',
+                'customer' => 'customer',
+            ],
+            'type' => ['user_account_sharing'],
+        ]);
+        self::assertInstanceOf(V2\Collection::class, $result);
+        self::assertInstanceOf(V2\Signals\AccountSignal::class, $result->data[0]);
+    }
+
+    public function testV2SignalsAccountSignalGet2()
+    {
+        $this->stubRequest(
+            'get',
+            '/v2/signals/account_signals/id_123',
+            [],
+            [],
+            false,
+            [
+                'object' => 'v2.signals.account_signal',
+                'created' => '1970-01-12T21:42:34.472Z',
+                'id' => 'obj_123',
+                'livemode' => [],
+                'type' => 'user_account_sharing',
+            ],
+            200,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+        $result = $this->v2Client->v2->signals->accountSignals->retrieve(
+            'id_123',
+            []
+        );
+        self::assertInstanceOf(V2\Signals\AccountSignal::class, $result);
     }
 
     public function testV2TestHelpersMoneyManagementPost()
