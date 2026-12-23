@@ -69,8 +69,12 @@ class TransferReversal extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function save($opts = null)
-    {
+    public function save(
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return $this->_save($opts);
     }
 }

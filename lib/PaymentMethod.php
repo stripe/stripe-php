@@ -48,7 +48,7 @@ namespace Stripe;
  * @property null|(object{}&StripeObject) $konbini
  * @property null|(object{brand: null|string, last4: null|string}&StripeObject) $kr_card
  * @property null|(object{email: null|string, persistent_token?: string}&StripeObject) $link
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property null|(object{}&StripeObject) $mb_way
  * @property null|StripeObject $metadata Set of <a href="https://docs.stripe.com/api/metadata">key-value pairs</a> that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
  * @property null|(object{}&StripeObject) $mobilepay
@@ -80,6 +80,7 @@ namespace Stripe;
  * @property null|(object{vpa: null|string}&StripeObject) $upi
  * @property null|(object{account_holder_type: null|string, account_type: null|string, bank_name: null|string, financial_connections_account: null|string, fingerprint: null|string, last4: null|string, networks: null|(object{preferred: null|string, supported: string[]}&StripeObject), routing_number: null|string, status_details: null|(object{blocked?: (object{network_code: null|string, reason: null|string}&StripeObject)}&StripeObject)}&StripeObject) $us_bank_account
  * @property null|(object{}&StripeObject) $wechat_pay
+ * @property null|(object{}&StripeObject) $wero
  * @property null|(object{}&StripeObject) $zip
  */
 class PaymentMethod extends ApiResource
@@ -150,6 +151,7 @@ class PaymentMethod extends ApiResource
     const TYPE_UPI = 'upi';
     const TYPE_US_BANK_ACCOUNT = 'us_bank_account';
     const TYPE_WECHAT_PAY = 'wechat_pay';
+    const TYPE_WERO = 'wero';
     const TYPE_ZIP = 'zip';
 
     /**
@@ -163,15 +165,19 @@ class PaymentMethod extends ApiResource
      * href="/docs/payments/save-and-reuse">SetupIntent</a> API to collect payment
      * method details ahead of a future payment.
      *
-     * @param null|array{acss_debit?: array{account_number: string, institution_number: string, transit_number: string}, affirm?: array{}, afterpay_clearpay?: array{}, alipay?: array{}, allow_redisplay?: string, alma?: array{}, amazon_pay?: array{}, au_becs_debit?: array{account_number: string, bsb_number: string}, bacs_debit?: array{account_number?: string, sort_code?: string}, bancontact?: array{}, billie?: array{}, billing_details?: array{address?: null|array{city?: string, country?: string, line1?: string, line2?: string, postal_code?: string, state?: string}, email?: null|string, name?: null|string, phone?: null|string, tax_id?: string}, bizum?: array{}, blik?: array{}, boleto?: array{tax_id: string}, card?: array{cvc?: string, exp_month?: int, exp_year?: int, networks?: array{preferred?: string}, number?: string, token?: string}, cashapp?: array{}, crypto?: array{}, custom?: array{type: string}, customer?: string, customer_balance?: array{}, eps?: array{bank?: string}, expand?: string[], fpx?: array{account_holder_type?: string, bank: string}, giropay?: array{}, grabpay?: array{}, ideal?: array{bank?: string}, interac_present?: array{}, kakao_pay?: array{}, klarna?: array{dob?: array{day: int, month: int, year: int}}, konbini?: array{}, kr_card?: array{}, link?: array{}, mb_way?: array{}, metadata?: array<string, string>, mobilepay?: array{}, multibanco?: array{}, naver_pay?: array{funding?: string}, nz_bank_account?: array{account_holder_name?: string, account_number: string, bank_code: string, branch_code: string, reference?: string, suffix: string}, oxxo?: array{}, p24?: array{bank?: string}, pay_by_bank?: array{}, payco?: array{}, payment_method?: string, paynow?: array{}, paypal?: array{}, paypay?: array{}, payto?: array{account_number?: string, bsb_number?: string, pay_id?: string}, pix?: array{}, promptpay?: array{}, radar_options?: array{session?: string}, revolut_pay?: array{}, samsung_pay?: array{}, satispay?: array{}, scalapay?: array{}, sepa_debit?: array{iban: string}, sequra?: array{}, sofort?: array{country: string}, sunbit?: array{}, swish?: array{}, twint?: array{}, type?: string, upi?: array{mandate_options?: array{amount?: int, amount_type?: string, description?: string, end_date?: int}}, us_bank_account?: array{account_holder_type?: string, account_number?: string, account_type?: string, financial_connections_account?: string, routing_number?: string}, wechat_pay?: array{}, zip?: array{}} $params
+     * @param null|array{acss_debit?: array{account_number: string, institution_number: string, transit_number: string}, affirm?: array{}, afterpay_clearpay?: array{}, alipay?: array{}, allow_redisplay?: string, alma?: array{}, amazon_pay?: array{}, au_becs_debit?: array{account_number: string, bsb_number: string}, bacs_debit?: array{account_number?: string, sort_code?: string}, bancontact?: array{}, billie?: array{}, billing_details?: array{address?: null|array{city?: string, country?: string, line1?: string, line2?: string, postal_code?: string, state?: string}, email?: null|string, name?: null|string, phone?: null|string, tax_id?: string}, bizum?: array{}, blik?: array{}, boleto?: array{tax_id: string}, card?: array{cvc?: string, exp_month?: int, exp_year?: int, networks?: array{preferred?: string}, number?: string, token?: string}, cashapp?: array{}, crypto?: array{}, custom?: array{type: string}, customer?: string, customer_balance?: array{}, eps?: array{bank?: string}, expand?: string[], fpx?: array{account_holder_type?: string, bank: string}, giropay?: array{}, grabpay?: array{}, ideal?: array{bank?: string}, interac_present?: array{}, kakao_pay?: array{}, klarna?: array{dob?: array{day: int, month: int, year: int}}, konbini?: array{}, kr_card?: array{}, link?: array{}, mb_way?: array{}, metadata?: array<string, string>, mobilepay?: array{}, multibanco?: array{}, naver_pay?: array{funding?: string}, nz_bank_account?: array{account_holder_name?: string, account_number: string, bank_code: string, branch_code: string, reference?: string, suffix: string}, oxxo?: array{}, p24?: array{bank?: string}, pay_by_bank?: array{}, payco?: array{}, payment_method?: string, paynow?: array{}, paypal?: array{}, paypay?: array{}, payto?: array{account_number?: string, bsb_number?: string, pay_id?: string}, pix?: array{}, promptpay?: array{}, radar_options?: array{session?: string}, revolut_pay?: array{}, samsung_pay?: array{}, satispay?: array{}, scalapay?: array{}, sepa_debit?: array{iban: string}, sequra?: array{}, sofort?: array{country: string}, sunbit?: array{}, swish?: array{}, twint?: array{}, type?: string, upi?: array{mandate_options?: array{amount?: int, amount_type?: string, description?: string, end_date?: int}}, us_bank_account?: array{account_holder_type?: string, account_number?: string, account_type?: string, financial_connections_account?: string, routing_number?: string, token?: string}, wechat_pay?: array{}, wero?: array{}, zip?: array{}} $params
      * @param null|array|string $options
      *
      * @return PaymentMethod the created resource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function create($params = null, $options = null)
-    {
+    public static function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $options = null
+    ) {
+        $options = Util\RequestOptions::protect($options);
         self::_validateParams($params);
         $url = static::classUrl();
 
@@ -192,8 +198,12 @@ class PaymentMethod extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function all($params = null, $opts = null)
-    {
+    public static function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = static::classUrl();
 
         return static::_requestPage($url, Collection::class, $params, $opts);
@@ -212,8 +222,12 @@ class PaymentMethod extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieve($id, $opts = null)
-    {
+    public static function retrieve(
+        $id,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $opts = Util\RequestOptions::parse($opts);
         $instance = new static($id, $opts);
         $instance->refresh();
@@ -233,8 +247,13 @@ class PaymentMethod extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function update($id, $params = null, $opts = null)
-    {
+    public static function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         self::_validateParams($params);
         $url = static::resourceUrl($id);
 
@@ -253,8 +272,12 @@ class PaymentMethod extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function attach($params = null, $opts = null)
-    {
+    public function attach(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/attach';
         list($response, $opts) = $this->_request('post', $url, $params, $opts);
         $this->refreshFrom($response, $opts);
@@ -270,8 +293,12 @@ class PaymentMethod extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public function detach($params = null, $opts = null)
-    {
+    public function detach(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/detach';
         list($response, $opts) = $this->_request('post', $url, $params, $opts);
         $this->refreshFrom($response, $opts);

@@ -3,12 +3,22 @@
 namespace Stripe\Util;
 
 /**
+ * @property null|string $apiKey
+ *
  * @phpstan-type RequestOptionsArray array{api_key?: string, idempotency_key?: string, stripe_account?: string, stripe_context?: string|\Stripe\StripeContext, stripe_version?: string, api_base?: string, max_network_retries?: int, headers?: Array }
  *
  * @psalm-type RequestOptionsArray = array{api_key?: string, idempotency_key?: string, stripe_account?: string, stripe_context?: string|\Stripe\StripeContext, stripe_version?: string, api_base?: string, max_network_retries?: int, headers?: Array }
  */
 class RequestOptions
 {
+    const API_KEY_SERIALIZATION_CONSTANT = 'API_KEY_SERIALIZATION_CONSTANT';
+
+    /**
+     * @internal Explicitly clears Stripe-Account, including the process-global fallback.
+     * An empty string cannot identify an account and is removed before sending headers.
+     */
+    const STRIPE_ACCOUNT_UNSET = '';
+
     /**
      * @var array<string> a list of headers that should be persisted across requests
      */
@@ -18,11 +28,16 @@ class RequestOptions
         'Stripe-Version',
     ];
 
-    /** @var array<string, string> */
+    /**
+     * Caller-supplied headers may appear in dumps and exception traces.
+     * Set API keys through the client or request options instead of a custom header.
+     *
+     * @var array<string, string>
+     */
     public $headers;
 
-    /** @var null|string */
-    public $apiKey;
+    /** @var null|Secret */
+    private $apiKeySecret;
 
     /** @var null|string */
     public $apiBase;
@@ -32,16 +47,162 @@ class RequestOptions
 
     /**
      * @param null|string $key
-     * @param array<string, string> $headers
+     * @param array<string, string> $headers Caller-supplied headers may appear in dumps and exception traces. Set API keys through the client or the $key argument instead of a custom header.
      * @param null|string $base
      * @param null|int $maxNetworkRetries
      */
-    public function __construct($key = null, $headers = [], $base = null, $maxNetworkRetries = null)
-    {
-        $this->apiKey = $key;
+    public function __construct(
+        #[\SensitiveParameter]
+        $key = null,
+        #[\SensitiveParameter]
+        $headers = [],
+        $base = null,
+        $maxNetworkRetries = null
+    ) {
+        $this->setApiKey($key);
         $this->headers = $headers;
         $this->apiBase = $base;
         $this->maxNetworkRetries = $maxNetworkRetries;
+    }
+
+    public function __get($name)
+    {
+        if ('apiKey' === $name) {
+            return $this->apiKeySecret ? $this->apiKeySecret->reveal() : null;
+        }
+
+        \trigger_error('Undefined property: ' . static::class . '::$' . $name, \E_USER_WARNING);
+
+        return null;
+    }
+
+    public function __set(
+        $name,
+        #[\SensitiveParameter]
+        $value
+    ): void {
+        if ('apiKey' === $name) {
+            $this->setApiKey($value);
+
+            return;
+        }
+
+        if ('apiKeySecret' === $name) {
+            throw new \Error('Cannot access private property ' . static::class . '::$' . $name);
+        }
+
+        $this->{$name} = $value;
+    }
+
+    public function __isset($name): bool
+    {
+        return 'apiKey' === $name && null !== $this->apiKeySecret;
+    }
+
+    public function __unset($name): void
+    {
+        if ('apiKey' === $name) {
+            $this->apiKeySecret = null;
+        }
+    }
+
+    private function setApiKey(
+        #[\SensitiveParameter]
+        $key
+    ): void {
+        $key = Secret::protect($key, true);
+        if (null !== $key && !$key instanceof Secret) {
+            throw new \Stripe\Exception\InvalidArgumentException('api_key must be null or a string');
+        }
+
+        $this->apiKeySecret = $key;
+    }
+
+    /**
+     * @internal
+     *
+     * @return null|Secret
+     */
+    public function apiKeySecret()
+    {
+        return $this->apiKeySecret;
+    }
+
+    /**
+     * Wraps a per-request API key before validation or delegation.
+     *
+     * @internal
+     *
+     * @param mixed $options
+     *
+     * @return mixed
+     */
+    public static function protect(
+        #[\SensitiveParameter]
+        $options
+    ) {
+        if (!\is_array($options)) {
+            return Secret::protect($options, true);
+        }
+
+        if (\array_key_exists('api_key', $options)) {
+            $options = \array_replace($options, ['api_key' => Secret::protect($options['api_key'], true)]);
+        }
+
+        return $options;
+    }
+
+    /**
+     * @internal plain values for calls into third-party service clients
+     *
+     * @param mixed $options
+     *
+     * @return mixed
+     */
+    public static function forExternalClient($options)
+    {
+        if (!\is_array($options)) {
+            return Secret::unwrap($options);
+        }
+
+        if (\array_key_exists('api_key', $options)) {
+            $options = \array_replace($options, ['api_key' => Secret::unwrap($options['api_key'])]);
+        }
+
+        return $options;
+    }
+
+    /**
+     * Serializes request options without request credentials.
+     */
+    public function __serialize(): array
+    {
+        return [
+            'apiKey' => self::API_KEY_SERIALIZATION_CONSTANT,
+            'headers' => self::headersWithoutAuthorization($this->headers),
+            'apiBase' => $this->apiBase,
+            'maxNetworkRetries' => $this->maxNetworkRetries,
+        ];
+    }
+
+    /**
+     * Restores request options with a placeholder, discarding API keys embedded
+     * by older SDK versions too. Restored resources require reattachApiKey()
+     * before making requests.
+     */
+    public function __unserialize(array $data): void
+    {
+        $this->apiKey = self::API_KEY_SERIALIZATION_CONSTANT;
+        $this->headers = self::headersWithoutAuthorization($data['headers'] ?? []);
+        $this->apiBase = $data['apiBase'] ?? null;
+        $this->maxNetworkRetries = $data['maxNetworkRetries'] ?? null;
+    }
+
+    private static function headersWithoutAuthorization(array $headers): array
+    {
+        return \array_filter($headers, static function ($name) {
+            return !\is_string($name) || 0 !== \strcasecmp($name, 'Authorization');
+        }, \ARRAY_FILTER_USE_KEY);
     }
 
     /**
@@ -50,7 +211,7 @@ class RequestOptions
     public function __debugInfo()
     {
         return [
-            'apiKey' => $this->redactedApiKey(),
+            'apiKey' => $this->apiKeySecret ? $this->apiKeySecret->redacted() : '',
             'headers' => $this->headers,
             'apiBase' => $this->apiBase,
             'maxNetworkRetries' => $this->maxNetworkRetries,
@@ -66,11 +227,16 @@ class RequestOptions
      *
      * @return RequestOptions
      */
-    public function merge($options, $strict = false)
-    {
+    public function merge(
+        #[\SensitiveParameter]
+        $options,
+        $strict = false
+    ) {
+        $options = self::protect($options);
+        self::assertApiKeyAttached($this->apiKeySecret);
         $other_options = self::parse($options, $strict);
-        if (null === $other_options->apiKey) {
-            $other_options->apiKey = $this->apiKey;
+        if (null === $other_options->apiKeySecret) {
+            $other_options->apiKeySecret = $this->apiKeySecret;
         }
         if (null === $other_options->apiBase) {
             $other_options->apiBase = $this->apiBase;
@@ -87,6 +253,27 @@ class RequestOptions
         }
 
         return $other_options;
+    }
+
+    /**
+     * @internal
+     *
+     * @param null|string $apiKey
+     *
+     * @throws \Stripe\Exception\AuthenticationException
+     */
+    public static function assertApiKeyAttached(
+        #[\SensitiveParameter]
+        $apiKey
+    ) {
+        if (self::API_KEY_SERIALIZATION_CONSTANT === Secret::unwrap($apiKey)) {
+            throw new \Stripe\Exception\AuthenticationException(
+                'This object was unserialized without API credentials. Call '
+                . 'reattachApiKey($apiKey) on the object before making requests. '
+                . 'Global and per-call API keys do not reattach credentials '
+                . 'to an unserialized object.'
+            );
+        }
     }
 
     /**
@@ -111,8 +298,12 @@ class RequestOptions
      *
      * @throws \Stripe\Exception\InvalidArgumentException
      */
-    public static function parse($options, $strict = false)
-    {
+    public static function parse(
+        #[\SensitiveParameter]
+        $options,
+        $strict = false
+    ) {
+        $options = self::protect($options);
         if ($options instanceof self) {
             return clone $options;
         }
@@ -121,7 +312,7 @@ class RequestOptions
             return new RequestOptions(null, [], null);
         }
 
-        if (\is_string($options)) {
+        if ($options instanceof Secret) {
             if ($strict) {
                 $message = 'Do not pass a string for request options. If you want to set the '
                     . 'API key, pass an array like ["api_key" => <apiKey>] instead.';
@@ -147,9 +338,8 @@ class RequestOptions
                 unset($options['idempotency_key']);
             }
             if (\array_key_exists('stripe_account', $options)) {
-                if (null !== $options['stripe_account']) {
-                    $headers['Stripe-Account'] = $options['stripe_account'];
-                }
+                // Preserve explicit null so ApiRequestor can suppress the global fallback.
+                $headers['Stripe-Account'] = null !== $options['stripe_account'] ? $options['stripe_account'] : self::STRIPE_ACCOUNT_UNSET;
                 unset($options['stripe_account']);
             }
             if (\array_key_exists('stripe_context', $options)) {
@@ -196,20 +386,20 @@ class RequestOptions
         throw new \Stripe\Exception\InvalidArgumentException($message);
     }
 
-    /** @return string */
-    private function redactedApiKey()
-    {
-        if (null === $this->apiKey) {
-            return '';
-        }
-
-        $pieces = \explode('_', $this->apiKey, 3);
-        $last = \array_pop($pieces);
-        $redactedLast = \strlen($last) > 4
-            ? (\str_repeat('*', \strlen($last) - 4) . \substr($last, -4))
-            : $last;
-        $pieces[] = $redactedLast;
-
-        return \implode('_', $pieces);
+    /**
+     * Masks all but the key's prefix and last four characters, so debug
+     * output can identify a key without revealing it.
+     *
+     * @internal
+     *
+     * @param null|string $apiKey
+     *
+     * @return string
+     */
+    public static function redactApiKey(
+        #[\SensitiveParameter]
+        $apiKey
+    ) {
+        return null === $apiKey ? '' : Secret::redactApiKey($apiKey);
     }
 }

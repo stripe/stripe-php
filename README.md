@@ -57,8 +57,8 @@ If you use Composer, these dependencies should be handled automatically. If you 
 Simple usage looks like:
 
 ```php
-$stripe = new \Stripe\StripeClient('sk_test_BQokikJOvBiI2HlWgH4olfQ2');
-$customer = $stripe->customers->create([
+$stripe = new \Stripe\StripeClient('sk_test_...');
+$customer = $stripe->v1->customers->create([
     'description' => 'example customer',
     'email' => 'email@example.com',
     'payment_method' => 'pm_card_visa',
@@ -72,7 +72,7 @@ You can continue to use the legacy integration patterns used prior to version [7
 
 ## Documentation
 
-See the [PHP API docs](https://stripe.com/docs/api/?lang=php#intro).
+See the [PHP API docs](https://docs.stripe.com/api?lang=php).
 
 ## Legacy Version Support
 
@@ -140,7 +140,7 @@ The SDK may print notices from Stripe that it receives in the `Stripe-Notice` he
 You can access the data from the last API response on any object via `getLastResponse()`.
 
 ```php
-$customer = $stripe->customers->create([
+$customer = $stripe->v1->customers->create([
     'description' => 'example customer',
 ]);
 echo $customer->getLastResponse()->headers['Request-Id'];
@@ -164,12 +164,12 @@ one that uses [Stripe Connect][connect], it's also possible to set a
 per-request key and/or account:
 
 ```php
-$customers = $stripe->customers->all([],[
+$customers = $stripe->v1->customers->all([],[
     'api_key' => 'sk_test_...',
     'stripe_account' => 'acct_...'
 ]);
 
-$stripe->customers->retrieve('cus_123456789', [], [
+$stripe->v1->customers->retrieve('cus_123456789', [], [
     'api_key' => 'sk_test_...',
     'stripe_account' => 'acct_...'
 ]);
@@ -309,11 +309,6 @@ just test tests/Stripe/UtilTest.php
 # or: ./vendor/bin/phpunit tests/Stripe/UtilTest.php
 ```
 
-Update bundled CA certificates from the [Mozilla cURL release][curl]:
-
-```bash
-./update_certs.php
-```
 
 The library uses [PHP CS Fixer][php-cs-fixer] for code formatting. Code must be formatted before PRs are submitted, otherwise CI will fail. Run the formatter with:
 
@@ -338,7 +333,6 @@ See the "SSL / TLS compatibility issues" paragraph above for full context. If yo
 
 [composer]: https://getcomposer.org/
 [connect]: https://stripe.com/connect
-[curl]: http://curl.haxx.se/docs/caextract.html
 [idempotency-keys]: https://stripe.com/docs/api/?lang=php#idempotent_requests
 [php-cs-fixer]: https://github.com/FriendsOfPHP/PHP-CS-Fixer
 [psr3]: http://www.php-fig.org/psr/psr-3/

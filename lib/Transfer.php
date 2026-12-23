@@ -26,7 +26,7 @@ namespace Stripe;
  * @property null|string $description An arbitrary string attached to the object. Often useful for displaying to users.
  * @property null|Account|string $destination ID of the Stripe account the transfer was sent to.
  * @property null|Charge|string $destination_payment If the destination is a Stripe account, this will be the ID of the payment that the destination account received for the transfer.
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property StripeObject $metadata Set of <a href="https://docs.stripe.com/api/metadata">key-value pairs</a> that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
  * @property Collection<TransferReversal> $reversals A list of reversals that have been applied to the transfer.
  * @property bool $reversed Whether the transfer has been fully reversed. If the transfer is only partially reversed, this attribute will still be false.
@@ -57,8 +57,12 @@ class Transfer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function create($params = null, $options = null)
-    {
+    public static function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $options = null
+    ) {
+        $options = Util\RequestOptions::protect($options);
         self::_validateParams($params);
         $url = static::classUrl();
 
@@ -81,8 +85,12 @@ class Transfer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function all($params = null, $opts = null)
-    {
+    public static function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = static::classUrl();
 
         return static::_requestPage($url, Collection::class, $params, $opts);
@@ -100,8 +108,12 @@ class Transfer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieve($id, $opts = null)
-    {
+    public static function retrieve(
+        $id,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $opts = Util\RequestOptions::parse($opts);
         $instance = new static($id, $opts);
         $instance->refresh();
@@ -123,8 +135,13 @@ class Transfer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function update($id, $params = null, $opts = null)
-    {
+    public static function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         self::_validateParams($params);
         $url = static::resourceUrl($id);
 
@@ -146,8 +163,14 @@ class Transfer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function allReversals($id, $params = null, $opts = null)
-    {
+    public static function allReversals(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_allNestedResources($id, static::PATH_REVERSALS, $params, $opts);
     }
 
@@ -160,8 +183,14 @@ class Transfer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function createReversal($id, $params = null, $opts = null)
-    {
+    public static function createReversal(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_createNestedResource($id, static::PATH_REVERSALS, $params, $opts);
     }
 
@@ -175,8 +204,15 @@ class Transfer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieveReversal($id, $reversalId, $params = null, $opts = null)
-    {
+    public static function retrieveReversal(
+        $id,
+        $reversalId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_retrieveNestedResource($id, static::PATH_REVERSALS, $reversalId, $params, $opts);
     }
 
@@ -190,8 +226,15 @@ class Transfer extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function updateReversal($id, $reversalId, $params = null, $opts = null)
-    {
+    public static function updateReversal(
+        $id,
+        $reversalId,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
+
         return self::_updateNestedResource($id, static::PATH_REVERSALS, $reversalId, $params, $opts);
     }
 }

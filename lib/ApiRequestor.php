@@ -8,7 +8,7 @@ namespace Stripe;
 class ApiRequestor
 {
     /**
-     * @var null|string
+     * @var null|Util\Secret
      */
     private $_apiKey;
 
@@ -41,12 +41,17 @@ class ApiRequestor
     /**
      * ApiRequestor constructor.
      *
-     * @param null|string $apiKey
+     * @param null|string|Util\Secret $apiKey
      * @param null|string $apiBase
      * @param null|array $appInfo
      */
-    public function __construct($apiKey = null, $apiBase = null, $appInfo = null)
-    {
+    public function __construct(
+        #[\SensitiveParameter]
+        $apiKey = null,
+        $apiBase = null,
+        $appInfo = null
+    ) {
+        $apiKey = Util\Secret::protect($apiKey, true);
         $this->_apiKey = $apiKey;
         if (!$apiBase) {
             $apiBase = Stripe::$apiBase;
@@ -66,15 +71,21 @@ class ApiRequestor
      */
     private static function _telemetryJson($requestTelemetry)
     {
-        $payload = [
-            'last_request_metrics' => [
-                'request_id' => $requestTelemetry->requestId,
-                'request_duration_ms' => $requestTelemetry->requestDuration,
-            ],
+        $metrics = [
+            'request_id' => $requestTelemetry->requestId,
+            'http_status' => $requestTelemetry->httpStatus,
+            'error' => $requestTelemetry->error,
+            'request_start_ms' => $requestTelemetry->requestStartMs,
+            'retry_count' => $requestTelemetry->retryCount,
+            'request_duration_ms' => $requestTelemetry->requestDuration,
+            'request_metric_id' => $requestTelemetry->requestMetricId,
+            'usage' => \count($requestTelemetry->usage) > 0 ? $requestTelemetry->usage : null,
         ];
-        if (\count($requestTelemetry->usage) > 0) {
-            $payload['last_request_metrics']['usage'] = $requestTelemetry->usage;
-        }
+        $payload = [
+            'last_request_metrics' => \array_filter($metrics, static function ($value) {
+                return null !== $value;
+            }),
+        ];
 
         $result = \json_encode($payload);
         if (false !== $result) {
@@ -94,6 +105,19 @@ class ApiRequestor
      */
     private static function _encodeObjects($d)
     {
+        if ($d instanceof Util\Secret) {
+            // Keep the existing V1 UTF-8 conversion while only native functions see the plaintext.
+            if (!\function_exists('mb_detect_encoding') || !\function_exists('mb_convert_encoding')) {
+                Util\Util::utf8('');
+
+                return $d;
+            }
+            $value = $d->reveal();
+
+            return 'UTF-8' === \mb_detect_encoding($value, 'UTF-8', true)
+                ? $d
+                : new Util\Secret(\mb_convert_encoding($value, 'UTF-8', 'ISO-8859-1'));
+        }
         if ($d instanceof ApiResource) {
             return Util\Util::utf8($d->id);
         }
@@ -116,6 +140,47 @@ class ApiRequestor
     }
 
     /**
+     * @internal
+     *
+     * @param string $path
+     * @param null|array $params
+     *
+     * @return null|array
+     */
+    public static function protectOAuthParams(
+        $path,
+        #[\SensitiveParameter]
+        $params
+    ) {
+        if (!\is_array($params) || !\is_string($path) || !\array_key_exists('client_secret', $params)) {
+            return $params;
+        }
+
+        $path = \parse_url($path, \PHP_URL_PATH);
+        if (!\is_string($path) || '/oauth/token' !== \substr($path, -\strlen('/oauth/token'))) {
+            return $params;
+        }
+
+        return \array_replace($params, ['client_secret' => Util\Secret::protect($params['client_secret'])]);
+    }
+
+    /**
+     * @internal plain parameters for caller-owned HTTP clients and callbacks
+     *
+     * @param null|array $params
+     *
+     * @return null|array
+     */
+    public static function forExternalClientParams($params)
+    {
+        if (\is_array($params) && ($params['client_secret'] ?? null) instanceof Util\Secret) {
+            return \array_replace($params, ['client_secret' => $params['client_secret']->reveal()]);
+        }
+
+        return $params;
+    }
+
+    /**
      * @param 'delete'|'get'|'post'     $method
      * @param string     $url
      * @param null|array $params
@@ -128,17 +193,34 @@ class ApiRequestor
      *
      * @throws Exception\ApiErrorException
      */
-    public function request($method, $url, $params = null, $headers = null, $apiMode = 'v1', $usage = [], $maxNetworkRetries = null)
-    {
-        $params = $params ?: [];
+    public function request(
+        $method,
+        $url,
+        #[\SensitiveParameter]
+        $params = null,
+        #[\SensitiveParameter]
+        $headers = null,
+        $apiMode = 'v1',
+        $usage = [],
+        $maxNetworkRetries = null
+    ) {
+        $params = self::protectOAuthParams($url, $params) ?: [];
         $headers = $headers ?: [];
-        list($rbody, $rcode, $rheaders, $myApiKey)
+        list($rbody, $rcode, $rheaders, $myApiKey, $timing)
             = $this->_requestRaw($method, $url, $params, $headers, $apiMode, $usage, $maxNetworkRetries);
-        $this->_maybeEmitStripeNotice($rheaders);
-        $json = $this->_interpretResponse($rbody, $rcode, $rheaders, $apiMode);
+
+        try {
+            $this->_maybeEmitStripeNotice($rheaders);
+            $json = $this->_interpretResponse($rbody, $rcode, $rheaders, $apiMode);
+        } catch (\Throwable $e) {
+            $this->_recordRequestTelemetry($timing, $usage, $rcode, $rheaders, self::_classifyResponseError($e));
+
+            throw $e;
+        }
+        $this->_recordRequestTelemetry($timing, $usage, $rcode, $rheaders);
         $resp = new ApiResponse($rbody, $rcode, $rheaders, $json);
 
-        return [$resp, $myApiKey];
+        return [$resp, Util\Secret::unwrap($myApiKey)];
     }
 
     /**
@@ -153,16 +235,34 @@ class ApiRequestor
      *
      * @throws Exception\ApiErrorException
      */
-    public function requestStream($method, $url, $readBodyChunkCallable, $params = null, $headers = null, $apiMode = 'v1', $usage = [], $maxNetworkRetries = null)
-    {
-        $params = $params ?: [];
+    public function requestStream(
+        $method,
+        $url,
+        $readBodyChunkCallable,
+        #[\SensitiveParameter]
+        $params = null,
+        #[\SensitiveParameter]
+        $headers = null,
+        $apiMode = 'v1',
+        $usage = [],
+        $maxNetworkRetries = null
+    ) {
+        $params = self::protectOAuthParams($url, $params) ?: [];
         $headers = $headers ?: [];
-        list($rbody, $rcode, $rheaders, $myApiKey)
+        list($rbody, $rcode, $rheaders, $myApiKey, $timing)
             = $this->_requestRawStreaming($method, $url, $params, $headers, $apiMode, $usage, $readBodyChunkCallable, $maxNetworkRetries);
-        $this->_maybeEmitStripeNotice($rheaders);
-        if ($rcode >= 300) {
-            $this->_interpretResponse($rbody, $rcode, $rheaders, $apiMode);
+
+        try {
+            $this->_maybeEmitStripeNotice($rheaders);
+            if ($rcode >= 300) {
+                $this->_interpretResponse($rbody, $rcode, $rheaders, $apiMode);
+            }
+        } catch (\Throwable $e) {
+            $this->_recordRequestTelemetry($timing, $usage, $rcode, $rheaders, self::_classifyResponseError($e));
+
+            throw $e;
         }
+        $this->_recordRequestTelemetry($timing, $usage, $rcode, $rheaders);
     }
 
     /**
@@ -272,8 +372,167 @@ class ApiRequestor
                 return Exception\IdempotencyException::factory($msg, $rcode, $rbody, $resp, $rheaders, $code);
 
                 // switchCases: The beginning of the section generated from our OpenAPI spec
+            case 'already_canceled':
+                return Exception\AlreadyCanceledException::factory(
+                    $msg,
+                    $rcode,
+                    $rbody,
+                    $resp,
+                    $rheaders,
+                    $code
+                );
+
+            case 'blocked_by_stripe':
+                return Exception\BlockedByStripeException::factory(
+                    $msg,
+                    $rcode,
+                    $rbody,
+                    $resp,
+                    $rheaders,
+                    $code
+                );
+
+            case 'cannot_proceed':
+                $reason = isset($errorData['reason']) ? $errorData['reason'] : null;
+
+                return Exception\CannotProceedException::factory(
+                    $msg,
+                    $rcode,
+                    $rbody,
+                    $resp,
+                    $rheaders,
+                    $code,
+                    $reason
+                );
+
+            case 'capability_not_enabled':
+                return Exception\CapabilityNotEnabledException::factory(
+                    $msg,
+                    $rcode,
+                    $rbody,
+                    $resp,
+                    $rheaders,
+                    $code
+                );
+
+            case 'controlled_by_alternate_resource':
+                return Exception\ControlledByAlternateResourceException::factory(
+                    $msg,
+                    $rcode,
+                    $rbody,
+                    $resp,
+                    $rheaders,
+                    $code
+                );
+
+            case 'feature_not_enabled':
+                return Exception\FeatureNotEnabledException::factory(
+                    $msg,
+                    $rcode,
+                    $rbody,
+                    $resp,
+                    $rheaders,
+                    $code
+                );
+
+            case 'financial_account_not_open':
+                return Exception\FinancialAccountNotOpenException::factory(
+                    $msg,
+                    $rcode,
+                    $rbody,
+                    $resp,
+                    $rheaders,
+                    $code
+                );
+
+            case 'fx_quote_needs_refresh':
+                return Exception\FxQuoteNeedsRefreshException::factory(
+                    $msg,
+                    $rcode,
+                    $rbody,
+                    $resp,
+                    $rheaders,
+                    $code
+                );
+
+            case 'insufficient_funds':
+                return Exception\InsufficientFundsException::factory(
+                    $msg,
+                    $rcode,
+                    $rbody,
+                    $resp,
+                    $rheaders,
+                    $code
+                );
+
+            case 'invalid_payment_method':
+                $invalidParam = isset($errorData['invalid_param']) ? $errorData['invalid_param'] : null;
+
+                return Exception\InvalidPaymentMethodException::factory(
+                    $msg,
+                    $rcode,
+                    $rbody,
+                    $resp,
+                    $rheaders,
+                    $code,
+                    $invalidParam
+                );
+
+            case 'invalid_payout_method':
+                return Exception\InvalidPayoutMethodException::factory(
+                    $msg,
+                    $rcode,
+                    $rbody,
+                    $resp,
+                    $rheaders,
+                    $code
+                );
+
+            case 'invalid_vaulted_credential':
+                $invalidParam = isset($errorData['invalid_param']) ? $errorData['invalid_param'] : null;
+
+                return Exception\InvalidVaultedCredentialException::factory(
+                    $msg,
+                    $rcode,
+                    $rbody,
+                    $resp,
+                    $rheaders,
+                    $code,
+                    $invalidParam
+                );
+
+            case 'not_cancelable':
+                return Exception\NotCancelableException::factory(
+                    $msg,
+                    $rcode,
+                    $rbody,
+                    $resp,
+                    $rheaders,
+                    $code
+                );
+
+            case 'quota_exceeded':
+                return Exception\QuotaExceededException::factory(
+                    $msg,
+                    $rcode,
+                    $rbody,
+                    $resp,
+                    $rheaders,
+                    $code
+                );
+
             case 'rate_limit':
                 return Exception\RateLimitException::factory(
+                    $msg,
+                    $rcode,
+                    $rbody,
+                    $resp,
+                    $rheaders,
+                    $code
+                );
+
+            case 'recipient_not_notifiable':
+                return Exception\RecipientNotNotifiableException::factory(
                     $msg,
                     $rcode,
                     $rbody,
@@ -290,6 +549,45 @@ class ApiRequestor
                     $resp,
                     $rheaders,
                     $code
+                );
+
+            case 'verification_attempt_failed':
+                $verificationStatus = isset($errorData['verification_status']) ? $errorData['verification_status'] : null;
+
+                return Exception\VerificationAttemptFailedException::factory(
+                    $msg,
+                    $rcode,
+                    $rbody,
+                    $resp,
+                    $rheaders,
+                    $code,
+                    $verificationStatus
+                );
+
+            case 'verification_expired':
+                $verificationStatus = isset($errorData['verification_status']) ? $errorData['verification_status'] : null;
+
+                return Exception\VerificationExpiredException::factory(
+                    $msg,
+                    $rcode,
+                    $rbody,
+                    $resp,
+                    $rheaders,
+                    $code,
+                    $verificationStatus
+                );
+
+            case 'verification_not_initiated':
+                $verificationStatus = isset($errorData['verification_status']) ? $errorData['verification_status'] : null;
+
+                return Exception\VerificationNotInitiatedException::factory(
+                    $msg,
+                    $rcode,
+                    $rbody,
+                    $resp,
+                    $rheaders,
+                    $code,
+                    $verificationStatus
                 );
 
                 // switchCases: The end of the section generated from our OpenAPI spec
@@ -470,7 +768,7 @@ class ApiRequestor
         return [
             'X-Stripe-Client-User-Agent' => \json_encode($ua),
             'User-Agent' => $uaString,
-            'Authorization' => 'Bearer ' . $apiKey,
+            'Authorization' => new Util\Secret('Bearer ' . Util\Secret::unwrap($apiKey)),
             'Stripe-Version' => Stripe::getApiVersion(),
         ];
     }
@@ -490,6 +788,17 @@ class ApiRequestor
      * So, we require that a path starts with a leading slash and that
      * parse_url() finds no scheme or authority in it.
      *
+     * We also reject "." and ".." path segments. IDs are escaped with
+     * urlencode(), which leaves dots alone, and libcurl (used by CurlClient)
+     * removes these segments before sending, so an ID of "." or ".." changes
+     * which endpoint is called: retrieving payment method "pm_123" of customer
+     * ".." sends GET /v1/payment_methods/pm_123. libcurl sends "%2E" as is, but
+     * custom HTTP clients, proxies or servers may decode it before removing dot
+     * segments, so we check the decoded segment. An encoded slash ("%2F") also
+     * counts as a separator for this check, because a proxy that decodes the
+     * path before normalizing it (nginx's proxy_pass, for example) turns it into
+     * a real one.
+     *
      * @param string $url
      *
      * @throws Exception\InvalidArgumentException
@@ -507,6 +816,17 @@ class ApiRequestor
             throw new Exception\InvalidArgumentException(
                 'Request path may not contain a scheme or authority.'
             );
+        }
+
+        $path = \substr($url, 0, \strcspn($url, '?#'));
+        foreach (\explode('/', \str_ireplace('%2f', '/', $path)) as $segment) {
+            if (\in_array(\str_replace('%2e', '.', \strtolower($segment)), ['.', '..'], true)) {
+                // The message leaves out the query string, which can carry
+                // secrets such as a client_secret.
+                throw new Exception\InvalidArgumentException(
+                    'Request path may not contain a "." or ".." segment, got: "' . $path . '"'
+                );
+            }
         }
     }
 
@@ -527,7 +847,7 @@ class ApiRequestor
      */
     private static function assertNoHeaderInjection($header, $value)
     {
-        foreach ([$header, $value] as $part) {
+        foreach ([$header, Util\Secret::unwrap($value)] as $part) {
             if (!\is_string($part)) {
                 continue;
             }
@@ -552,11 +872,13 @@ class ApiRequestor
         Util\AgentPluginHint::maybeEmit();
 
         $myApiKey = $this->_apiKey;
-        if (!$myApiKey) {
-            $myApiKey = Stripe::$apiKey;
+        if (!Util\Secret::unwrap($myApiKey)) {
+            $myApiKey = Util\Secret::protect(Stripe::$apiKey, true);
         }
 
-        if (!$myApiKey) {
+        Util\RequestOptions::assertApiKeyAttached($myApiKey);
+
+        if (!Util\Secret::unwrap($myApiKey)) {
             $msg = 'No API key provided.  (HINT: set your API key using '
                 . '"Stripe::setApiKey(<API-KEY>)".  You can generate API keys from '
                 . 'the Stripe web interface.  See https://stripe.com/api for '
@@ -624,11 +946,18 @@ class ApiRequestor
         }
 
         $combinedHeaders = \array_merge($defaultHeaders, $headers);
+
+        // Remove the explicit-clear sentinel after it overrides the process-global account.
+        if (isset($combinedHeaders['Stripe-Account']) && Util\RequestOptions::STRIPE_ACCOUNT_UNSET === $combinedHeaders['Stripe-Account']) {
+            unset($combinedHeaders['Stripe-Account']);
+        }
+
         $rawHeaders = [];
 
         foreach ($combinedHeaders as $header => $value) {
             self::assertNoHeaderInjection($header, $value);
-            $rawHeaders[] = $header . ': ' . $value;
+            $line = $header . ': ' . Util\Secret::unwrap($value);
+            $rawHeaders[] = $value instanceof Util\Secret ? new Util\Secret($line) : $line;
         }
 
         return [$absUrl, $rawHeaders, $params, $hasFile, $myApiKey];
@@ -687,29 +1016,26 @@ class ApiRequestor
 
         $requestStartMs = Util\Util::currentTimeMillis();
 
-        list($rbody, $rcode, $rheaders) = self::httpClient()->request(
-            $method,
-            $absUrl,
-            $rawHeaders,
-            $params,
-            $hasFile,
-            $apiMode,
-            $maxNetworkRetries
-        );
+        $client = self::httpClient();
+        $builtIn = HttpClient\CurlClient::class === \get_class($client);
 
-        if (
-            isset($rheaders['request-id'])
-            && \is_string($rheaders['request-id'])
-            && '' !== $rheaders['request-id']
-        ) {
-            self::$requestTelemetry = new RequestTelemetry(
-                $rheaders['request-id'],
-                Util\Util::currentTimeMillis() - $requestStartMs,
-                $usage
+        try {
+            $response = $client->request(
+                $method,
+                $absUrl,
+                $builtIn ? $rawHeaders : \array_map([Util\Secret::class, 'unwrap'], $rawHeaders),
+                $builtIn ? $params : self::forExternalClientParams($params),
+                $hasFile,
+                $apiMode,
+                $maxNetworkRetries
             );
+        } catch (\Throwable $e) {
+            $this->_recordConnectionFailure($e, $requestStartMs, $usage);
+
+            throw $e;
         }
 
-        return [$rbody, $rcode, $rheaders, $myApiKey];
+        return self::_withTiming($response, $myApiKey, $requestStartMs);
     }
 
     /**
@@ -720,7 +1046,7 @@ class ApiRequestor
      * @param string[] $usage
      * @param callable $readBodyChunkCallable
      * @param 'v1'|'v2' $apiMode
-     * @param int $maxNetworkRetries
+     * @param null|int $maxNetworkRetries
      *
      * @return array
      *
@@ -733,28 +1059,123 @@ class ApiRequestor
 
         $requestStartMs = Util\Util::currentTimeMillis();
 
-        list($rbody, $rcode, $rheaders) = self::streamingHttpClient()->requestStream(
-            $method,
-            $absUrl,
-            $rawHeaders,
-            $params,
-            $hasFile,
-            $readBodyChunkCallable,
-            $maxNetworkRetries
-        );
+        $client = self::streamingHttpClient();
+        $builtIn = HttpClient\CurlClient::class === \get_class($client);
 
-        if (
-            isset($rheaders['request-id'])
-            && \is_string($rheaders['request-id'])
-            && '' !== $rheaders['request-id']
-        ) {
-            self::$requestTelemetry = new RequestTelemetry(
-                $rheaders['request-id'],
-                Util\Util::currentTimeMillis() - $requestStartMs
+        try {
+            $response = $client->requestStream(
+                $method,
+                $absUrl,
+                $builtIn ? $rawHeaders : \array_map([Util\Secret::class, 'unwrap'], $rawHeaders),
+                $builtIn ? $params : self::forExternalClientParams($params),
+                $hasFile,
+                $readBodyChunkCallable,
+                $apiMode,
+                $maxNetworkRetries
             );
+        } catch (\Throwable $e) {
+            $this->_recordConnectionFailure($e, $requestStartMs, $usage);
+
+            throw $e;
         }
 
-        return [$rbody, $rcode, $rheaders, $myApiKey];
+        return self::_withTiming($response, $myApiKey, $requestStartMs);
+    }
+
+    /**
+     * Combines an HTTP client response with the request timing used for telemetry.
+     *
+     * @param array $response the HTTP client's (body, status, headers[, retry count]) tuple
+     * @param string $myApiKey
+     * @param int $requestStartMs
+     *
+     * @return array
+     */
+    private static function _withTiming($response, $myApiKey, $requestStartMs)
+    {
+        $timing = [
+            'request_start_ms' => $requestStartMs,
+            'retry_count' => isset($response[3]) ? $response[3] : null,
+        ];
+
+        return [$response[0], $response[1], $response[2], $myApiKey, $timing];
+    }
+
+    /**
+     * @param \Throwable $e
+     *
+     * @return null|'api_error'|'invalid_response'
+     */
+    private static function _classifyResponseError($e)
+    {
+        if ($e instanceof Exception\UnexpectedValueException) {
+            return 'invalid_response';
+        }
+        if ($e instanceof Exception\ApiErrorException) {
+            return 'api_error';
+        }
+
+        return null;
+    }
+
+    /**
+     * Records the terminal outcome of a request that received no usable response.
+     *
+     * @param \Throwable $e
+     * @param int $requestStartMs
+     * @param string[] $usage
+     */
+    private function _recordConnectionFailure($e, $requestStartMs, $usage)
+    {
+        $isTimeout = $e instanceof Exception\ApiConnectionException && $e->isTimeout();
+        $retryCount = $e instanceof Exception\ApiConnectionException ? $e->getRetryCount() : null;
+        $timing = [
+            'request_start_ms' => $requestStartMs,
+            'retry_count' => $retryCount,
+        ];
+        $this->_recordRequestTelemetry($timing, $usage, null, null, $isTimeout ? 'timeout' : 'connection_error');
+    }
+
+    /**
+     * Stores the telemetry to report with the next request. Never throws:
+     * telemetry must not change the result of the API request.
+     *
+     * @param array $timing
+     * @param string[] $usage
+     * @param null|int $httpStatus
+     * @param null|array|Util\CaseInsensitiveArray $rheaders
+     * @param null|string $error
+     */
+    private function _recordRequestTelemetry($timing, $usage, $httpStatus = null, $rheaders = null, $error = null)
+    {
+        if (!Stripe::$enableTelemetry) {
+            return;
+        }
+
+        try {
+            $requestId = null;
+            if (
+                null !== $rheaders
+                && isset($rheaders['request-id'])
+                && \is_string($rheaders['request-id'])
+                && '' !== $rheaders['request-id']
+            ) {
+                $requestId = $rheaders['request-id'];
+            }
+
+            self::$requestTelemetry = new RequestTelemetry(
+                $requestId,
+                Util\Util::currentTimeMillis() - $timing['request_start_ms'],
+                $usage,
+                $httpStatus ?: null,
+                $error,
+                $timing['request_start_ms'],
+                $timing['retry_count'],
+                (new Util\RandomGenerator())->uuid()
+            );
+        } catch (\Throwable $e) {
+            // Intentionally ignored; see above.
+        }
     }
 
     /**

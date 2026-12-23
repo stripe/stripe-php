@@ -22,8 +22,13 @@ class SubscriptionService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function all($params = null, $opts = null)
-    {
+    public function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestCollection('get', '/v1/subscriptions', $params, $opts);
     }
 
@@ -33,12 +38,14 @@ class SubscriptionService extends AbstractService
      * immutable. You can still update its <a href="/metadata">metadata</a> and
      * <code>cancellation_details</code>.
      *
-     * Any pending invoice items that you’ve created are still charged at the end of
-     * the period, unless manually <a href="/api/invoiceitems/delete">deleted</a>. If
-     * you’ve set the subscription to cancel at the end of the period, any pending
-     * prorations are also left in place and collected at the end of the period. But if
-     * the subscription is set to cancel immediately, pending prorations are removed if
-     * <code>invoice_now</code> and <code>prorate</code> are both set to false.
+     * Pending invoice items are included on a final invoice if you generate one.
+     * Otherwise, they remain pending and can be billed on another invoice for the
+     * customer. To prevent billing, manually <a
+     * href="/api/invoiceitems/delete">delete</a> them. If you’ve set the subscription
+     * to cancel at the end of the period, any pending prorations are also left in
+     * place and collected at the end of the period. But if the subscription is set to
+     * cancel immediately, pending prorations are removed if <code>invoice_now</code>
+     * and <code>prorate</code> are both set to false.
      *
      * By default, upon subscription cancellation, Stripe stops automatic collection of
      * all finalized invoices for the customer. This is intended to prevent unexpected
@@ -55,8 +62,14 @@ class SubscriptionService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function cancel($id, $params = null, $opts = null)
-    {
+    public function cancel(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('delete', $this->buildPath('/v1/subscriptions/%s', $id), $params, $opts);
     }
 
@@ -82,8 +95,13 @@ class SubscriptionService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function create($params = null, $opts = null)
-    {
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', '/v1/subscriptions', $params, $opts);
     }
 
@@ -98,8 +116,14 @@ class SubscriptionService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function deleteDiscount($id, $params = null, $opts = null)
-    {
+    public function deleteDiscount(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('delete', $this->buildPath('/v1/subscriptions/%s/discount', $id), $params, $opts);
     }
 
@@ -114,8 +138,14 @@ class SubscriptionService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function migrate($id, $params = null, $opts = null)
-    {
+    public function migrate(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/subscriptions/%s/migrate', $id), $params, $opts);
     }
 
@@ -133,8 +163,14 @@ class SubscriptionService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function pause($id, $params = null, $opts = null)
-    {
+    public function pause(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/subscriptions/%s/pause', $id), $params, $opts);
     }
 
@@ -160,8 +196,14 @@ class SubscriptionService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function resume($id, $params = null, $opts = null)
-    {
+    public function resume(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/subscriptions/%s/resume', $id), $params, $opts);
     }
 
@@ -176,8 +218,14 @@ class SubscriptionService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function retrieve($id, $params = null, $opts = null)
-    {
+    public function retrieve(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('get', $this->buildPath('/v1/subscriptions/%s', $id), $params, $opts);
     }
 
@@ -196,8 +244,13 @@ class SubscriptionService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function search($params = null, $opts = null)
-    {
+    public function search(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->requestSearchResult('get', '/v1/subscriptions/search', $params, $opts);
     }
 
@@ -263,8 +316,14 @@ class SubscriptionService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function update($id, $params = null, $opts = null)
-    {
+    public function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/subscriptions/%s', $id), $params, $opts);
     }
 }

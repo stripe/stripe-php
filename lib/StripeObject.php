@@ -115,8 +115,12 @@ class StripeObject implements \ArrayAccess, \Countable, \JsonSerializable
         return $additiveParams;
     }
 
-    public function __construct($id = null, $opts = null)
-    {
+    public function __construct(
+        $id = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         list($id, $this->_retrieveOptions) = Util\Util::normalizeId($id);
         $this->_opts = Util\RequestOptions::parse($opts);
         $this->_originalValues = [];
@@ -126,6 +130,56 @@ class StripeObject implements \ArrayAccess, \Countable, \JsonSerializable
         if (null !== $id) {
             $this->_values['id'] = $id;
         }
+    }
+
+    /**
+     * Reattaches credentials to an unserialized object and its nested objects.
+     * Each object retains its saved request options.
+     *
+     * @param string $apiKey
+     *
+     * @throws Exception\InvalidArgumentException
+     */
+    public function reattachApiKey(
+        #[\SensitiveParameter]
+        $apiKey
+    ) {
+        $apiKey = Util\Secret::protect($apiKey, true);
+        if (Util\RequestOptions::API_KEY_SERIALIZATION_CONSTANT !== $this->_opts->apiKey) {
+            throw new Exception\InvalidArgumentException(
+                'API credentials can only be reattached to an unserialized '
+                . 'object that has not already been reattached.'
+            );
+        }
+        $plainApiKey = Util\Secret::unwrap($apiKey);
+        if (!\is_string($plainApiKey) || '' === \trim($plainApiKey) || '0' === $plainApiKey || Util\RequestOptions::API_KEY_SERIALIZATION_CONSTANT === $plainApiKey) {
+            throw new Exception\InvalidArgumentException('apiKey must be a non-empty, valid API key.');
+        }
+
+        $seen = new \SplObjectStorage();
+        $reattach = static function ($value) use ($apiKey, $seen, &$reattach) {
+            if ($value instanceof StripeObject) {
+                if ($seen->contains($value)) {
+                    return;
+                }
+                $seen->attach($value);
+                if (Util\RequestOptions::API_KEY_SERIALIZATION_CONSTANT === $value->_opts->apiKey) {
+                    $value->_opts = clone $value->_opts;
+                    $value->_opts->apiKey = $apiKey;
+                }
+                foreach ($value->_values as $nested) {
+                    $reattach($nested);
+                }
+                foreach ($value->_originalValues as $nested) {
+                    $reattach($nested);
+                }
+            } elseif (\is_array($value)) {
+                foreach ($value as $nested) {
+                    $reattach($nested);
+                }
+            }
+        };
+        $reattach($this);
     }
 
     // Standard accessor magic methods
@@ -270,8 +324,13 @@ class StripeObject implements \ArrayAccess, \Countable, \JsonSerializable
      *
      * @return static the object constructed from the given values
      */
-    public static function constructFrom($values, $opts = null, $apiMode = 'v1')
-    {
+    public static function constructFrom(
+        $values,
+        #[\SensitiveParameter]
+        $opts = null,
+        $apiMode = 'v1'
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $obj = new static(isset($values['id']) ? $values['id'] : null);
         $obj->refreshFrom($values, $opts, false, $apiMode);
 
@@ -286,8 +345,14 @@ class StripeObject implements \ArrayAccess, \Countable, \JsonSerializable
      * @param bool $partial defaults to false
      * @param 'v1'|'v2' $apiMode
      */
-    public function refreshFrom($values, $opts, $partial = false, $apiMode = 'v1')
-    {
+    public function refreshFrom(
+        $values,
+        #[\SensitiveParameter]
+        $opts,
+        $partial = false,
+        $apiMode = 'v1'
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $this->_opts = Util\RequestOptions::parse($opts);
 
         $this->_originalValues = self::deepCopy($values);
@@ -315,8 +380,10 @@ class StripeObject implements \ArrayAccess, \Countable, \JsonSerializable
             $removed = new Util\Set(\array_diff(\array_keys($this->_values), \array_keys($values)));
         }
 
+        // Call __unset directly: unset($this->{$k}) inside the class would
+        // remove a declared property such as _opts instead of the value.
         foreach ($removed->toArray() as $k) {
-            unset($this->{$k});
+            $this->__unset($k);
         }
 
         $this->updateAttributes($values, $opts, false, $apiMode);
@@ -334,8 +401,14 @@ class StripeObject implements \ArrayAccess, \Countable, \JsonSerializable
      * @param bool $dirty defaults to true
      * @param 'v1'|'v2' $apiMode
      */
-    public function updateAttributes($values, $opts = null, $dirty = true, $apiMode = 'v1')
-    {
+    public function updateAttributes(
+        $values,
+        #[\SensitiveParameter]
+        $opts = null,
+        $dirty = true,
+        $apiMode = 'v1'
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         foreach ($values as $k => $v) {
             // Special-case metadata to always be cast as a StripeObject
             // This is necessary in case metadata is empty, as PHP arrays do

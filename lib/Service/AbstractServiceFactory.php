@@ -14,6 +14,7 @@ namespace Stripe\Service;
  */
 abstract class AbstractServiceFactory
 {
+    use SdkNamespaceTrait;
     use ServiceNavigatorTrait;
 
     /**

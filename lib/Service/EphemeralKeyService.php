@@ -22,8 +22,14 @@ class EphemeralKeyService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function delete($id, $params = null, $opts = null)
-    {
+    public function delete(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('delete', $this->buildPath('/v1/ephemeral_keys/%s', $id), $params, $opts);
     }
 
@@ -37,9 +43,13 @@ class EphemeralKeyService extends AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function create($params = null, $opts = null)
-    {
-        if (!$opts || !isset($opts['stripe_version'])) {
+    public function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+        if (!$opts || $opts instanceof \Stripe\Util\Secret || !isset($opts['stripe_version'])) {
             throw new \Stripe\Exception\InvalidArgumentException('stripe_version must be specified to create an ephemeral key');
         }
 

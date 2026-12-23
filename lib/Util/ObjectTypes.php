@@ -146,6 +146,10 @@ class ObjectTypes
             \Stripe\TaxRate::OBJECT_NAME => \Stripe\TaxRate::class,
             \Stripe\Terminal\Configuration::OBJECT_NAME => \Stripe\Terminal\Configuration::class,
             \Stripe\Terminal\ConnectionToken::OBJECT_NAME => \Stripe\Terminal\ConnectionToken::class,
+            \Stripe\Terminal\DeployPlan::OBJECT_NAME => \Stripe\Terminal\DeployPlan::class,
+            \Stripe\Terminal\DeviceAsset::OBJECT_NAME => \Stripe\Terminal\DeviceAsset::class,
+            \Stripe\Terminal\DeviceAssetVersion::OBJECT_NAME => \Stripe\Terminal\DeviceAssetVersion::class,
+            \Stripe\Terminal\DeviceDeployGroup::OBJECT_NAME => \Stripe\Terminal\DeviceDeployGroup::class,
             \Stripe\Terminal\Location::OBJECT_NAME => \Stripe\Terminal\Location::class,
             \Stripe\Terminal\OnboardingLink::OBJECT_NAME => \Stripe\Terminal\OnboardingLink::class,
             \Stripe\Terminal\Reader::OBJECT_NAME => \Stripe\Terminal\Reader::class,
@@ -174,6 +178,7 @@ class ObjectTypes
      * @var array Mapping from v2 object types to resource classes
      */
     const v2Mapping = [
+        \Stripe\V2\SearchResult::OBJECT_NAME => \Stripe\V2\SearchResult::class,
         // v2 object classes: The beginning of the section generated from our OpenAPI spec
         \Stripe\V2\Billing\MeterEvent::OBJECT_NAME => \Stripe\V2\Billing\MeterEvent::class,
         \Stripe\V2\Billing\MeterEventAdjustment::OBJECT_NAME => \Stripe\V2\Billing\MeterEventAdjustment::class,
@@ -184,8 +189,28 @@ class ObjectTypes
         \Stripe\V2\Core\AccountPerson::OBJECT_NAME => \Stripe\V2\Core\AccountPerson::class,
         \Stripe\V2\Core\AccountPersonToken::OBJECT_NAME => \Stripe\V2\Core\AccountPersonToken::class,
         \Stripe\V2\Core\AccountToken::OBJECT_NAME => \Stripe\V2\Core\AccountToken::class,
+        \Stripe\V2\Core\ClaimableSandbox::OBJECT_NAME => \Stripe\V2\Core\ClaimableSandbox::class,
         \Stripe\V2\Core\Event::OBJECT_NAME => \Stripe\V2\Core\Event::class,
         \Stripe\V2\Core\EventDestination::OBJECT_NAME => \Stripe\V2\Core\EventDestination::class,
+        \Stripe\V2\Core\Vault\GbBankAccount::OBJECT_NAME => \Stripe\V2\Core\Vault\GbBankAccount::class,
+        \Stripe\V2\Core\Vault\UsBankAccount::OBJECT_NAME => \Stripe\V2\Core\Vault\UsBankAccount::class,
+        \Stripe\V2\MoneyManagement\Adjustment::OBJECT_NAME => \Stripe\V2\MoneyManagement\Adjustment::class,
+        \Stripe\V2\MoneyManagement\FinancialAccount::OBJECT_NAME => \Stripe\V2\MoneyManagement\FinancialAccount::class,
+        \Stripe\V2\MoneyManagement\FinancialAddress::OBJECT_NAME => \Stripe\V2\MoneyManagement\FinancialAddress::class,
+        \Stripe\V2\MoneyManagement\FinancialAddressCreditSimulation::OBJECT_NAME => \Stripe\V2\MoneyManagement\FinancialAddressCreditSimulation::class,
+        \Stripe\V2\MoneyManagement\InboundTransfer::OBJECT_NAME => \Stripe\V2\MoneyManagement\InboundTransfer::class,
+        \Stripe\V2\MoneyManagement\OutboundPayment::OBJECT_NAME => \Stripe\V2\MoneyManagement\OutboundPayment::class,
+        \Stripe\V2\MoneyManagement\OutboundSetupIntent::OBJECT_NAME => \Stripe\V2\MoneyManagement\OutboundSetupIntent::class,
+        \Stripe\V2\MoneyManagement\PayoutIntent::OBJECT_NAME => \Stripe\V2\MoneyManagement\PayoutIntent::class,
+        \Stripe\V2\MoneyManagement\PayoutMethod::OBJECT_NAME => \Stripe\V2\MoneyManagement\PayoutMethod::class,
+        \Stripe\V2\MoneyManagement\PayoutMethodsBankAccountSpec::OBJECT_NAME => \Stripe\V2\MoneyManagement\PayoutMethodsBankAccountSpec::class,
+        \Stripe\V2\MoneyManagement\ReceivedCredit::OBJECT_NAME => \Stripe\V2\MoneyManagement\ReceivedCredit::class,
+        \Stripe\V2\MoneyManagement\RecipientVerification::OBJECT_NAME => \Stripe\V2\MoneyManagement\RecipientVerification::class,
+        \Stripe\V2\MoneyManagement\Transaction::OBJECT_NAME => \Stripe\V2\MoneyManagement\Transaction::class,
+        \Stripe\V2\MoneyManagement\TransactionEntry::OBJECT_NAME => \Stripe\V2\MoneyManagement\TransactionEntry::class,
+        \Stripe\V2\Signals\AccountActivity::OBJECT_NAME => \Stripe\V2\Signals\AccountActivity::class,
+        \Stripe\V2\Signals\AccountEvaluation::OBJECT_NAME => \Stripe\V2\Signals\AccountEvaluation::class,
+        \Stripe\V2\Signals\AccountSignal::OBJECT_NAME => \Stripe\V2\Signals\AccountSignal::class,
         // v2 object classes: The end of the section generated from our OpenAPI spec
     ];
 }

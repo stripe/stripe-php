@@ -23,7 +23,7 @@ namespace Stripe\Apps;
  * @property null|string $created_by The ID of the embedding platform that created the install, if applicable.
  * @property string[] $endpoints_granted The endpoint URLs authorized by the installer.
  * @property string[] $endpoints_pending The endpoint URLs requested by the latest app version that the installer has not authorized.
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property string[] $permissions_granted The permissions authorized by the installer.
  * @property string[] $permissions_pending The permissions requested by the latest app version that the installer has not authorized.
  * @property string $status The status of the app install.
@@ -49,10 +49,13 @@ class Install extends \Stripe\ApiResource
     /**
      * Creates an app install. An account installs its own private app with its own
      * key; public and testing installs are made from the Dashboard. An app developer
-     * or embedding platform acting on a connected account through
-     * <code>Stripe-Account</code> installs or reinstalls its app there. For a private
-     * app, creating an install installs the newest completed upload; when that version
-     * is already installed with nothing pending, the existing install is returned.
+     * acting on a connected account through <code>Stripe-Account</code> installs or
+     * reinstalls its app there, and an embedding platform can do the same once the
+     * app’s developer approves its request to embed the app and the platform has
+     * accepted the Embedding Platform Terms and Conditions in the Dashboard. For a
+     * private app, creating an install installs the newest completed upload; when that
+     * version is already installed with nothing pending, the existing install is
+     * returned.
      *
      * @param null|array{app: string, channel?: string, code_challenge?: string, code_challenge_method?: string, expand?: string[]} $params
      * @param null|array|string $options
@@ -61,8 +64,12 @@ class Install extends \Stripe\ApiResource
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public static function create($params = null, $options = null)
-    {
+    public static function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $options = null
+    ) {
+        $options = \Stripe\Util\RequestOptions::protect($options);
         self::_validateParams($params);
         $url = static::classUrl();
 
@@ -74,13 +81,16 @@ class Install extends \Stripe\ApiResource
     }
 
     /**
-     * Returns a list of app installs. An app developer or embedding platform filtering
-     * by its own app sees the installs across the accounts that installed it; other
-     * callers see the installs on their own account. The key selects the environment:
-     * a live key lists live installs, a sandbox API key lists the installs on that
-     * sandbox, and the key of an app’s managed sandbox filtering by <code>app</code>
-     * lists that app’s installs across every sandbox. For existing accounts that still
-     * use legacy test mode, a test mode key lists legacy test mode installs.
+     * Returns a list of app installs. An app developer filtering by its own app with
+     * its own key sees that app’s installs across the accounts that installed it. An
+     * app developer acting on a connected account through <code>Stripe-Account</code>
+     * and filtering by its app sees that account’s installs of the app, and an
+     * embedding platform acting on a connected account sees only the installs it
+     * created there. Other callers see the installs on their own account. A live key
+     * lists live installs and a test key lists test installs; the key of an app’s
+     * managed sandbox filtering by <code>app</code> lists that app’s installs across
+     * every sandbox, and also that app’s legacy test mode installs when the developer
+     * has no legacy test mode.
      *
      * @param null|array{account?: string, app?: string, approval_required?: bool, channel?: string, created?: array{gt?: int, gte?: int, lt?: int, lte?: int}|int, created_by?: string, ending_before?: string, expand?: string[], limit?: int, starting_after?: string, status?: string} $params
      * @param null|array|string $opts
@@ -89,8 +99,12 @@ class Install extends \Stripe\ApiResource
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public static function all($params = null, $opts = null)
-    {
+    public static function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $url = static::classUrl();
 
         return static::_requestPage($url, \Stripe\Collection::class, $params, $opts);
@@ -108,8 +122,12 @@ class Install extends \Stripe\ApiResource
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public static function retrieve($id, $opts = null)
-    {
+    public static function retrieve(
+        $id,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $opts = \Stripe\Util\RequestOptions::parse($opts);
         $instance = new static($id, $opts);
         $instance->refresh();
@@ -121,9 +139,13 @@ class Install extends \Stripe\ApiResource
      * Reauthorizes an app install. The installer grants the permissions, content
      * security policy entries, and endpoints that the version being installed
      * requests. An account reauthorizes its own installs on any channel with its own
-     * key; app developers and embedding platforms reauthorize installs on connected
-     * accounts through <code>Stripe-Account</code>. For private apps, the version
-     * being installed is the newest completed upload.
+     * key, which grants all of that access, so only give
+     * <code>app_install_write</code> to keys that may approve an app’s access. App
+     * developers and embedding platforms reauthorize installs on connected accounts
+     * through <code>Stripe-Account</code>. An app developer can’t grant new access. An
+     * embedding platform can grant new access only once the app’s developer approves
+     * its request to embed the app. For private apps, the version being installed is
+     * the newest completed upload.
      *
      * @param string $id the ID of the resource to update
      * @param null|array{expand?: string[]} $params
@@ -133,8 +155,13 @@ class Install extends \Stripe\ApiResource
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public static function update($id, $params = null, $opts = null)
-    {
+    public static function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         self::_validateParams($params);
         $url = static::resourceUrl($id);
 
@@ -153,8 +180,12 @@ class Install extends \Stripe\ApiResource
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function uninstall($params = null, $opts = null)
-    {
+    public function uninstall(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
         $url = $this->instanceUrl() . '/uninstall';
         list($response, $opts) = $this->_request('post', $url, $params, $opts);
         $this->refreshFrom($response, $opts);

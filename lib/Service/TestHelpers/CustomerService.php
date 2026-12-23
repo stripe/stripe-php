@@ -12,7 +12,7 @@ namespace Stripe\Service\TestHelpers;
 class CustomerService extends \Stripe\Service\AbstractService
 {
     /**
-     * Create an incoming testmode bank transfer.
+     * Create a test incoming bank transfer.
      *
      * @param string $id
      * @param null|array{amount: int, currency: string, expand?: string[], reference?: string} $params
@@ -22,8 +22,14 @@ class CustomerService extends \Stripe\Service\AbstractService
      *
      * @throws \Stripe\Exception\ApiErrorException if the request fails
      */
-    public function fundCashBalance($id, $params = null, $opts = null)
-    {
+    public function fundCashBalance(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = \Stripe\Util\RequestOptions::protect($opts);
+
         return $this->request('post', $this->buildPath('/v1/test_helpers/customers/%s/fund_cash_balance', $id), $params, $opts);
     }
 }

@@ -34,8 +34,8 @@ namespace Stripe;
  * @property null|string $context Authentication context needed to fetch the event or related object.
  * @property int $created Time at which the object was created. Measured in seconds since the Unix epoch.
  * @property (object{object: StripeObject, previous_attributes?: StripeObject}&StripeObject) $data
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
- * @property int $pending_webhooks Number of webhooks that haven't been successfully delivered (for example, to return a 20x response) to the URLs you specify.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
+ * @property int $pending_webhooks Number of webhooks that haven't been successfully delivered (for example, to return a 20x response). This count can include deliveries to endpoints that belong to Connect platforms or apps with access to your account. These endpoints don't appear when you list your account's webhook endpoints or event destinations. To see the delivery status for each endpoint, view the event in <a href="https://docs.stripe.com/workbench/overview#events">Workbench</a>.
  * @property null|(object{id: null|string, idempotency_key: null|string}&StripeObject) $request Information on the API request that triggers the event.
  * @property string $type Description of the event (for example, <code>invoice.created</code> or <code>charge.refunded</code>).
  */
@@ -265,14 +265,26 @@ class Event extends ApiResource
     const TAX_RATE_CREATED = 'tax_rate.created';
     const TAX_RATE_UPDATED = 'tax_rate.updated';
     const TAX_SETTINGS_UPDATED = 'tax.settings.updated';
+    const TERMINAL_DEVICE_ASSET_VERSION_APP_REVIEW_APPROVED = 'terminal.device_asset_version.app_review_approved';
+    const TERMINAL_DEVICE_ASSET_VERSION_APP_REVIEW_REJECTED = 'terminal.device_asset_version.app_review_rejected';
     const TERMINAL_READER_ACTION_FAILED = 'terminal.reader.action_failed';
     const TERMINAL_READER_ACTION_SUCCEEDED = 'terminal.reader.action_succeeded';
     const TERMINAL_READER_ACTION_UPDATED = 'terminal.reader.action_updated';
+    const TERMINAL_READER_DEPLOYMENT_DEFERRED = 'terminal.reader.deployment_deferred';
+    const TERMINAL_READER_DEPLOYMENT_FAILED = 'terminal.reader.deployment_failed';
+    const TERMINAL_READER_DEPLOYMENT_SUCCEEDED = 'terminal.reader.deployment_succeeded';
     const TEST_HELPERS_TEST_CLOCK_ADVANCING = 'test_helpers.test_clock.advancing';
     const TEST_HELPERS_TEST_CLOCK_CREATED = 'test_helpers.test_clock.created';
     const TEST_HELPERS_TEST_CLOCK_DELETED = 'test_helpers.test_clock.deleted';
     const TEST_HELPERS_TEST_CLOCK_INTERNAL_FAILURE = 'test_helpers.test_clock.internal_failure';
     const TEST_HELPERS_TEST_CLOCK_READY = 'test_helpers.test_clock.ready';
+    const THREE_D_SECURE_AUTHENTICATION_CANCELED = 'three_d_secure.authentication.canceled';
+    const THREE_D_SECURE_AUTHENTICATION_CHALLENGE_STARTED = 'three_d_secure.authentication.challenge_started';
+    const THREE_D_SECURE_AUTHENTICATION_ERRORED = 'three_d_secure.authentication.errored';
+    const THREE_D_SECURE_AUTHENTICATION_FAILED = 'three_d_secure.authentication.failed';
+    const THREE_D_SECURE_AUTHENTICATION_REQUIRES_CHALLENGE = 'three_d_secure.authentication.requires_challenge';
+    const THREE_D_SECURE_AUTHENTICATION_REQUIRES_SUBMISSION = 'three_d_secure.authentication.requires_submission';
+    const THREE_D_SECURE_AUTHENTICATION_SUCCEEDED = 'three_d_secure.authentication.succeeded';
     const TOPUP_CANCELED = 'topup.canceled';
     const TOPUP_CREATED = 'topup.created';
     const TOPUP_FAILED = 'topup.failed';
@@ -534,14 +546,26 @@ class Event extends ApiResource
     const TYPE_TAX_RATE_CREATED = 'tax_rate.created';
     const TYPE_TAX_RATE_UPDATED = 'tax_rate.updated';
     const TYPE_TAX_SETTINGS_UPDATED = 'tax.settings.updated';
+    const TYPE_TERMINAL_DEVICE_ASSET_VERSION_APP_REVIEW_APPROVED = 'terminal.device_asset_version.app_review_approved';
+    const TYPE_TERMINAL_DEVICE_ASSET_VERSION_APP_REVIEW_REJECTED = 'terminal.device_asset_version.app_review_rejected';
     const TYPE_TERMINAL_READER_ACTION_FAILED = 'terminal.reader.action_failed';
     const TYPE_TERMINAL_READER_ACTION_SUCCEEDED = 'terminal.reader.action_succeeded';
     const TYPE_TERMINAL_READER_ACTION_UPDATED = 'terminal.reader.action_updated';
+    const TYPE_TERMINAL_READER_DEPLOYMENT_DEFERRED = 'terminal.reader.deployment_deferred';
+    const TYPE_TERMINAL_READER_DEPLOYMENT_FAILED = 'terminal.reader.deployment_failed';
+    const TYPE_TERMINAL_READER_DEPLOYMENT_SUCCEEDED = 'terminal.reader.deployment_succeeded';
     const TYPE_TEST_HELPERS_TEST_CLOCK_ADVANCING = 'test_helpers.test_clock.advancing';
     const TYPE_TEST_HELPERS_TEST_CLOCK_CREATED = 'test_helpers.test_clock.created';
     const TYPE_TEST_HELPERS_TEST_CLOCK_DELETED = 'test_helpers.test_clock.deleted';
     const TYPE_TEST_HELPERS_TEST_CLOCK_INTERNAL_FAILURE = 'test_helpers.test_clock.internal_failure';
     const TYPE_TEST_HELPERS_TEST_CLOCK_READY = 'test_helpers.test_clock.ready';
+    const TYPE_THREE_D_SECURE_AUTHENTICATION_CANCELED = 'three_d_secure.authentication.canceled';
+    const TYPE_THREE_D_SECURE_AUTHENTICATION_CHALLENGE_STARTED = 'three_d_secure.authentication.challenge_started';
+    const TYPE_THREE_D_SECURE_AUTHENTICATION_ERRORED = 'three_d_secure.authentication.errored';
+    const TYPE_THREE_D_SECURE_AUTHENTICATION_FAILED = 'three_d_secure.authentication.failed';
+    const TYPE_THREE_D_SECURE_AUTHENTICATION_REQUIRES_CHALLENGE = 'three_d_secure.authentication.requires_challenge';
+    const TYPE_THREE_D_SECURE_AUTHENTICATION_REQUIRES_SUBMISSION = 'three_d_secure.authentication.requires_submission';
+    const TYPE_THREE_D_SECURE_AUTHENTICATION_SUCCEEDED = 'three_d_secure.authentication.succeeded';
     const TYPE_TOPUP_CANCELED = 'topup.canceled';
     const TYPE_TOPUP_CREATED = 'topup.created';
     const TYPE_TOPUP_FAILED = 'topup.failed';
@@ -586,7 +610,11 @@ class Event extends ApiResource
      * Stripe API version at its creation time, specified in <a
      * href="https://docs.stripe.com/api/events/object">event object</a>
      * <code>api_version</code> attribute (not according to your current Stripe API
-     * version or <code>Stripe-Version</code> header).
+     * version or <code>Stripe-Version</code> header). The list includes only events
+     * for the account that makes the request. A platform’s list doesn’t include events
+     * from its connected accounts. To list a connected account’s events, make the
+     * request <a href="https://docs.stripe.com/connect/authentication">as the
+     * connected account</a> using the <code>Stripe-Account</code> header.
      *
      * @param null|array{created?: array{gt?: int, gte?: int, lt?: int, lte?: int}|int, delivery_success?: bool, ending_before?: string, expand?: string[], limit?: int, starting_after?: string, type?: string, types?: string[]} $params
      * @param null|array|string $opts
@@ -595,8 +623,12 @@ class Event extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function all($params = null, $opts = null)
-    {
+    public static function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = static::classUrl();
 
         return static::_requestPage($url, Collection::class, $params, $opts);
@@ -613,8 +645,12 @@ class Event extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieve($id, $opts = null)
-    {
+    public static function retrieve(
+        $id,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $opts = Util\RequestOptions::parse($opts);
         $instance = new static($id, $opts);
         $instance->refresh();

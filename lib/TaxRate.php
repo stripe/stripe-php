@@ -21,10 +21,10 @@ namespace Stripe;
  * @property bool $inclusive This specifies if the tax rate is inclusive or exclusive.
  * @property null|string $jurisdiction The jurisdiction for the tax rate. You can use this label field for tax reporting purposes. It also appears on your customer’s invoice.
  * @property null|string $jurisdiction_level The level of the jurisdiction that imposes this tax rate. Will be <code>null</code> for manually defined tax rates.
- * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. If the object exists in test mode, the value is <code>false</code>.
+ * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property null|StripeObject $metadata Set of <a href="https://docs.stripe.com/api/metadata">key-value pairs</a> that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
  * @property float $percentage Tax rate percentage out of 100. For tax calculations with automatic_tax[enabled]=true, this percentage includes the statutory tax rate of non-taxable jurisdictions.
- * @property null|string $rate_type Indicates the type of tax rate applied to the taxable amount. This value can be <code>null</code> when no tax applies to the location. This field is only present for TaxRates created by Stripe Tax.
+ * @property null|string $rate_type Indicates the type of tax rate applied to the taxable amount. For tax rates created by Stripe Tax, this value can be <code>null</code> when no tax applies to the location. For all other tax rates, the value is always <code>percentage</code>.
  * @property null|string $state <a href="https://en.wikipedia.org/wiki/ISO_3166-2">ISO 3166-2 subdivision code</a>, without country prefix. For example, &quot;NY&quot; for New York, United States.
  * @property null|string $tax_type The high-level tax type, such as <code>vat</code> or <code>sales_tax</code>.
  */
@@ -44,22 +44,32 @@ class TaxRate extends ApiResource
     const RATE_TYPE_FLAT_AMOUNT = 'flat_amount';
     const RATE_TYPE_PERCENTAGE = 'percentage';
 
+    const TAX_TYPE_ADMISSIONS_TAX = 'admissions_tax';
     const TAX_TYPE_AMUSEMENT_TAX = 'amusement_tax';
+    const TAX_TYPE_ATTENDANCE_TAX = 'attendance_tax';
     const TAX_TYPE_COMMUNICATIONS_TAX = 'communications_tax';
     const TAX_TYPE_DIGITAL_EXCISE_TAX = 'digital_excise_tax';
+    const TAX_TYPE_ENTERTAINMENT_TAX = 'entertainment_tax';
+    const TAX_TYPE_GET_FUND = 'get_fund';
+    const TAX_TYPE_GROSS_RECEIPTS_TAX = 'gross_receipts_tax';
     const TAX_TYPE_GST = 'gst';
+    const TAX_TYPE_HOSPITALITY_TAX = 'hospitality_tax';
     const TAX_TYPE_HST = 'hst';
     const TAX_TYPE_IGST = 'igst';
     const TAX_TYPE_JCT = 'jct';
     const TAX_TYPE_LEASE_TAX = 'lease_tax';
+    const TAX_TYPE_LUXURY_TAX = 'luxury_tax';
     const TAX_TYPE_MASS_TRANSIT_PARKING_TAX = 'mass_transit_parking_tax';
+    const TAX_TYPE_NHIL = 'nhil';
     const TAX_TYPE_PARKING_TAX = 'parking_tax';
     const TAX_TYPE_PST = 'pst';
     const TAX_TYPE_QST = 'qst';
+    const TAX_TYPE_RESORT_TAX = 'resort_tax';
     const TAX_TYPE_RETAIL_DELIVERY_FEE = 'retail_delivery_fee';
     const TAX_TYPE_RST = 'rst';
     const TAX_TYPE_SALES_TAX = 'sales_tax';
     const TAX_TYPE_SERVICE_TAX = 'service_tax';
+    const TAX_TYPE_TOURISM_TAX = 'tourism_tax';
     const TAX_TYPE_UTILITY_USERS_TAX = 'utility_users_tax';
     const TAX_TYPE_VAT = 'vat';
 
@@ -73,8 +83,12 @@ class TaxRate extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function create($params = null, $options = null)
-    {
+    public static function create(
+        $params = null,
+        #[\SensitiveParameter]
+        $options = null
+    ) {
+        $options = Util\RequestOptions::protect($options);
         self::_validateParams($params);
         $url = static::classUrl();
 
@@ -96,8 +110,12 @@ class TaxRate extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function all($params = null, $opts = null)
-    {
+    public static function all(
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $url = static::classUrl();
 
         return static::_requestPage($url, Collection::class, $params, $opts);
@@ -113,8 +131,12 @@ class TaxRate extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function retrieve($id, $opts = null)
-    {
+    public static function retrieve(
+        $id,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         $opts = Util\RequestOptions::parse($opts);
         $instance = new static($id, $opts);
         $instance->refresh();
@@ -133,8 +155,13 @@ class TaxRate extends ApiResource
      *
      * @throws Exception\ApiErrorException if the request fails
      */
-    public static function update($id, $params = null, $opts = null)
-    {
+    public static function update(
+        $id,
+        $params = null,
+        #[\SensitiveParameter]
+        $opts = null
+    ) {
+        $opts = Util\RequestOptions::protect($opts);
         self::_validateParams($params);
         $url = static::resourceUrl($id);
 
