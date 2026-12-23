@@ -6,6 +6,9 @@ abstract class WebhookSignature
 {
     const EXPECTED_SCHEME = 'v1';
 
+    // Each header item is a `key=value` pair.
+    private const HEADER_ITEM_PARTS = 2;
+
     /**
      * Verifies the signature header sent by Stripe. Throws an
      * Exception\SignatureVerificationException exception if the verification fails for
@@ -95,8 +98,8 @@ abstract class WebhookSignature
         $items = \explode(',', $header);
 
         foreach ($items as $item) {
-            $itemParts = \explode('=', $item, 2);
-            if (2 !== \count($itemParts)) {
+            $itemParts = \explode('=', $item, self::HEADER_ITEM_PARTS);
+            if (self::HEADER_ITEM_PARTS !== \count($itemParts)) {
                 continue;
             }
             if ('t' === $itemParts[0]) {
@@ -125,8 +128,8 @@ abstract class WebhookSignature
         $items = \explode(',', $header);
 
         foreach ($items as $item) {
-            $itemParts = \explode('=', $item, 2);
-            if (2 !== \count($itemParts)) {
+            $itemParts = \explode('=', $item, self::HEADER_ITEM_PARTS);
+            if (self::HEADER_ITEM_PARTS !== \count($itemParts)) {
                 continue;
             }
             if (\trim($itemParts[0]) === $scheme) {
