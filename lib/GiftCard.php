@@ -21,6 +21,7 @@ class GiftCard extends ApiResource
 {
     const OBJECT_NAME = 'gift_card';
 
+    const BRAND_FISERV_VALUELINK = 'fiserv_valuelink';
     const BRAND_SVS = 'svs';
 
     /**

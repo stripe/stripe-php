@@ -249,6 +249,10 @@ class Event extends ApiResource
     const PRICE_CREATED = 'price.created';
     const PRICE_DELETED = 'price.deleted';
     const PRICE_UPDATED = 'price.updated';
+    const PRICING_GROUP_CREATED = 'pricing_group.created';
+    const PRICING_GROUP_DELETED = 'pricing_group.deleted';
+    const PRICING_GROUP_MEMBERSHIP_UPDATED = 'pricing_group_membership.updated';
+    const PRICING_GROUP_UPDATED = 'pricing_group.updated';
     const PRIVACY_REDACTION_JOB_CANCELED = 'privacy.redaction_job.canceled';
     const PRIVACY_REDACTION_JOB_CREATED = 'privacy.redaction_job.created';
     const PRIVACY_REDACTION_JOB_READY = 'privacy.redaction_job.ready';
@@ -577,6 +581,10 @@ class Event extends ApiResource
     const TYPE_PRICE_CREATED = 'price.created';
     const TYPE_PRICE_DELETED = 'price.deleted';
     const TYPE_PRICE_UPDATED = 'price.updated';
+    const TYPE_PRICING_GROUP_CREATED = 'pricing_group.created';
+    const TYPE_PRICING_GROUP_DELETED = 'pricing_group.deleted';
+    const TYPE_PRICING_GROUP_MEMBERSHIP_UPDATED = 'pricing_group_membership.updated';
+    const TYPE_PRICING_GROUP_UPDATED = 'pricing_group.updated';
     const TYPE_PRIVACY_REDACTION_JOB_CANCELED = 'privacy.redaction_job.canceled';
     const TYPE_PRIVACY_REDACTION_JOB_CREATED = 'privacy.redaction_job.created';
     const TYPE_PRIVACY_REDACTION_JOB_READY = 'privacy.redaction_job.ready';

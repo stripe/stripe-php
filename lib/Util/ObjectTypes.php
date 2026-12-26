@@ -146,6 +146,8 @@ class ObjectTypes
             \Stripe\Price::OBJECT_NAME => \Stripe\Price::class,
             \Stripe\PricingExperiment::OBJECT_NAME => \Stripe\PricingExperiment::class,
             \Stripe\PricingExperimentAssignment::OBJECT_NAME => \Stripe\PricingExperimentAssignment::class,
+            \Stripe\PricingGroup::OBJECT_NAME => \Stripe\PricingGroup::class,
+            \Stripe\PricingGroupMembership::OBJECT_NAME => \Stripe\PricingGroupMembership::class,
             \Stripe\Privacy\RedactionJob::OBJECT_NAME => \Stripe\Privacy\RedactionJob::class,
             \Stripe\Privacy\RedactionJobValidationError::OBJECT_NAME => \Stripe\Privacy\RedactionJobValidationError::class,
             \Stripe\Product::OBJECT_NAME => \Stripe\Product::class,

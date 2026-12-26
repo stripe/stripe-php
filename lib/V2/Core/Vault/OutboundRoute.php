@@ -26,4 +26,5 @@ class OutboundRoute extends \Stripe\ApiResource
 
     const CONTENT_TYPE_FORM_URLENCODED = 'FORM_URLENCODED';
     const CONTENT_TYPE_JSON = 'JSON';
+    const CONTENT_TYPE_XML = 'XML';
 }
