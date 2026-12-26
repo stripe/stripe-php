@@ -40,7 +40,7 @@ namespace Stripe;
  * @property null|string $statement_descriptor Extra information about a payout that displays on the user's bank statement.
  * @property string $status Current status of the payout: <code>paid</code>, <code>pending</code>, <code>in_transit</code>, <code>canceled</code> or <code>failed</code>. A payout is <code>pending</code> until it's submitted to the bank, when it becomes <code>in_transit</code>. The status changes to <code>paid</code> if the transaction succeeds, or to <code>failed</code> or <code>canceled</code> (within 5 business days). Some payouts that fail might initially show as <code>paid</code>, then change to <code>failed</code>.
  * @property null|(object{status: string, value: null|string}&StripeObject) $trace_id A value that generates from the beneficiary's bank that allows users to track payouts with their bank. Banks might call this a &quot;reference number&quot; or something similar.
- * @property string $type Can be <code>bank_account</code> or <code>card</code>.
+ * @property string $type Can be <code>bank_account</code>, <code>card</code>, or <code>payout_method</code>.
  */
 class Payout extends ApiResource
 {
@@ -63,6 +63,7 @@ class Payout extends ApiResource
 
     const TYPE_BANK_ACCOUNT = 'bank_account';
     const TYPE_CARD = 'card';
+    const TYPE_PAYOUT_METHOD = 'payout_method';
 
     /**
      * To send funds to your own bank account, create a new payout object. Your <a

@@ -4957,6 +4957,7 @@ final class GeneratedExamplesTest extends TestCase
                 'data' => [
                     '0' => [
                         'object' => 'v2.billing.contract',
+                        'cancellation' => [],
                         'collection_status' => 'unpaid',
                         'collection_status_transitions' => [],
                         'contract_number' => 'contract_number',
@@ -4993,6 +4994,7 @@ final class GeneratedExamplesTest extends TestCase
             false,
             [
                 'object' => 'v2.billing.contract',
+                'cancellation' => [],
                 'collection_status' => 'unpaid',
                 'collection_status_transitions' => [],
                 'contract_number' => 'contract_number',
@@ -5043,6 +5045,7 @@ final class GeneratedExamplesTest extends TestCase
             false,
             [
                 'object' => 'v2.billing.contract',
+                'cancellation' => [],
                 'collection_status' => 'unpaid',
                 'collection_status_transitions' => [],
                 'contract_number' => 'contract_number',
@@ -5073,6 +5076,7 @@ final class GeneratedExamplesTest extends TestCase
             false,
             [
                 'object' => 'v2.billing.contract',
+                'cancellation' => [],
                 'collection_status' => 'unpaid',
                 'collection_status_transitions' => [],
                 'contract_number' => 'contract_number',
@@ -5100,6 +5104,7 @@ final class GeneratedExamplesTest extends TestCase
             false,
             [
                 'object' => 'v2.billing.contract',
+                'cancellation' => [],
                 'collection_status' => 'unpaid',
                 'collection_status_transitions' => [],
                 'contract_number' => 'contract_number',
@@ -5130,6 +5135,7 @@ final class GeneratedExamplesTest extends TestCase
             false,
             [
                 'object' => 'v2.billing.contract',
+                'cancellation' => [],
                 'collection_status' => 'unpaid',
                 'collection_status_transitions' => [],
                 'contract_number' => 'contract_number',
@@ -5161,7 +5167,7 @@ final class GeneratedExamplesTest extends TestCase
                         'object' => 'v2.billing.contract_term',
                         'id' => 'obj_123',
                         'livemode' => [],
-                        'type' => 'pricing_override',
+                        'type' => 'scheduled_fee',
                     ],
                 ],
                 'next_page_url' => null,
@@ -5190,7 +5196,7 @@ final class GeneratedExamplesTest extends TestCase
                 'object' => 'v2.billing.contract_term',
                 'id' => 'obj_123',
                 'livemode' => [],
-                'type' => 'pricing_override',
+                'type' => 'scheduled_fee',
             ],
             200,
             BaseStripeClient::DEFAULT_API_BASE
@@ -5392,11 +5398,7 @@ final class GeneratedExamplesTest extends TestCase
         $this->stubRequest(
             'post',
             '/v2/commerce/product_catalog/imports',
-            [
-                'feed_type' => 'pricing',
-                'metadata' => ['key' => 'metadata'],
-                'mode' => 'upsert',
-            ],
+            ['feed_type' => 'pricing', 'mode' => 'upsert'],
             [],
             false,
             [
@@ -5414,7 +5416,6 @@ final class GeneratedExamplesTest extends TestCase
         );
         $result = $this->v2Client->v2->commerce->productCatalog->imports->create([
             'feed_type' => 'pricing',
-            'metadata' => ['key' => 'metadata'],
             'mode' => 'upsert',
         ]);
         self::assertInstanceOf(V2\Commerce\ProductCatalogImport::class, $result);
@@ -5930,7 +5931,7 @@ final class GeneratedExamplesTest extends TestCase
                 'data' => [
                     '0' => [
                         'object' => 'v2.core.approval_request',
-                        'action' => 'refund.create',
+                        'action' => 'tax.registration_application.submit',
                         'created' => '1970-01-12T21:42:34.472Z',
                         'expires_at' => '1970-01-10T15:36:51.170Z',
                         'id' => 'obj_123',
@@ -5960,7 +5961,7 @@ final class GeneratedExamplesTest extends TestCase
             false,
             [
                 'object' => 'v2.core.approval_request',
-                'action' => 'refund.create',
+                'action' => 'tax.registration_application.submit',
                 'created' => '1970-01-12T21:42:34.472Z',
                 'expires_at' => '1970-01-10T15:36:51.170Z',
                 'id' => 'obj_123',
@@ -5988,7 +5989,7 @@ final class GeneratedExamplesTest extends TestCase
             false,
             [
                 'object' => 'v2.core.approval_request',
-                'action' => 'refund.create',
+                'action' => 'tax.registration_application.submit',
                 'created' => '1970-01-12T21:42:34.472Z',
                 'expires_at' => '1970-01-10T15:36:51.170Z',
                 'id' => 'obj_123',
@@ -6016,7 +6017,7 @@ final class GeneratedExamplesTest extends TestCase
             false,
             [
                 'object' => 'v2.core.approval_request',
-                'action' => 'refund.create',
+                'action' => 'tax.registration_application.submit',
                 'created' => '1970-01-12T21:42:34.472Z',
                 'expires_at' => '1970-01-10T15:36:51.170Z',
                 'id' => 'obj_123',
@@ -7002,40 +7003,67 @@ final class GeneratedExamplesTest extends TestCase
         self::assertInstanceOf(V2\Core\Vault\UsBankAccount::class, $result);
     }
 
+    public function testV2DataQueryRunGet()
+    {
+        $this->stubRequest(
+            'get',
+            '/v2/data/query_runs',
+            [],
+            [],
+            false,
+            [
+                'data' => [
+                    '0' => [
+                        'object' => 'v2.data.query_run',
+                        'created' => '1970-01-12T21:42:34.472Z',
+                        'format' => 'csv',
+                        'id' => 'obj_123',
+                        'livemode' => [],
+                        'query' => [],
+                        'status' => 'running',
+                        'status_transitions' => [],
+                    ],
+                ],
+                'next_page_url' => null,
+                'previous_page_url' => null,
+            ],
+            200,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+        $result = $this->v2Client->v2->data->queryRuns->all([]);
+        self::assertInstanceOf(V2\Collection::class, $result);
+        self::assertInstanceOf(V2\Data\QueryRun::class, $result->data[0]);
+    }
+
     public function testV2DataQueryRunPost()
     {
         $this->stubRequest(
             'post',
             '/v2/data/query_runs',
-            [
-                'dataset' => 'analytical',
-                'format' => 'csv',
-                'query' => ['sql' => 'sql'],
-            ],
+            ['format' => 'csv', 'query' => ['sql' => 'sql']],
             [],
             false,
             [
                 'object' => 'v2.data.query_run',
                 'created' => '1970-01-12T21:42:34.472Z',
-                'dataset' => 'analytical',
                 'format' => 'csv',
                 'id' => 'obj_123',
                 'livemode' => [],
                 'query' => [],
                 'status' => 'running',
+                'status_transitions' => [],
             ],
             200,
             BaseStripeClient::DEFAULT_API_BASE
         );
         $result = $this->v2Client->v2->data->queryRuns->create([
-            'dataset' => 'analytical',
             'format' => 'csv',
             'query' => ['sql' => 'sql'],
         ]);
         self::assertInstanceOf(V2\Data\QueryRun::class, $result);
     }
 
-    public function testV2DataQueryRunGet()
+    public function testV2DataQueryRunGet2()
     {
         $this->stubRequest(
             'get',
@@ -7046,12 +7074,12 @@ final class GeneratedExamplesTest extends TestCase
             [
                 'object' => 'v2.data.query_run',
                 'created' => '1970-01-12T21:42:34.472Z',
-                'dataset' => 'analytical',
                 'format' => 'csv',
                 'id' => 'obj_123',
                 'livemode' => [],
                 'query' => [],
                 'status' => 'running',
+                'status_transitions' => [],
             ],
             200,
             BaseStripeClient::DEFAULT_API_BASE
@@ -7111,6 +7139,54 @@ final class GeneratedExamplesTest extends TestCase
         self::assertInstanceOf(V2\Data\Report::class, $result);
     }
 
+    public function testV2DataReportRunGet()
+    {
+        $this->stubRequest(
+            'get',
+            '/v2/data/report_runs',
+            [],
+            [],
+            false,
+            [
+                'data' => [
+                    '0' => [
+                        'object' => 'v2.data.report_run',
+                        'created' => '1970-01-12T21:42:34.472Z',
+                        'format' => 'csv',
+                        'id' => 'obj_123',
+                        'livemode' => [],
+                        'name' => 'name',
+                        'parameters' => [
+                            'int_key' => [],
+                            'string_key' => 'value',
+                            'boolean_key' => [],
+                            'object_key' => [
+                                'object_int_key' => [],
+                                'object_string_key' => 'value',
+                                'object_boolean_key' => [],
+                            ],
+                            'array_key' => [
+                                '0' => [],
+                                '1' => [],
+                                '2' => [],
+                            ],
+                        ],
+                        'report' => 'report',
+                        'status' => 'running',
+                        'status_transitions' => [],
+                    ],
+                ],
+                'next_page_url' => null,
+                'previous_page_url' => null,
+            ],
+            200,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+        $result = $this->v2Client->v2->data->reportRuns->all([]);
+        self::assertInstanceOf(V2\Collection::class, $result);
+        self::assertInstanceOf(V2\Data\ReportRun::class, $result->data[0]);
+    }
+
     public function testV2DataReportRunPost()
     {
         $this->stubRequest(
@@ -7160,6 +7236,7 @@ final class GeneratedExamplesTest extends TestCase
                 ],
                 'report' => 'report',
                 'status' => 'running',
+                'status_transitions' => [],
             ],
             200,
             BaseStripeClient::DEFAULT_API_BASE
@@ -7185,7 +7262,7 @@ final class GeneratedExamplesTest extends TestCase
         self::assertInstanceOf(V2\Data\ReportRun::class, $result);
     }
 
-    public function testV2DataReportRunGet()
+    public function testV2DataReportRunGet2()
     {
         $this->stubRequest(
             'get',
@@ -7217,6 +7294,7 @@ final class GeneratedExamplesTest extends TestCase
                 ],
                 'report' => 'report',
                 'status' => 'running',
+                'status_transitions' => [],
             ],
             200,
             BaseStripeClient::DEFAULT_API_BASE
@@ -7312,7 +7390,6 @@ final class GeneratedExamplesTest extends TestCase
                                 'type' => 'bigint',
                             ],
                         ],
-                        'dataset' => 'analytical',
                         'description' => 'description',
                         'id' => 'obj_123',
                         'livemode' => [],
@@ -7370,7 +7447,6 @@ final class GeneratedExamplesTest extends TestCase
                         'type' => 'bigint',
                     ],
                 ],
-                'dataset' => 'analytical',
                 'description' => 'description',
                 'id' => 'obj_123',
                 'livemode' => [],
@@ -7576,10 +7652,10 @@ final class GeneratedExamplesTest extends TestCase
                         'actor' => ['type' => 'api_key'],
                         'context' => 'context',
                         'created' => '1970-01-12T21:42:34.472Z',
-                        'details' => ['type' => 'scim'],
+                        'details' => ['type' => 'account_security'],
                         'id' => 'obj_123',
                         'livemode' => [],
-                        'type' => 'anomaly_detection_settings_updated',
+                        'type' => 'user_two_step_authentication_backup_code_used',
                     ],
                 ],
                 'next_page_url' => null,
@@ -7606,10 +7682,10 @@ final class GeneratedExamplesTest extends TestCase
                 'actor' => ['type' => 'api_key'],
                 'context' => 'context',
                 'created' => '1970-01-12T21:42:34.472Z',
-                'details' => ['type' => 'scim'],
+                'details' => ['type' => 'account_security'],
                 'id' => 'obj_123',
                 'livemode' => [],
-                'type' => 'anomaly_detection_settings_updated',
+                'type' => 'user_two_step_authentication_backup_code_used',
             ],
             200,
             BaseStripeClient::DEFAULT_API_BASE
@@ -8079,7 +8155,6 @@ final class GeneratedExamplesTest extends TestCase
                     '0' => [
                         'object' => 'v2.money_management.financial_address',
                         'created' => '1970-01-12T21:42:34.472Z',
-                        'financial_account' => 'financial_account',
                         'id' => 'obj_123',
                         'livemode' => [],
                         'settlement_currency' => 'usd',
@@ -8103,16 +8178,12 @@ final class GeneratedExamplesTest extends TestCase
         $this->stubRequest(
             'post',
             '/v2/money_management/financial_addresses',
-            [
-                'financial_account' => 'financial_account',
-                'type' => 'bank_account',
-            ],
+            ['type' => 'bank_account'],
             [],
             false,
             [
                 'object' => 'v2.money_management.financial_address',
                 'created' => '1970-01-12T21:42:34.472Z',
-                'financial_account' => 'financial_account',
                 'id' => 'obj_123',
                 'livemode' => [],
                 'settlement_currency' => 'usd',
@@ -8123,7 +8194,6 @@ final class GeneratedExamplesTest extends TestCase
             BaseStripeClient::DEFAULT_API_BASE
         );
         $result = $this->v2Client->v2->moneyManagement->financialAddresses->create([
-            'financial_account' => 'financial_account',
             'type' => 'bank_account',
         ]);
         self::assertInstanceOf(V2\MoneyManagement\FinancialAddress::class, $result);
@@ -8140,7 +8210,6 @@ final class GeneratedExamplesTest extends TestCase
             [
                 'object' => 'v2.money_management.financial_address',
                 'created' => '1970-01-12T21:42:34.472Z',
-                'financial_account' => 'financial_account',
                 'id' => 'obj_123',
                 'livemode' => [],
                 'settlement_currency' => 'usd',
@@ -10159,7 +10228,7 @@ final class GeneratedExamplesTest extends TestCase
                                 'value' => [],
                             ],
                         ],
-                        'category' => 'stripe_fee',
+                        'category' => 'received_debit_reversal',
                         'created' => '1970-01-12T21:42:34.472Z',
                         'financial_account' => 'financial_account',
                         'id' => 'obj_123',
@@ -10208,7 +10277,7 @@ final class GeneratedExamplesTest extends TestCase
                         'value' => [],
                     ],
                 ],
-                'category' => 'stripe_fee',
+                'category' => 'received_debit_reversal',
                 'created' => '1970-01-12T21:42:34.472Z',
                 'financial_account' => 'financial_account',
                 'id' => 'obj_123',
@@ -10255,7 +10324,7 @@ final class GeneratedExamplesTest extends TestCase
                         'value' => [],
                     ],
                 ],
-                'category' => 'stripe_fee',
+                'category' => 'received_debit_reversal',
                 'created' => '1970-01-12T21:42:34.472Z',
                 'financial_account' => 'financial_account',
                 'id' => 'obj_123',
@@ -10302,7 +10371,7 @@ final class GeneratedExamplesTest extends TestCase
                         'value' => [],
                     ],
                 ],
-                'category' => 'stripe_fee',
+                'category' => 'received_debit_reversal',
                 'created' => '1970-01-12T21:42:34.472Z',
                 'financial_account' => 'financial_account',
                 'id' => 'obj_123',
@@ -10353,7 +10422,7 @@ final class GeneratedExamplesTest extends TestCase
                         'livemode' => [],
                         'transaction' => 'transaction',
                         'transaction_details' => [
-                            'category' => 'stripe_fee',
+                            'category' => 'received_debit_reversal',
                             'financial_account' => 'financial_account',
                         ],
                     ],
@@ -10399,7 +10468,7 @@ final class GeneratedExamplesTest extends TestCase
                 'livemode' => [],
                 'transaction' => 'transaction',
                 'transaction_details' => [
-                    'category' => 'stripe_fee',
+                    'category' => 'received_debit_reversal',
                     'financial_account' => 'financial_account',
                 ],
             ],
@@ -11363,10 +11432,7 @@ final class GeneratedExamplesTest extends TestCase
         $this->stubRequest(
             'post',
             '/v2/money_management/financial_addresses',
-            [
-                'financial_account' => 'financial_account',
-                'type' => 'bank_account',
-            ],
+            ['type' => 'bank_account'],
             [],
             false,
             [
@@ -11381,7 +11447,6 @@ final class GeneratedExamplesTest extends TestCase
 
         try {
             $this->v2Client->v2->moneyManagement->financialAddresses->create([
-                'financial_account' => 'financial_account',
                 'type' => 'bank_account',
             ]);
         } catch (Exception\FinancialAccountNotOpenException $e) {
@@ -11439,6 +11504,30 @@ final class GeneratedExamplesTest extends TestCase
                 []
             );
         } catch (Exception\FxQuoteNeedsRefreshException $e) {
+        }
+    }
+
+    public function testInactiveApiOperationConfirmationRequiredError()
+    {
+        $this->stubRequest(
+            'post',
+            '/v2/core/accounts',
+            [],
+            [],
+            false,
+            [
+                'error' => [
+                    'type' => 'inactive_api_operation_confirmation_required',
+                    'code' => 'inactive_api_operation_confirmation_required',
+                ],
+            ],
+            400,
+            BaseStripeClient::DEFAULT_API_BASE
+        );
+
+        try {
+            $this->v2Client->v2->core->accounts->create([]);
+        } catch (Exception\InactiveApiOperationConfirmationRequiredException $e) {
         }
     }
 
