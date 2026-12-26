@@ -9,6 +9,9 @@ namespace Stripe\TestHelpers;
  * objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances,
  * you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time.
  *
+ * By default, you can attach up to three customers to each test clock. If you need more customers than
+ * your <a href="/billing/testing/test-clocks/api-advanced-usage#restrictions">test clock limit</a> allows, use multiple test clocks.
+ *
  * @property string $id Unique identifier for the object.
  * @property string $object String representing the object's type. Objects of the same type share the same value.
  * @property int $created Time at which the object was created. Measured in seconds since the Unix epoch.

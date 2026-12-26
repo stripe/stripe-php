@@ -5,6 +5,6 @@
 namespace Stripe\EventData;
 
 /**
- * @property string $transaction_id The transaction ID of the received credit.
+ * @property string $transaction_id The ID of the Transaction that credited the InboundTransfer's funds to the FinancialAccount.
  */
 class V2MoneyManagementInboundTransferAvailableEventData extends \Stripe\StripeObject {}
