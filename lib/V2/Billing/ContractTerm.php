@@ -21,6 +21,7 @@ namespace Stripe\V2\Billing;
  * @property null|(object{criteria: (object{terms?: string[], type: string}&\Stripe\StripeObject)[], ends_at?: (object{timestamp: string}&\Stripe\StripeObject), multiply?: (object{factor: string}&\Stripe\StripeObject), overwrite?: (object{billing_scheme?: string, tiers?: (object{flat_amount_decimal?: string, unit_amount_decimal?: string, up_to?: int}&\Stripe\StripeObject)[], tiers_mode?: string, unit_amount_decimal?: string}&\Stripe\StripeObject), priority?: int, starts_at: (object{timestamp: string}&\Stripe\StripeObject), type: string}&\Stripe\StripeObject) $pricing_override Details of the pricing override. Present when <code>type</code> is <code>pricing_override</code>.
  * @property null|(object{ends_at?: (object{timestamp: string}&\Stripe\StripeObject), price: string, quantity?: string, starts_at: (object{timestamp: string}&\Stripe\StripeObject)}&\Stripe\StripeObject) $recurring_price Details of the recurring price. Present when <code>type</code> is <code>recurring_price</code>.
  * @property null|(object{bill_schedule: (object{custom: (object{bill_at: (object{timestamp: string}&\Stripe\StripeObject), quantity: string, unit_amount_decimal: string}&\Stripe\StripeObject)[], type: string}&\Stripe\StripeObject), product: string, service_period?: (object{ends_at: (object{timestamp: string}&\Stripe\StripeObject), starts_at: (object{timestamp: string}&\Stripe\StripeObject)}&\Stripe\StripeObject)}&\Stripe\StripeObject) $scheduled_fee Details of the scheduled fee. Present when <code>type</code> is <code>scheduled_fee</code>.
+ * @property null|(object{ends_at?: (object{timestamp: string}&\Stripe\StripeObject), notice_period?: (object{interval: string, interval_count: int}&\Stripe\StripeObject), recurring_interval?: (object{interval: string, interval_count: int}&\Stripe\StripeObject), starts_at: (object{timestamp?: string, type: string}&\Stripe\StripeObject), type: string}&\Stripe\StripeObject) $time_commitment Present when <code>type</code> is <code>time_commitment</code>.
  * @property string $type The kind of term. The attribute with the same name as the type holds the term's details. For example, if <code>type</code> is <code>recurring_price</code>, then <code>recurring_price</code> holds the details of the term.
  */
 class ContractTerm extends \Stripe\ApiResource
@@ -96,4 +97,5 @@ class ContractTerm extends \Stripe\ApiResource
     const TYPE_PRICING_OVERRIDE = 'pricing_override';
     const TYPE_RECURRING_PRICE = 'recurring_price';
     const TYPE_SCHEDULED_FEE = 'scheduled_fee';
+    const TYPE_TIME_COMMITMENT = 'time_commitment';
 }

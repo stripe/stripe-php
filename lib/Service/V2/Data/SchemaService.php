@@ -14,7 +14,7 @@ class SchemaService extends \Stripe\Service\AbstractService
     /**
      * Returns a list of schemas describing the tables available to query.
      *
-     * @param null|array{dataset?: string, include?: string[], limit?: int, name?: string} $params
+     * @param null|array{include?: string[], limit?: int, name?: string} $params
      * @param null|RequestOptionsArray|\Stripe\Util\RequestOptions $opts
      *
      * @return \Stripe\V2\Collection<\Stripe\V2\Data\Schema>

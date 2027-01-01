@@ -18,6 +18,7 @@ namespace Stripe\V2\Billing;
  * @property string $object String representing the object's type. Objects of the same type share the same value of the object field.
  * @property null|(object{timestamp: string}&\Stripe\StripeObject) $billing_cycle_anchor The reference time that sets the billing times of the contract's recurring prices. For example, a monthly price with an anchor on the 15th bills on the 15th of each month. If this is empty, each recurring price term anchors to its own start time.
  * @property null|(object{collection_method: string, default_payment_method?: string, invoice_time_until_due?: (object{interval: string, interval_count: int}&\Stripe\StripeObject), payment_method_configuration?: string, tax?: (object{type: string}&\Stripe\StripeObject)}&\Stripe\StripeObject) $billing_settings How Stripe creates and collects the contract's invoices, such as the payment method and the tax settings.
+ * @property (object{comment?: string, effective_at?: (object{timestamp: string}&\Stripe\StripeObject), feedback?: string, reason?: string, requested_at?: (object{timestamp: string}&\Stripe\StripeObject)}&\Stripe\StripeObject) $cancellation Details around the contract's cancellation, if applicable.
  * @property string $collection_status Whether the customer is up to date with payments for the contract's invoices.
  * @property (object{blocked_at?: string, current_at?: string, past_due_at?: string, unpaid_at?: string}&\Stripe\StripeObject) $collection_status_transitions The times at which <code>collection_status</code> last changed to each value.
  * @property string $contract_number Your own reference number for the contract, for example <code>C-2026-0001</code>. It's unique among your <code>draft</code> and <code>active</code> contracts.
@@ -28,7 +29,7 @@ namespace Stripe\V2\Billing;
  * @property null|\Stripe\StripeObject $metadata Set of <a href="/docs/api/metadata">key-value pairs</a> that you can attach to an object.
  * @property string $status The lifecycle status of the contract: <code>draft</code>, <code>active</code>, <code>ended</code>, or <code>canceled</code>. Stripe bills the customer only while the contract is <code>active</code>.
  * @property null|(object{activated_at?: string, canceled_at?: string, ended_at?: string}&\Stripe\StripeObject) $status_transitions The times at which the contract changed status, for example when it was activated.
- * @property null|(object{data: ContractTerm[], has_more: bool}&\Stripe\StripeObject) $terms The terms of the contract. Each term is one part of the agreement, such as a recurring price or a pricing override. Present only when you include <code>terms</code> in the <code>include</code> parameter. If the contract has more terms than the response contains, use the List contract terms endpoint to get all terms.
+ * @property null|\Stripe\V2\Collection<ContractTerm> $terms The terms of the contract. Each term is one part of the agreement, such as a recurring price or a pricing override. Present only when you include <code>terms</code> in the <code>include</code> parameter. If the contract has more terms than the response contains, use the List contract terms endpoint to get all terms.
  * @property null|string $test_clock The test clock this contract's customer is attached to, if any.
  */
 class Contract extends \Stripe\ApiResource
