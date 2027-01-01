@@ -12,7 +12,7 @@ namespace Stripe\V2\Core;
  * @property string $id Unique identifier for the FeeEntry.
  * @property string $object String representing the object's type. Objects of the same type share the same value of the object field.
  * @property (object{currency: string, value: string}&\Stripe\StripeObject) $amount The fee amount.
- * @property (object{application?: (object{feature_name?: string}&\Stripe\StripeObject), network?: (object{feature_name?: string}&\Stripe\StripeObject), shared_payment_token_issuer?: (object{feature_name?: string}&\Stripe\StripeObject), stripe?: (object{feature_name?: string}&\Stripe\StripeObject), type: string}&\Stripe\StripeObject) $charged_by The entity that assessed this fee.
+ * @property (object{application?: (object{feature_name?: string}&\Stripe\StripeObject), network?: (object{card_brand?: string, cost_plan_name?: string, cost_type?: string, feature_name?: string}&\Stripe\StripeObject), shared_payment_token_issuer?: (object{feature_name?: string}&\Stripe\StripeObject), stripe?: (object{feature_name?: string}&\Stripe\StripeObject), type: string}&\Stripe\StripeObject) $charged_by The entity that assessed this fee.
  * @property string $created Timestamp of when this fee entry was created.
  * @property null|string $fee_batch The ID of the FeeBatch currently assigned to collect this fee, if any. If Stripe cancels the assigned FeeBatch before billing, Stripe reassigns the FeeEntry to a replacement FeeBatch. During reassociation, this field can temporarily continue to reference the canceled FeeBatch.
  * @property (object{account?: string, id: string, occurred_at?: string, type: string}&\Stripe\StripeObject) $incurred_by The usage event that caused this fee to be assessed.

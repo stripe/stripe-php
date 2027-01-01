@@ -32,10 +32,9 @@ class SessionService extends \Stripe\Service\AbstractService
     }
 
     /**
-     * When retrieving a Checkout Session, there is an includable
-     * <strong>line_items</strong> property containing the first handful of those
-     * items. There is also a URL where you can retrieve the full (paginated) list of
-     * line items.
+     * When retrieving a Checkout Session, expanding <code>line_items</code> includes
+     * only the first 10 items. Check <code>has_more</code> and use this endpoint to
+     * retrieve the remaining items with pagination.
      *
      * @param string $id
      * @param null|array{ending_before?: string, expand?: string[], limit?: int, starting_after?: string} $params

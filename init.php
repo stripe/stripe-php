@@ -1822,6 +1822,8 @@ require __DIR__ . '/lib/Plan.php';
 require __DIR__ . '/lib/Price.php';
 require __DIR__ . '/lib/PricingExperiment.php';
 require __DIR__ . '/lib/PricingExperimentAssignment.php';
+require __DIR__ . '/lib/PricingGroup.php';
+require __DIR__ . '/lib/PricingGroupMembership.php';
 require __DIR__ . '/lib/Privacy/RedactionJob.php';
 require __DIR__ . '/lib/Privacy/RedactionJobValidationError.php';
 require __DIR__ . '/lib/Product.php';

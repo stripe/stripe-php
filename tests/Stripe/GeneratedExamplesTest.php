@@ -10958,7 +10958,7 @@ final class GeneratedExamplesTest extends TestCase
                 'data' => [
                     '0' => [
                         'object' => 'v2.core.vault.outbound_route',
-                        'content_type' => 'FORM_URLENCODED',
+                        'content_type' => 'JSON',
                         'created' => '1970-01-12T21:42:34.472Z',
                         'host' => 'host',
                         'id' => 'obj_123',
@@ -10985,7 +10985,7 @@ final class GeneratedExamplesTest extends TestCase
             'post',
             '/v2/core/vault/outbound_routes',
             [
-                'content_type' => 'FORM_URLENCODED',
+                'content_type' => 'JSON',
                 'host' => 'host',
                 'name' => 'name',
                 'operation' => ['type' => 'POST'],
@@ -10994,7 +10994,7 @@ final class GeneratedExamplesTest extends TestCase
             false,
             [
                 'object' => 'v2.core.vault.outbound_route',
-                'content_type' => 'FORM_URLENCODED',
+                'content_type' => 'JSON',
                 'created' => '1970-01-12T21:42:34.472Z',
                 'host' => 'host',
                 'id' => 'obj_123',
@@ -11007,7 +11007,7 @@ final class GeneratedExamplesTest extends TestCase
             BaseStripeClient::DEFAULT_API_BASE
         );
         $result = $this->v2Client->v2->core->vault->outboundRoutes->create([
-            'content_type' => 'FORM_URLENCODED',
+            'content_type' => 'JSON',
             'host' => 'host',
             'name' => 'name',
             'operation' => ['type' => 'POST'],
@@ -11047,7 +11047,7 @@ final class GeneratedExamplesTest extends TestCase
             false,
             [
                 'object' => 'v2.core.vault.outbound_route',
-                'content_type' => 'FORM_URLENCODED',
+                'content_type' => 'JSON',
                 'created' => '1970-01-12T21:42:34.472Z',
                 'host' => 'host',
                 'id' => 'obj_123',
@@ -11076,7 +11076,7 @@ final class GeneratedExamplesTest extends TestCase
             false,
             [
                 'object' => 'v2.core.vault.outbound_route',
-                'content_type' => 'FORM_URLENCODED',
+                'content_type' => 'JSON',
                 'created' => '1970-01-12T21:42:34.472Z',
                 'host' => 'host',
                 'id' => 'obj_123',
