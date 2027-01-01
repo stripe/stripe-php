@@ -38,7 +38,7 @@ namespace Stripe;
  * @property null|int $ended_at If the subscription has ended, the date the subscription ended.
  * @property (object{account_tax_ids: null|(string|TaxId)[], custom_fields: null|(object{name: string, value: string}&StripeObject)[], description: null|string, footer: null|string, issuer: (object{account?: Account|string, type: string}&StripeObject)}&StripeObject) $invoice_settings
  * @property Collection<SubscriptionItem> $items List of subscription items, each with an attached price.
- * @property null|Invoice|string $latest_invoice The most recent invoice this subscription has generated over its lifecycle (for example, when it cycles or is updated).
+ * @property null|Invoice|string $latest_invoice <p>The most recent invoice this subscription has generated over its lifecycle (for example, when it cycles or is updated).</p><p>If the latest invoice is revised using invoice revisions, then the revised invoice will be attached as the latest invoice when it is finalized.</p>
  * @property bool $livemode If the object exists in live mode, the value is <code>true</code>. Otherwise, the value is <code>false</code>, including for objects in a sandbox.
  * @property null|(object{enabled: bool}&StripeObject) $managed_payments Settings for Managed Payments for this Subscription and resulting <a href="/api/invoices/object">Invoices</a> and <a href="/api/payment_intents/object">PaymentIntents</a>.
  * @property StripeObject $metadata Set of <a href="https://docs.stripe.com/api/metadata">key-value pairs</a> that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
